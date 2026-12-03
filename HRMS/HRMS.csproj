@@ -2000,19 +2000,19 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Controller\AdminHome.aspx.cs">
-      <DependentUpon>AdminHome.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Controller\AdminHome.aspx.designer.cs">
-      <DependentUpon>AdminHome.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Controller\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\Admin.Master.designer.cs">
       <DependentUpon>Admin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminHome.aspx.cs">
+      <DependentUpon>AdminHome.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminHome.aspx.designer.cs">
+      <DependentUpon>AdminHome.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\AuthController.aspx.cs">
       <DependentUpon>AuthController.aspx</DependentUpon>
@@ -2068,7 +2068,6 @@
     <Content Include="Models\.gitkeep" />
     <Content Include="Controller\User.Master" />
     <Content Include="Controller\Manager.Master" />
-    <Content Include="Controller\Admin.Master" />
     <Content Include="Controller\assets\css\bootstrap.min.css.map" />
     <Content Include="Controller\assets\css\bootstrap.rtl.min.css.map" />
     <Content Include="Controller\assets\css\style.css.map" />
@@ -11648,6 +11647,7 @@
     <Content Include="Controller\assets\scss\vendors\_datatables.scss" />
     <Content Include="Controller\assets\scss\vendors\_rangepicker-plugin.scss" />
     <Content Include="Controller\assets\scss\vendors\_select2.scss" />
+    <Content Include="Controller\Admin.Master" />
     <None Include="packages.config" />
     <Content Include="Services\.gitkeep" />
     <None Include="Web.Debug.config">

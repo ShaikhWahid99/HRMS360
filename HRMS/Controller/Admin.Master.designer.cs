@@ -11,7 +11,7 @@ namespace HRMS.Controller
 {
 
 
-    public partial class Admint
+    public partial class Admin
     {
 
         /// <summary>
