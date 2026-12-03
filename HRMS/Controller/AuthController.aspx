@@ -1,0 +1,185 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AuthController.aspx.cs" Inherits="HRMS.Controller.AuthController" %>
+
+<!DOCTYPE html> 
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+	<!-- Favicon -->
+	<link rel="shortcut icon" type="image/x-icon" href="https://smarthr.dreamstechnologies.com/html/template/assets/img/favicon.png">
+
+	<!-- Apple Touch Icon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="https://smarthr.dreamstechnologies.com/html/template/assets/img/apple-touch-icon.png">
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="https://smarthr.dreamstechnologies.com/html/template/assets/css/bootstrap.min.css">
+
+	<!-- Feather CSS -->
+	<link rel="stylesheet" href="https://smarthr.dreamstechnologies.com/html/template/assets/plugins/icons/feather/feather.css">
+
+	<!-- Tabler Icon CSS -->
+	<link rel="stylesheet" href="https://smarthr.dreamstechnologies.com/html/template/assets/plugins/tabler-icons/tabler-icons.css">
+
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/assets/plugins/fontawesome/css/all.min.css">
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="https://smarthr.dreamstechnologies.com/html/template/assets/css/style.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+	<!----Icons CDN -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@latest/tabler-icons.min.css"> 
+
+
+</head>
+
+<body class="bg-white">
+	<form runat="server" >
+	<div id="global-loader" style="display: none;">
+		<div class="page-loader"></div>
+	</div>
+
+	<!-- Main Wrapper -->
+	<div class="main-wrapper">
+
+		<div class="container-fuild">
+			<div class="w-100 overflow-hidden position-relative flex-wrap d-block vh-100">
+				<div class="row">
+					<div class="col-lg-5">
+						<div class="d-lg-flex align-items-center justify-content-center d-none flex-wrap vh-100 bg-primary-transparent">
+							<div>
+								<img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/bg/authentication-bg-03.svg" alt="Img">
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-7 col-md-12 col-sm-12">
+						<div class="row justify-content-center align-items-center vh-100 overflow-auto flex-wrap ">
+							<div class="col-md-7 mx-auto vh-100">
+								<form method="post" class="vh-100">
+									<div class="vh-100 d-flex flex-column justify-content-between p-4 pb-0">
+										<div class=" mx-auto mb-5 text-center">
+											<img src="@ViewBag.logo" height="200" width="200" style="" class="img-fluid" alt="Logo">
+
+										</div>
+										<div class="">
+											<div class="text-center mb-3">
+												<h2 class="mb-2">Sign In</h2>
+												<p class="mb-0">Please enter your details to sign in</p>
+											</div>
+											<div class="mb-3">
+												<label class="form-label">Email Address</label>
+												<div class="input-group">
+													<asp:TextBox ID="txtEmail" runat="server"  class="pass-input form-control" ></asp:TextBox>
+													<span class="input-group-text border-start-0">
+														<i class="ti ti-mail"></i> <!-- 'tabler' is not defined as a variable -->
+
+													</span>
+													
+												</div>
+											</div>
+											<div class="mb-3">
+												<label class="form-label">Password</label>
+												<div class="pass-group">
+													
+													<asp:TextBox ID="txtPassword" runat="server" type="password" name="password"  class="pass-input form-control" placeholder="Enter Password"></asp:TextBox>
+													<span class="ti toggle-password ti-eye-off"></span>
+												
+												</div>
+											</div>
+											<div class="d-flex align-items-center justify-content-between mb-3">
+												<div class="d-flex align-items-center">
+													
+												</div>
+												<div class="text-end">
+													<a href="https://smarthr.dreamstechnologies.com/html/template/forgot-password-2.html" class="link-danger">
+														Forgot
+														Password?
+													</a>
+												</div>
+											</div>
+											<div class="mb-3">
+											<!--	<button type="submit" class="btn btn-primary w-100">Sign In</button>-->
+												<asp:Button ID="Button1" runat="server" Text="Login"  class="btn btn-primary w-20" OnClick="btnLogin_Click"/>
+											</div>
+											
+											@* <div class="text-center">
+												<h6 class="fw-normal text-dark mb-0">
+													Don’t have an account?
+													<a asp-action="UserProfile" asp-controller="Employee" class="hover-a"> Create Account</a>
+												</h6>
+											</div> *@
+											<div class="login-or">
+												<span class="span-or">Or</span>
+											</div>
+											<div class="mt-2">
+												<div class="d-flex align-items-center justify-content-center flex-wrap">
+													@* <div class="text-center me-2 flex-fill">
+														<a href="javascript:void(0);"
+														   class="br-10 p-2 btn btn-info d-flex align-items-center justify-content-center">
+															<img class="img-fluid m-1" src="https://smarthr.dreamstechnologies.com/html/template/assets/img/icons/facebook-logo.svg" alt="Facebook">
+														</a>
+													</div> *@
+												@* 	<div class="text-center me-2 flex-fill">
+														<a href="javascript:void(0);" 
+														   class="br-10 p-2 btn btn-outline-light border d-flex align-items-center justify-content-center">
+															<img class="img-fluid m-1" src="https://smarthr.dreamstechnologies.com/html/template/assets/img/icons/google-logo.svg" alt="Facebook">
+														</a>
+
+													</div> *@
+
+												
+												
+
+													@* <div class="text-center me-2 flex-fill">
+														<a href="/Auth/GoogleResponse"
+														   class="br-10 p-2 btn btn-outline-light border d-flex align-items-center justify-content-center">
+															<img class="img-fluid m-1" src="https://smarthr.dreamstechnologies.com/html/template/assets/img/icons/google-logo.svg" alt="Google">
+															<span>Sign in with Google</span>
+														</a>
+													</div> *@
+													@* <div class="text-center flex-fill">
+														<a href="javascript:void(0);"
+														   class="bg-dark br-10 p-2 btn btn-dark d-flex align-items-center justify-content-center">
+															<img class="img-fluid m-1" src="https://smarthr.dreamstechnologies.com/html/template/assets/img/icons/apple-logo.svg" alt="Apple">
+														</a>
+													</div> *@
+												</div>
+											</div>
+										</div>
+										<div class="mt-5 pb-4 text-center">
+											<p class="mb-0 text-gray-9">Copyright &copy; 2025 - @ViewBag.name</p>
+										</div>
+									</div>
+								</form>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+		</form>
+	<!-- /Main Wrapper -->
+	<!-- jQuery -->
+	<script src="https://smarthr.dreamstechnologies.com/html/template/assets/js/jquery-3.7.1.min.js" type="b35dd8a67d9710ea891ad194-text/javascript"></script>
+
+	<!-- Bootstrap Core JS -->
+	<script src="https://smarthr.dreamstechnologies.com/html/template/assets/js/bootstrap.bundle.min.js" type="b35dd8a67d9710ea891ad194-text/javascript"></script>
+
+	<!-- Feather Icon JS -->
+	<script src="https://smarthr.dreamstechnologies.com/html/template/assets/js/feather.min.js" type="b35dd8a67d9710ea891ad194-text/javascript"></script>
+
+	<!-- Custom JS -->
+	<script src="https://smarthr.dreamstechnologies.com/html/template/assets/js/script.js" type="b35dd8a67d9710ea891ad194-text/javascript"></script>
+
+	<script src="https://smarthr.dreamstechnologies.com/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="b35dd8a67d9710ea891ad194-|49" defer></script>
+</body>
+
+</html>
+
