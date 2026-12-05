@@ -9,6 +9,9 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
+using Microsoft.Owin.Security;
+using Microsoft.Owin;
+
 namespace HRMS.Controller
 {
     public partial class AuthController : System.Web.UI.Page
@@ -59,9 +62,20 @@ namespace HRMS.Controller
 
         protected void btnGoogleLogin_Click(object sender, EventArgs e)
         {
+            var properties = new AuthenticationProperties
+            {
+                RedirectUri = ResolveUrl("~/GoogleLoginCallback.aspx")
+            };
 
+            Context.GetOwinContext()
+                   .Authentication
+                   .Challenge(properties, "Google");
+
+            Response.StatusCode = 401;
+
+            Context.ApplicationInstance.CompleteRequest();
         }
 
-       
+
     }
 }
