@@ -37,11 +37,21 @@ namespace HRMS.Controller
                 {
                     data += "<tr>";
 
-                    string imagePath = ResolveUrl("~/Controller/assets/img/profiles/avatar-01.jpg");
+                    string imagePath = ResolveUrl("~/" + row["ProfilePicture"].ToString());
+                    data += "<td>";
 
-                    data += "<td><img src='" + imagePath +
-                            "' width='35' height='35' style='border-radius:50%; margin-right:10px;' />"
-                            + row["EmployeeName"] + "</td>";
+                    data += "<img src='" + imagePath + "' " +
+                            "style='width:40px !important; " +
+                            "height:40px !important; " +
+                            "min-width:40px; max-width:40px; " +
+                            "min-height:40px; max-height:40px; " +
+                            "object-fit:cover; " +
+                            "border-radius:50%; " +
+                            "display:inline-block; " +
+                            "vertical-align:middle; " +
+                            "margin-right:10px;' />";
+
+                    data += row["EmployeeName"] + "</td>";
 
                     data += "<td>" + row["DesignationFrom"] + "</td>";
                     data += "<td>" + row["DesignationTo"] + "</td>";
