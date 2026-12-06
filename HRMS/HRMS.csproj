@@ -2020,6 +2020,7 @@
     <Content Include="Controller\AdminHome.aspx" />
     <Content Include="Controller\AuthController.aspx" />
     <Content Include="Controller\ManagerHome.aspx" />
+    <Content Include="Controller\ProjectList.aspx" />
     <Content Include="Controller\UserHome.aspx" />
     <Content Include="GoogleLoginCallback.aspx" />
     <Content Include="Web.config" />
@@ -2060,6 +2061,13 @@
     <Compile Include="Controller\ManagerHome.aspx.designer.cs">
       <DependentUpon>ManagerHome.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\ProjectList.aspx.cs">
+      <DependentUpon>ProjectList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ProjectList.aspx.designer.cs">
+      <DependentUpon>ProjectList.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2082,6 +2090,7 @@
       <DependentUpon>GoogleLoginCallback.aspx</DependentUpon>
     </Compile>
     <Compile Include="Interface\IAuthService.cs" />
+    <Compile Include="Interface\IProjectService.cs" />
     <Compile Include="Models\Department.cs" />
     <Compile Include="Models\Designation.cs" />
     <Compile Include="Models\LeaveBalance.cs" />
@@ -2093,6 +2102,7 @@
     <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AuthService.cs" />
+    <Compile Include="Services\ProjectService.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
