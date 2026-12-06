@@ -7,11 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HRMS.Controller
+namespace HRMS.Controller.Manager
 {
 
 
-    public partial class ManagerHome
+    public partial class ManagerDash
     {
     }
 }

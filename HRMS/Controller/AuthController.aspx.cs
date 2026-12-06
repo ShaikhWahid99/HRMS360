@@ -38,17 +38,17 @@ namespace HRMS.Controller
                     if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
                         r["RoleName"].Equals("Admin") && r["Status"].Equals("Active"))
                     {
-                        Response.Redirect("AdminHome.aspx");
+                        Response.Redirect("Admin/AdminDash.aspx");
                     }
                     else if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
                         r["RoleName"].Equals("Employee") && r["Status"].Equals("Active"))
                     {
-                        Response.Redirect("UserHome.aspx");
+                        Response.Redirect("Employee/EmployeeDash.aspx");
                     }
                     else if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
                       r["RoleName"].Equals("Manager") && r["Status"].Equals("Active"))
                     {
-                        Response.Redirect("ManagerHome.aspx");
+                        Response.Redirect("Manager/ManagerDash.aspx");
                     }
                  
 
