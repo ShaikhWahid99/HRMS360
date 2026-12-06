@@ -67,6 +67,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Controller\AddPromotion.aspx" />
     <Content Include="Controller\assets\css\animate.css" />
     <Content Include="Controller\assets\css\bootstrap-datetimepicker.min.css" />
     <Content Include="Controller\assets\css\bootstrap.min.css" />
@@ -1995,11 +1996,20 @@
     <Content Include="Controller\assets\plugins\twitter-bootstrap-wizard\prettify.js" />
     <Content Include="Controller\AdminHome.aspx" />
     <Content Include="Controller\AuthController.aspx" />
+    <Content Include="Controller\EditPromotion.aspx" />
     <Content Include="Controller\ManagerHome.aspx" />
+    <Content Include="Controller\promotion.aspx" />
     <Content Include="Controller\UserHome.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controller\AddPromotion.aspx.cs">
+      <DependentUpon>AddPromotion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AddPromotion.aspx.designer.cs">
+      <DependentUpon>AddPromotion.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2021,6 +2031,13 @@
     <Compile Include="Controller\AuthController.aspx.designer.cs">
       <DependentUpon>AuthController.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\EditPromotion.aspx.cs">
+      <DependentUpon>EditPromotion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EditPromotion.aspx.designer.cs">
+      <DependentUpon>EditPromotion.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Manager.Master.cs">
       <DependentUpon>Manager.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2034,6 +2051,13 @@
     </Compile>
     <Compile Include="Controller\ManagerHome.aspx.designer.cs">
       <DependentUpon>ManagerHome.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\promotion.aspx.cs">
+      <DependentUpon>promotion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\promotion.aspx.designer.cs">
+      <DependentUpon>promotion.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
