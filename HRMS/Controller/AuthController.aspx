@@ -12,7 +12,7 @@
     <meta name="author" content="Dreams technologies - Bootstrap Admin Template" />
     <meta name="robots" content="noindex, nofollow" />
 
-    <title>Smarthr Admin Template</title>
+    <title>HRMS</title>
 
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.png" />

@@ -2017,10 +2017,10 @@
     <Content Include="Controller\assets\plugins\twitter-bootstrap-wizard\form-wizard.js" />
     <Content Include="Controller\assets\plugins\twitter-bootstrap-wizard\jquery.bootstrap.wizard.min.js" />
     <Content Include="Controller\assets\plugins\twitter-bootstrap-wizard\prettify.js" />
-    <Content Include="Controller\AdminHome.aspx" />
+    <Content Include="Controller\Admin\AdminDash.aspx" />
     <Content Include="Controller\AuthController.aspx" />
-    <Content Include="Controller\ManagerHome.aspx" />
-    <Content Include="Controller\UserHome.aspx" />
+    <Content Include="Controller\Employee\EmployeeDash.aspx" />
+    <Content Include="Controller\Manager\ManagerDash.aspx" />
     <Content Include="GoogleLoginCallback.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -2032,12 +2032,12 @@
     <Compile Include="Controller\Admin.Master.designer.cs">
       <DependentUpon>Admin.Master</DependentUpon>
     </Compile>
-    <Compile Include="Controller\AdminHome.aspx.cs">
-      <DependentUpon>AdminHome.aspx</DependentUpon>
+    <Compile Include="Controller\Admin\AdminDash.aspx.cs">
+      <DependentUpon>AdminDash.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controller\AdminHome.aspx.designer.cs">
-      <DependentUpon>AdminHome.aspx</DependentUpon>
+    <Compile Include="Controller\Admin\AdminDash.aspx.designer.cs">
+      <DependentUpon>AdminDash.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\AuthController.aspx.cs">
       <DependentUpon>AuthController.aspx</DependentUpon>
@@ -2046,6 +2046,13 @@
     <Compile Include="Controller\AuthController.aspx.designer.cs">
       <DependentUpon>AuthController.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Employee\EmployeeDash.aspx.cs">
+      <DependentUpon>EmployeeDash.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeDash.aspx.designer.cs">
+      <DependentUpon>EmployeeDash.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Manager.Master.cs">
       <DependentUpon>Manager.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2053,12 +2060,12 @@
     <Compile Include="Controller\Manager.Master.designer.cs">
       <DependentUpon>Manager.Master</DependentUpon>
     </Compile>
-    <Compile Include="Controller\ManagerHome.aspx.cs">
-      <DependentUpon>ManagerHome.aspx</DependentUpon>
+    <Compile Include="Controller\Manager\ManagerDash.aspx.cs">
+      <DependentUpon>ManagerDash.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controller\ManagerHome.aspx.designer.cs">
-      <DependentUpon>ManagerHome.aspx</DependentUpon>
+    <Compile Include="Controller\Manager\ManagerDash.aspx.designer.cs">
+      <DependentUpon>ManagerDash.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
@@ -2066,13 +2073,6 @@
     </Compile>
     <Compile Include="Controller\User.Master.designer.cs">
       <DependentUpon>User.Master</DependentUpon>
-    </Compile>
-    <Compile Include="Controller\UserHome.aspx.cs">
-      <DependentUpon>UserHome.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Controller\UserHome.aspx.designer.cs">
-      <DependentUpon>UserHome.aspx</DependentUpon>
     </Compile>
     <Compile Include="GoogleLoginCallback.aspx.cs">
       <DependentUpon>GoogleLoginCallback.aspx</DependentUpon>
@@ -2096,7 +2096,6 @@
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Controller\.gitkeep" />
     <Content Include="Interface\.gitkeep" />
     <Content Include="Models\.gitkeep" />
     <Content Include="Controller\User.Master" />
@@ -11779,6 +11778,7 @@
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
   </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
