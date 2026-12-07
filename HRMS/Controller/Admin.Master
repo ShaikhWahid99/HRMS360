@@ -1288,7 +1288,7 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a href="javascript:void(0);">Project</a></li>
+								<li><a href="<%= ResolveUrl("~/Controller/ProjectList.aspx") %>">Project</a></li>
 								<li><a href="javascript:void(0);">Task</a></li>
 							<li><a href="javascript:void(0);">TaskBoard</a></li>
 							</ul>
