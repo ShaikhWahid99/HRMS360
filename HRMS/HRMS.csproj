@@ -43,6 +43,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Owin, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Owin.4.2.3\lib\net45\Microsoft.Owin.dll</HintPath>
@@ -93,6 +96,8 @@
   <ItemGroup>
     <Content Include="Controller\Admin\AddPromotion.aspx" />
     <Content Include="Controller\Admin\AddResignation.aspx" />
+    <Content Include="Controller\Manager\AdminTimesheetM.aspx" />
+    <Content Include="Controller\Employee\ApplyLeave.aspx" />
     <Content Include="Controller\assets\css\animate.css" />
     <Content Include="Controller\assets\css\bootstrap-datetimepicker.min.css" />
     <Content Include="Controller\assets\css\bootstrap.min.css" />
@@ -2029,6 +2034,13 @@
     <Content Include="Controller\Employee\EmployeeDash.aspx" />
     <Content Include="Controller\Manager\ManagerDash.aspx" />
     <Content Include="GoogleLoginCallback.aspx" />
+    <Content Include="Controller\Employee\Attendance.aspx" />
+    <Content Include="Controller\Manager\DepartmentLeaveDetailsM.aspx" />
+    <Content Include="Controller\Admin\ManageLeaveSettingA.aspx" />
+    <Content Include="Controller\Employee\SelectPayslipMonth.aspx" />
+    <Content Include="Controller\Employee\Timesheets.aspx" />
+    <Content Include="Controller\Manager\ViewLeaveRequestsM.aspx" />
+    <Content Include="Controller\Employee\ViewMyLeaveRequest.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -2060,6 +2072,27 @@
     <Compile Include="Controller\Admin\AdminDash.aspx.designer.cs">
       <DependentUpon>AdminDash.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Manager\AdminTimesheetM.aspx.cs">
+      <DependentUpon>AdminTimesheetM.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Manager\AdminTimesheetM.aspx.designer.cs">
+      <DependentUpon>AdminTimesheetM.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\ApplyLeave.aspx.cs">
+      <DependentUpon>ApplyLeave.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\ApplyLeave.aspx.designer.cs">
+      <DependentUpon>ApplyLeave.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\Attendance.aspx.cs">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\Attendance.aspx.designer.cs">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\AuthController.aspx.cs">
       <DependentUpon>AuthController.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2087,6 +2120,20 @@
     </Compile>
     <Compile Include="Controller\Employee\EmployeeDash.aspx.designer.cs">
       <DependentUpon>EmployeeDash.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Manager\DepartmentLeaveDetailsM.aspx.cs">
+      <DependentUpon>DepartmentLeaveDetailsM.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Manager\DepartmentLeaveDetailsM.aspx.designer.cs">
+      <DependentUpon>DepartmentLeaveDetailsM.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\ManageLeaveSettingA.aspx.cs">
+      <DependentUpon>ManageLeaveSettingA.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\ManageLeaveSettingA.aspx.designer.cs">
+      <DependentUpon>ManageLeaveSettingA.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Manager.Master.cs">
       <DependentUpon>Manager.Master</DependentUpon>
@@ -2123,6 +2170,20 @@
     <Compile Include="Controller\Admin\Resignation.aspx.designer.cs">
       <DependentUpon>Resignation.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Employee\SelectPayslipMonth.aspx.cs">
+      <DependentUpon>SelectPayslipMonth.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\SelectPayslipMonth.aspx.designer.cs">
+      <DependentUpon>SelectPayslipMonth.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\Timesheets.aspx.cs">
+      <DependentUpon>Timesheets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\Timesheets.aspx.designer.cs">
+      <DependentUpon>Timesheets.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2137,16 +2198,42 @@
     <Compile Include="GoogleLoginCallback.aspx.designer.cs">
       <DependentUpon>GoogleLoginCallback.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Manager\ViewLeaveRequestsM.aspx.cs">
+      <DependentUpon>ViewLeaveRequestsM.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Manager\ViewLeaveRequestsM.aspx.designer.cs">
+      <DependentUpon>ViewLeaveRequestsM.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\ViewMyLeaveRequest.aspx.cs">
+      <DependentUpon>ViewMyLeaveRequest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\ViewMyLeaveRequest.aspx.designer.cs">
+      <DependentUpon>ViewMyLeaveRequest.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Interface\IAuthService.cs" />
     <Compile Include="Interface\IProjectService.cs" />
+    <Compile Include="Models\Activitys.cs" />
+    <Compile Include="Models\AddAdminDocName.cs" />
+    <Compile Include="Models\AddEmployeeDocName.cs" />
+    <Compile Include="Models\AddTrainingViewModel.cs" />
+    <Compile Include="Models\AdminDocuments.cs" />
+    <Compile Include="Models\Attendance.cs" />
+    <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\Chat.cs" />
     <Compile Include="Models\Department.cs" />
+    <Compile Include="Models\DepartmentLeaves.cs" />
     <Compile Include="Models\Designation.cs" />
+    <Compile Include="Models\EventModel.cs" />
     <Compile Include="Models\LeaveBalance.cs" />
     <Compile Include="Models\LeaveRequest.cs" />
     <Compile Include="Models\LoginDTO.cs" />
+    <Compile Include="Models\MasterLeaveType.cs" />
     <Compile Include="Models\Projects.cs" />
     <Compile Include="Models\Role.cs" />
     <Compile Include="Models\Timesheet.cs" />
+    <Compile Include="Models\Timesheets.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AuthService.cs" />
@@ -11738,8 +11825,8 @@
     <Content Include="Controller\assets\scss\vendors\_rangepicker-plugin.scss" />
     <Content Include="Controller\assets\scss\vendors\_select2.scss" />
     <Content Include="Controller\Admin.Master" />
-    <None Include="packages.config" />
     <Content Include="Services\.gitkeep" />
+    <None Include="packages.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
