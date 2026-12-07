@@ -22,7 +22,7 @@ namespace HRMS.Controller
         void LoadEmployees()
         {
             SqlConnection con = new SqlConnection(cs);
-            SqlCommand cmd = new SqlCommand("SP_GetEmployees", con);
+            SqlCommand cmd = new SqlCommand("SP_GetPromotionEmployees", con);
             cmd.CommandType = CommandType.StoredProcedure;
 
             con.Open();

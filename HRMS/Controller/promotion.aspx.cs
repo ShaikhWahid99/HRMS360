@@ -102,12 +102,14 @@ namespace HRMS.Controller
         }
 
         // Load Employee and Designation Dropdowns
+
         private void LoadEditDropdowns()
         {
             using (SqlConnection con = new SqlConnection(cs))
             {
+                // Load Employees
                 SqlDataAdapter da = new SqlDataAdapter(
-                    "SP_GetEmployees", con);
+                    "SP_GetPromotionEmployees", con);
 
                 da.SelectCommand.CommandType = CommandType.StoredProcedure;
 
@@ -122,6 +124,7 @@ namespace HRMS.Controller
                 ddlEditUser.Items.Insert(0,
                     new ListItem("Select Employee", ""));
 
+                // Load Designations
                 SqlCommand cmd = new SqlCommand("SP_GetDesignations", con);
                 cmd.CommandType = CommandType.StoredProcedure;
 
@@ -147,6 +150,7 @@ namespace HRMS.Controller
                     new ListItem("Select Designation", ""));
             }
         }
+
 
         // Load Selected Promotion Details
         private void LoadPromotionDetails(int id)
