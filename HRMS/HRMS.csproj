@@ -91,6 +91,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Controller\AddPromotion.aspx" />
+    <Content Include="Controller\AddResignation.aspx" />
     <Content Include="Controller\assets\css\animate.css" />
     <Content Include="Controller\assets\css\bootstrap-datetimepicker.min.css" />
     <Content Include="Controller\assets\css\bootstrap.min.css" />
@@ -2019,6 +2021,10 @@
     <Content Include="Controller\assets\plugins\twitter-bootstrap-wizard\prettify.js" />
     <Content Include="Controller\Admin\AdminDash.aspx" />
     <Content Include="Controller\AuthController.aspx" />
+    <Content Include="Controller\EditPromotion.aspx" />
+    <Content Include="Controller\EditResignation.aspx" />
+    <Content Include="Controller\promotion.aspx" />
+    <Content Include="Controller\Resignation.aspx" />
     <Content Include="Controller\ProjectList.aspx" />
     <Content Include="Controller\Employee\EmployeeDash.aspx" />
     <Content Include="Controller\Manager\ManagerDash.aspx" />
@@ -2026,6 +2032,20 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controller\AddPromotion.aspx.cs">
+      <DependentUpon>AddPromotion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AddPromotion.aspx.designer.cs">
+      <DependentUpon>AddPromotion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AddResignation.aspx.cs">
+      <DependentUpon>AddResignation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AddResignation.aspx.designer.cs">
+      <DependentUpon>AddResignation.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2046,6 +2066,20 @@
     </Compile>
     <Compile Include="Controller\AuthController.aspx.designer.cs">
       <DependentUpon>AuthController.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\EditPromotion.aspx.cs">
+      <DependentUpon>EditPromotion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EditPromotion.aspx.designer.cs">
+      <DependentUpon>EditPromotion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\EditResignation.aspx.cs">
+      <DependentUpon>EditResignation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EditResignation.aspx.designer.cs">
+      <DependentUpon>EditResignation.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Employee\EmployeeDash.aspx.cs">
       <DependentUpon>EmployeeDash.aspx</DependentUpon>
@@ -2074,6 +2108,20 @@
     </Compile>
     <Compile Include="Controller\ProjectList.aspx.designer.cs">
       <DependentUpon>ProjectList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\promotion.aspx.cs">
+      <DependentUpon>promotion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\promotion.aspx.designer.cs">
+      <DependentUpon>promotion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Resignation.aspx.cs">
+      <DependentUpon>Resignation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Resignation.aspx.designer.cs">
+      <DependentUpon>Resignation.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
@@ -11788,7 +11836,9 @@
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Content\uploads\" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
