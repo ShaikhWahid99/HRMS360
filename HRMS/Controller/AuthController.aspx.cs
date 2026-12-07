@@ -1,16 +1,10 @@
-﻿using HRMS.Models;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Configuration;
 using System.Data.SqlClient;
-using System.Drawing;
-using System.Linq;
 using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
-using Microsoft.Owin.Security;
 using Microsoft.Owin;
+using Microsoft.Owin.Security;
 
 namespace HRMS.Controller
 {
@@ -19,7 +13,7 @@ namespace HRMS.Controller
         SqlConnection con;
         protected void Page_Load(object sender, EventArgs e)
         {
-           
+
             string connStr = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
             con = new SqlConnection(connStr);
             con.Open();
@@ -32,7 +26,8 @@ namespace HRMS.Controller
             string q = $"exec sp_Login '{Email}','{Pass}'";
             SqlCommand cmd = new SqlCommand(q, con);
             SqlDataReader r = cmd.ExecuteReader();
-            if (r.HasRows) {
+            if (r.HasRows)
+            {
                 while (r.Read())
                 {
                     if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
@@ -50,7 +45,7 @@ namespace HRMS.Controller
                     {
                         Response.Redirect("Manager/ManagerDash.aspx");
                     }
-                 
+
 
                 }
             }

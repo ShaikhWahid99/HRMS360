@@ -93,19 +93,19 @@ namespace HRMS
                             "Admin",
                             StringComparison.OrdinalIgnoreCase))
                         {
-                            Response.Redirect("~/Controller/AdminHome.aspx");
+                            Response.Redirect("~/Controller/Admin/AdminDash.aspx");
                         }
                         else if (roleName.Equals(
                             "Manager",
                             StringComparison.OrdinalIgnoreCase))
                         {
-                            Response.Redirect("~/Controller/ManagerHome.aspx");
+                            Response.Redirect("~/Controller/Manager/ManagerDash.aspx");
                         }
                         else if (roleName.Equals(
                             "Employee",
                             StringComparison.OrdinalIgnoreCase))
                         {
-                            Response.Redirect("~/Controller/UserHome.aspx");
+                            Response.Redirect("~/Controller/Employee/EmployeeDash.aspx");
                         }
                         else
                         {

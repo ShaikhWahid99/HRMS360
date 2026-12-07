@@ -7,12 +7,12 @@ namespace HRMS.Models
 {
     public class EventModel
     {
-      
         public int Id { get; set; }
-       
+
         public string Title { get; set; }
-      
-        public string Date { get; set; }
+
+        public DateTime Date { get; set; }
+
         public int EventTypeId { get; set; }
 
         public string Status { get; set; }
