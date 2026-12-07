@@ -74,7 +74,7 @@
 											<div class="mb-3">
 												<label class="form-label">Email Address</label>
 												<div class="input-group">
-													<asp:TextBox ID="txtEmail" runat="server"  class="pass-input form-control" ></asp:TextBox>
+													<asp:TextBox ID="txtEmail" runat="server"  class="pass-input form-control" placeholder="Enter Email" ></asp:TextBox>
 													<span class="input-group-text border-start-0">
 														<i class="ti ti-mail"></i> <!-- 'tabler' is not defined as a variable -->
 
@@ -107,47 +107,23 @@
 												<asp:Button ID="Button1" runat="server" Text="Login"  class="btn btn-primary w-20" OnClick="btnLogin_Click"/>
 											</div>
 											
-											@* <div class="text-center">
-												<h6 class="fw-normal text-dark mb-0">
-													Don’t have an account?
-													<a asp-action="UserProfile" asp-controller="Employee" class="hover-a"> Create Account</a>
-												</h6>
-											</div> *@
-											<div class="login-or">
-												<span class="span-or">Or</span>
-											</div>
+											
+											
 											<div class="mt-2">
 												<div class="d-flex align-items-center justify-content-center flex-wrap">
-													@* <div class="text-center me-2 flex-fill">
-														<a href="javascript:void(0);"
-														   class="br-10 p-2 btn btn-info d-flex align-items-center justify-content-center">
-															<img class="img-fluid m-1" src="https://smarthr.dreamstechnologies.com/html/template/assets/img/icons/facebook-logo.svg" alt="Facebook">
-														</a>
-													</div> *@
-												@* 	<div class="text-center me-2 flex-fill">
-														<a href="javascript:void(0);" 
-														   class="br-10 p-2 btn btn-outline-light border d-flex align-items-center justify-content-center">
-															<img class="img-fluid m-1" src="https://smarthr.dreamstechnologies.com/html/template/assets/img/icons/google-logo.svg" alt="Facebook">
-														</a>
-
-													</div> *@
+												
 
 												
 												
 
-													@* <div class="text-center me-2 flex-fill">
+													<div class="text-center me-2 flex-fill">
 														<a href="/Auth/GoogleResponse"
 														   class="br-10 p-2 btn btn-outline-light border d-flex align-items-center justify-content-center">
 															<img class="img-fluid m-1" src="https://smarthr.dreamstechnologies.com/html/template/assets/img/icons/google-logo.svg" alt="Google">
 															<span>Sign in with Google</span>
 														</a>
-													</div> *@
-													@* <div class="text-center flex-fill">
-														<a href="javascript:void(0);"
-														   class="bg-dark br-10 p-2 btn btn-dark d-flex align-items-center justify-content-center">
-															<img class="img-fluid m-1" src="https://smarthr.dreamstechnologies.com/html/template/assets/img/icons/apple-logo.svg" alt="Apple">
-														</a>
-													</div> *@
+													</div> 
+												
 												</div>
 											</div>
 										</div>

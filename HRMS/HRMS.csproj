@@ -65,6 +65,8 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Controller\AdminTimesheetM.aspx" />
+    <Content Include="Controller\ApplyLeave.aspx" />
     <Content Include="Controller\assets\css\animate.css" />
     <Content Include="Controller\assets\css\bootstrap-datetimepicker.min.css" />
     <Content Include="Controller\assets\css\bootstrap.min.css" />
@@ -1992,9 +1994,16 @@
     <Content Include="Controller\assets\plugins\twitter-bootstrap-wizard\jquery.bootstrap.wizard.min.js" />
     <Content Include="Controller\assets\plugins\twitter-bootstrap-wizard\prettify.js" />
     <Content Include="Controller\AdminHome.aspx" />
+    <Content Include="Controller\Attendance.aspx" />
     <Content Include="Controller\AuthController.aspx" />
+    <Content Include="Controller\DepartmentLeaveDetailsM.aspx" />
+    <Content Include="Controller\ManageLeaveSettingA.aspx" />
     <Content Include="Controller\ManagerHome.aspx" />
+    <Content Include="Controller\SelectPayslipMonth.aspx" />
+    <Content Include="Controller\Timesheets.aspx" />
     <Content Include="Controller\UserHome.aspx" />
+    <Content Include="Controller\ViewLeaveRequestsM.aspx" />
+    <Content Include="Controller\ViewMyLeaveRequest.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -2012,12 +2021,47 @@
     <Compile Include="Controller\AdminHome.aspx.designer.cs">
       <DependentUpon>AdminHome.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\AdminTimesheetM.aspx.cs">
+      <DependentUpon>AdminTimesheetM.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminTimesheetM.aspx.designer.cs">
+      <DependentUpon>AdminTimesheetM.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ApplyLeave.aspx.cs">
+      <DependentUpon>ApplyLeave.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ApplyLeave.aspx.designer.cs">
+      <DependentUpon>ApplyLeave.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Attendance.aspx.cs">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Attendance.aspx.designer.cs">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\AuthController.aspx.cs">
       <DependentUpon>AuthController.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\AuthController.aspx.designer.cs">
       <DependentUpon>AuthController.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\DepartmentLeaveDetailsM.aspx.cs">
+      <DependentUpon>DepartmentLeaveDetailsM.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\DepartmentLeaveDetailsM.aspx.designer.cs">
+      <DependentUpon>DepartmentLeaveDetailsM.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ManageLeaveSettingA.aspx.cs">
+      <DependentUpon>ManageLeaveSettingA.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ManageLeaveSettingA.aspx.designer.cs">
+      <DependentUpon>ManageLeaveSettingA.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Manager.Master.cs">
       <DependentUpon>Manager.Master</DependentUpon>
@@ -2033,6 +2077,20 @@
     <Compile Include="Controller\ManagerHome.aspx.designer.cs">
       <DependentUpon>ManagerHome.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\SelectPayslipMonth.aspx.cs">
+      <DependentUpon>SelectPayslipMonth.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\SelectPayslipMonth.aspx.designer.cs">
+      <DependentUpon>SelectPayslipMonth.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Timesheets.aspx.cs">
+      <DependentUpon>Timesheets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Timesheets.aspx.designer.cs">
+      <DependentUpon>Timesheets.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2047,16 +2105,41 @@
     <Compile Include="Controller\UserHome.aspx.designer.cs">
       <DependentUpon>UserHome.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\ViewLeaveRequestsM.aspx.cs">
+      <DependentUpon>ViewLeaveRequestsM.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ViewLeaveRequestsM.aspx.designer.cs">
+      <DependentUpon>ViewLeaveRequestsM.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ViewMyLeaveRequest.aspx.cs">
+      <DependentUpon>ViewMyLeaveRequest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ViewMyLeaveRequest.aspx.designer.cs">
+      <DependentUpon>ViewMyLeaveRequest.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Interface\IAuthService.cs" />
+    <Compile Include="Models\Activitys.cs" />
+    <Compile Include="Models\AddAdminDocName.cs" />
+    <Compile Include="Models\AddEmployeeDocName.cs" />
+    <Compile Include="Models\AddTrainingViewModel.cs" />
+    <Compile Include="Models\AdminDocuments.cs" />
+    <Compile Include="Models\Attendance.cs" />
+    <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\Chat.cs" />
     <Compile Include="Models\Department.cs" />
+    <Compile Include="Models\DepartmentLeaves.cs" />
     <Compile Include="Models\Designation.cs" />
     <Compile Include="Models\EventModel.cs" />
     <Compile Include="Models\LeaveBalance.cs" />
     <Compile Include="Models\LeaveRequest.cs" />
     <Compile Include="Models\LoginDTO.cs" />
+    <Compile Include="Models\MasterLeaveType.cs" />
     <Compile Include="Models\Projects.cs" />
     <Compile Include="Models\Role.cs" />
     <Compile Include="Models\Timesheet.cs" />
+    <Compile Include="Models\Timesheets.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AuthService.cs" />

@@ -1189,12 +1189,12 @@
 										<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 										<ul>
 											
-											<li><a href="javascript:void(0);">Apply Leave</a></li>
-											<li><a href="javascript:void(0);">Leave Details</a></li>
+											<li><a href="ApplyLeave.aspx">Apply Leave</a></li>
+											<li><a href="DepartmentLeaveDetails.aspx">Leave Details</a></li>
 										</ul>
 									</li>
-									<li><a href="javascript:void(0);">Attendance (Employee)</a></li>
-									<li><a href="javascript:void(0);">Timesheet</a></li>
+									<li><a href="Attendance.aspx">Attendance (Employee)</a></li>
+									<li><a href="Timesheets.aspx">Timesheet</a></li>
 									
 								</ul>
 							</li>
@@ -1205,7 +1205,7 @@
 									<span class="menu-arrow"></span>
 								</a>
 								<ul>
-									<li><a href="javascript:void(0);">Payslip</a></li>
+									<li><a href="SelectPayslipMonth.aspx">Payslip</a></li>
 								</ul>
 							</li>
 

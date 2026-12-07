@@ -1181,9 +1181,9 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 								<ul>
-									<li><a href="javascript:void(0);">Leave Approval</a></li>
-									<li><a href="javascript:void(0);">Timesheet Approval</a></li>
-									<li><a href="javascript:void(0);">Leave Allocation</a></li>
+									<li><a href="ViewLeaveRequestsM.aspx">Leave Approval</a></li>
+									<li><a href="AdminTimeSheetM.aspx">Timesheet Approval</a></li>
+									<li><a href="DepartmentLeaveDetailsM.aspx">Leave Allocation</a></li>
 								</ul>
 							</li>
 						</ul>
