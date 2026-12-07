@@ -377,9 +377,9 @@
 											<span class="menu-arrow"></span>
 										</a>
 										<ul>
-											<li><a href="javascript:void(0);">Training List</a></li>
-											<li><a href="javascript:void(0);">Trainers</a></li>
-											<li><a href="javascript:void(0);">Training Type</a></li>
+											<li><a href="ATrainingList.aspx">Training List</a></li>
+											<li><a href="ATrainers.aspx">Trainers</a></li>
+											<li><a href="ATrainingType.aspx">Training Type</a></li>
 										</ul>
 									</li>
 									<li><a href="javascript:void(0);"><span>Promotion</span></a></li>
@@ -1187,9 +1187,9 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a href="javascript:void(0);">Add  Event</a></li>
-							<li><a href="javascript:void(0);">Add Master Event</a></li>
-							<li><a href="javascript:void(0);">Event List</a></li>
+							<li><a href="Event.aspx">Add  Event</a></li>
+							<li><a href="AEventType.aspx">Add Master Event</a></li>
+							<li><a href="AdminEventList.aspx">Event List</a></li>
 
 						</ul>
 					</li>
@@ -1201,9 +1201,9 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a href="javascript:void(0);">Training List</a></li>
-							<li><a href="javascript:void(0);"> Trainers</a></li>
-							<li><a href="javascript:void(0);">Training Type</a></li>
+							<li><a href="ATrainingList.aspx">Training List</a></li>
+							<li><a href="ATrainers.aspx"> Trainers</a></li>
+							<li><a href="ATrainingType.aspx">Training Type</a></li>
 						</ul>
 					</li>
 
