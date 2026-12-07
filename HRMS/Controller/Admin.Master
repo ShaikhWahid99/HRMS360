@@ -1288,7 +1288,7 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a href="<%= ResolveUrl("~/Controller/ProjectList.aspx") %>">Project</a></li>
+								<li><a href="<%= ResolveUrl("~/Controller/Admin/ProjectList.aspx") %>">Project</a></li>
 								<li><a href="javascript:void(0);">Task</a></li>
 							<li><a href="javascript:void(0);">TaskBoard</a></li>
 							</ul>
@@ -1344,8 +1344,8 @@
 						</ul>
 					</li>
 
-					<li ><a href="<%= ResolveUrl("~/Controller/promotion.aspx") %>"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
-					<li><a href="<%= ResolveUrl("~/Controller/resignation.aspx") %>"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
+					<li ><a href="<%= ResolveUrl("~/Controller/Admin/promotion.aspx") %>"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
+					<li><a href="<%= ResolveUrl("~/Controller/Admin/resignation.aspx") %>"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
 					<li><a href="javascript:void(0);"><span><i class="ti ti-circle-x"></i>Termination</span></a></li>
 
 					<li class="submenu">

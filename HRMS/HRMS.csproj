@@ -91,8 +91,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Controller\AddPromotion.aspx" />
-    <Content Include="Controller\AddResignation.aspx" />
+    <Content Include="Controller\Admin\AddPromotion.aspx" />
+    <Content Include="Controller\Admin\AddResignation.aspx" />
     <Content Include="Controller\assets\css\animate.css" />
     <Content Include="Controller\assets\css\bootstrap-datetimepicker.min.css" />
     <Content Include="Controller\assets\css\bootstrap.min.css" />
@@ -2021,29 +2021,29 @@
     <Content Include="Controller\assets\plugins\twitter-bootstrap-wizard\prettify.js" />
     <Content Include="Controller\Admin\AdminDash.aspx" />
     <Content Include="Controller\AuthController.aspx" />
-    <Content Include="Controller\EditPromotion.aspx" />
-    <Content Include="Controller\EditResignation.aspx" />
-    <Content Include="Controller\promotion.aspx" />
-    <Content Include="Controller\Resignation.aspx" />
-    <Content Include="Controller\ProjectList.aspx" />
+    <Content Include="Controller\Admin\EditPromotion.aspx" />
+    <Content Include="Controller\Admin\EditResignation.aspx" />
+    <Content Include="Controller\Admin\promotion.aspx" />
+    <Content Include="Controller\Admin\Resignation.aspx" />
+    <Content Include="Controller\Admin\ProjectList.aspx" />
     <Content Include="Controller\Employee\EmployeeDash.aspx" />
     <Content Include="Controller\Manager\ManagerDash.aspx" />
     <Content Include="GoogleLoginCallback.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Controller\AddPromotion.aspx.cs">
+    <Compile Include="Controller\Admin\AddPromotion.aspx.cs">
       <DependentUpon>AddPromotion.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controller\AddPromotion.aspx.designer.cs">
+    <Compile Include="Controller\Admin\AddPromotion.aspx.designer.cs">
       <DependentUpon>AddPromotion.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Controller\AddResignation.aspx.cs">
+    <Compile Include="Controller\Admin\AddResignation.aspx.cs">
       <DependentUpon>AddResignation.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controller\AddResignation.aspx.designer.cs">
+    <Compile Include="Controller\Admin\AddResignation.aspx.designer.cs">
       <DependentUpon>AddResignation.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Admin.Master.cs">
@@ -2067,18 +2067,18 @@
     <Compile Include="Controller\AuthController.aspx.designer.cs">
       <DependentUpon>AuthController.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Controller\EditPromotion.aspx.cs">
+    <Compile Include="Controller\Admin\EditPromotion.aspx.cs">
       <DependentUpon>EditPromotion.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controller\EditPromotion.aspx.designer.cs">
+    <Compile Include="Controller\Admin\EditPromotion.aspx.designer.cs">
       <DependentUpon>EditPromotion.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Controller\EditResignation.aspx.cs">
+    <Compile Include="Controller\Admin\EditResignation.aspx.cs">
       <DependentUpon>EditResignation.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controller\EditResignation.aspx.designer.cs">
+    <Compile Include="Controller\Admin\EditResignation.aspx.designer.cs">
       <DependentUpon>EditResignation.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Employee\EmployeeDash.aspx.cs">
@@ -2102,25 +2102,25 @@
     <Compile Include="Controller\Manager\ManagerDash.aspx.designer.cs">
       <DependentUpon>ManagerDash.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Controller\ProjectList.aspx.cs">
+    <Compile Include="Controller\Admin\ProjectList.aspx.cs">
       <DependentUpon>ProjectList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controller\ProjectList.aspx.designer.cs">
+    <Compile Include="Controller\Admin\ProjectList.aspx.designer.cs">
       <DependentUpon>ProjectList.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Controller\promotion.aspx.cs">
+    <Compile Include="Controller\Admin\promotion.aspx.cs">
       <DependentUpon>promotion.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controller\promotion.aspx.designer.cs">
+    <Compile Include="Controller\Admin\promotion.aspx.designer.cs">
       <DependentUpon>promotion.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Controller\Resignation.aspx.cs">
+    <Compile Include="Controller\Admin\Resignation.aspx.cs">
       <DependentUpon>Resignation.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controller\Resignation.aspx.designer.cs">
+    <Compile Include="Controller\Admin\Resignation.aspx.designer.cs">
       <DependentUpon>Resignation.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\User.Master.cs">
