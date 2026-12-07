@@ -1345,7 +1345,7 @@
 
 					<li ><a href="<%= ResolveUrl("~/Controller/promotion.aspx") %>"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
 					<li><a href="<%= ResolveUrl("~/Controller/resignation.aspx") %>"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
-					<li><a href="javascript:void(0);"><span><i class="ti ti-circle-x"></i>Termination</span></a></li>
+					<li><a href="<%= ResolveUrl("~/Controller/Termination.aspx") %>"><i class="ti ti-user-x"></i><span>Termination</span></a></li>
 
 					<li class="submenu">
 						<a href="javascript:void(0);">

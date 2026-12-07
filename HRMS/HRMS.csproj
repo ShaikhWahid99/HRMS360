@@ -2002,6 +2002,7 @@
     <Content Include="Controller\ManagerHome.aspx" />
     <Content Include="Controller\promotion.aspx" />
     <Content Include="Controller\Resignation.aspx" />
+    <Content Include="Controller\Termination.aspx" />
     <Content Include="Controller\UserHome.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -2082,6 +2083,13 @@
     </Compile>
     <Compile Include="Controller\Resignation.aspx.designer.cs">
       <DependentUpon>Resignation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Termination.aspx.cs">
+      <DependentUpon>Termination.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Termination.aspx.designer.cs">
+      <DependentUpon>Termination.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
