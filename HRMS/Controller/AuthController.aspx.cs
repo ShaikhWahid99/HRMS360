@@ -9,6 +9,9 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
+using Microsoft.Owin.Security;
+using Microsoft.Owin;
+
 namespace HRMS.Controller
 {
     public partial class AuthController : System.Web.UI.Page
@@ -35,17 +38,17 @@ namespace HRMS.Controller
                     if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
                         r["RoleName"].Equals("Admin") && r["Status"].Equals("Active"))
                     {
-                        Response.Redirect("AdminHome.aspx");
+                        Response.Redirect("Admin/AdminDash.aspx");
                     }
                     else if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
                         r["RoleName"].Equals("Employee") && r["Status"].Equals("Active"))
                     {
-                        Response.Redirect("UserHome.aspx");
+                        Response.Redirect("Employee/EmployeeDash.aspx");
                     }
                     else if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
                       r["RoleName"].Equals("Manager") && r["Status"].Equals("Active"))
                     {
-                        Response.Redirect("ManagerHome.aspx");
+                        Response.Redirect("Manager/ManagerDash.aspx");
                     }
                  
 
@@ -59,9 +62,20 @@ namespace HRMS.Controller
 
         protected void btnGoogleLogin_Click(object sender, EventArgs e)
         {
+            var properties = new AuthenticationProperties
+            {
+                RedirectUri = ResolveUrl("~/GoogleLoginCallback.aspx")
+            };
 
+            Context.GetOwinContext()
+                   .Authentication
+                   .Challenge(properties, "Google");
+
+            Response.StatusCode = 401;
+
+            Context.ApplicationInstance.CompleteRequest();
         }
 
-       
+
     }
 }
