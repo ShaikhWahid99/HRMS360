@@ -65,6 +65,9 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Controller\AddLeaveDeptwiseA.aspx" />
+    <Content Include="Controller\AddLeaveTypeA.aspx" />
+    <Content Include="Controller\AdminAttendanceListA.aspx" />
     <Content Include="Controller\AdminTimesheetM.aspx" />
     <Content Include="Controller\ApplyLeave.aspx" />
     <Content Include="Controller\assets\css\animate.css" />
@@ -2000,6 +2003,7 @@
     <Content Include="Controller\ManageLeaveSettingA.aspx" />
     <Content Include="Controller\ManagerHome.aspx" />
     <Content Include="Controller\SelectPayslipMonth.aspx" />
+    <Content Include="Controller\Testing.aspx" />
     <Content Include="Controller\Timesheets.aspx" />
     <Content Include="Controller\UserHome.aspx" />
     <Content Include="Controller\ViewLeaveRequestsM.aspx" />
@@ -2007,12 +2011,33 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controller\AddLeaveDeptwiseA.aspx.cs">
+      <DependentUpon>AddLeaveDeptwiseA.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AddLeaveDeptwiseA.aspx.designer.cs">
+      <DependentUpon>AddLeaveDeptwiseA.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AddLeaveTypeA.aspx.cs">
+      <DependentUpon>AddLeaveTypeA.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AddLeaveTypeA.aspx.designer.cs">
+      <DependentUpon>AddLeaveTypeA.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\Admin.Master.designer.cs">
       <DependentUpon>Admin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminAttendanceListA.aspx.cs">
+      <DependentUpon>AdminAttendanceListA.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminAttendanceListA.aspx.designer.cs">
+      <DependentUpon>AdminAttendanceListA.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\AdminHome.aspx.cs">
       <DependentUpon>AdminHome.aspx</DependentUpon>
@@ -2083,6 +2108,13 @@
     </Compile>
     <Compile Include="Controller\SelectPayslipMonth.aspx.designer.cs">
       <DependentUpon>SelectPayslipMonth.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Testing.aspx.cs">
+      <DependentUpon>Testing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Testing.aspx.designer.cs">
+      <DependentUpon>Testing.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Timesheets.aspx.cs">
       <DependentUpon>Timesheets.aspx</DependentUpon>

@@ -17,61 +17,44 @@ namespace HRMS.Controller
 
         }
 
-        protected void gvLeaveRequests_RowCommand(object sender, GridViewCommandEventArgs e)
+
+        protected void rptLeaveRequests_ItemCommand(
+   object source, RepeaterCommandEventArgs e)
         {
-            if (e.CommandName == "Approve" || e.CommandName == "Reject")
+            int leaveId = Convert.ToInt32(e.CommandArgument);
+
+            if (e.CommandName == "ApproveLeave")
             {
-                int leaveRequestId = Convert.ToInt32(e.CommandArgument);
-
-                string status = e.CommandName == "Approve"
-                    ? "Approved"
-                    : "Rejected";
-
-                using (SqlConnection con = new SqlConnection(
-                    ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString))
-                {
-                    string query = @"UPDATE LeaveRequests
-                             SET Status = @Status
-                             WHERE LeaveRequestId = @LeaveRequestId";
-
-                    using (SqlCommand cmd = new SqlCommand(query, con))
-                    {
-                        cmd.Parameters.AddWithValue("@Status", status);
-                        cmd.Parameters.AddWithValue("@LeaveRequestId", leaveRequestId);
-
-                        con.Open();
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-
-                BindLeaveRequests();
+                // Approve leave functionality
+            }
+            else if (e.CommandName == "RejectLeave")
+            {
+                // Reject leave functionality
             }
         }
-        private void BindLeaveRequests()
+        protected void rptLeaveRequests_ItemDataBound(
+    object sender, RepeaterItemEventArgs e)
         {
-            using (SqlConnection con = new SqlConnection(
-                ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString))
+            if (e.Item.ItemType == ListItemType.Item ||
+                e.Item.ItemType == ListItemType.AlternatingItem)
             {
-                string query = @"SELECT LeaveRequestId, LeaveType, StartDate,
-                         EndDate, Reason, NumberOfDays, Status
-                         FROM LeaveRequests";
+                Label lblStatus =
+                    (Label)e.Item.FindControl("lblStatus");
 
-                using (SqlDataAdapter da = new SqlDataAdapter(query, con))
+                if (lblStatus != null)
                 {
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
+                    string status = lblStatus.Text.Trim().ToLower();
 
-                    gvLeaveRequests.DataSource = dt;
-                    gvLeaveRequests.DataBind();
+                    if (status == "approved")
+                        lblStatus.CssClass = "leave-status approved";
+
+                    else if (status == "rejected")
+                        lblStatus.CssClass = "leave-status rejected";
+
+                    else
+                        lblStatus.CssClass = "leave-status pending";
                 }
             }
-        }
-        protected void gvLeaveRequests_PageIndexChanging(
-    object sender, GridViewPageEventArgs e)
-        {
-            gvLeaveRequests.PageIndex = e.NewPageIndex;
-
-            BindLeaveRequests();
         }
     }
 }

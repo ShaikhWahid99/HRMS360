@@ -1190,7 +1190,7 @@
 										<ul>
 											
 											<li><a href="ApplyLeave.aspx">Apply Leave</a></li>
-											<li><a href="DepartmentLeaveDetails.aspx">Leave Details</a></li>
+											<li><a href="DepartmentLeaveDetailsM.aspx">Leave Details</a></li>
 										</ul>
 									</li>
 									<li><a href="Attendance.aspx">Attendance (Employee)</a></li>

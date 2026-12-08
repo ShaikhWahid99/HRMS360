@@ -11,28 +11,49 @@ namespace HRMS.Controller
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+           
+        }
+
+        protected void rptDepartmentLeave_ItemCommand(
+             object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName == "DeleteDepartmentLeave")
             {
-                BindDepartmentLeaves();
+                int id = Convert.ToInt32(e.CommandArgument);
+
+                // Call your delete service method here.
+
+                // BindDepartmentLeaves();
             }
         }
 
-        private void BindDepartmentLeaves()
+        protected void rptDepartmentLeave_ItemDataBound(
+            object sender, RepeaterItemEventArgs e)
         {
-            // Your database binding code
+            if (e.Item.ItemType == ListItemType.Item ||
+                e.Item.ItemType == ListItemType.AlternatingItem)
+            {
+                Label lblStatus =
+                    (Label)e.Item.FindControl("lblStatus");
+
+                if (lblStatus != null)
+                {
+                    if (lblStatus.Text == "Active")
+                    {
+                        lblStatus.CssClass = "leave-status active";
+                    }
+                    else
+                    {
+                        lblStatus.CssClass = "leave-status inactive";
+                    }
+                }
+            }
         }
 
-        protected void gvDepartmentLeaves_RowCommand(
-            object sender, GridViewCommandEventArgs e)
+        protected void btnUpdateLeave_Click(
+            object sender, EventArgs e)
         {
-            if (e.CommandName == "DeleteLeave")
-            {
-                int leaveTypeId = Convert.ToInt32(e.CommandArgument);
-
-                // Call your delete service method here
-
-                BindDepartmentLeaves();
-            }
+            // Update functionality will go here.
         }
     }
 }

@@ -1324,7 +1324,7 @@
 								</ul>
 							</li>
 
-							<li><a href="javascript:void(0);">Attendance (Admin)</a></li>
+							<li><a href="AdminAttendanceListA.aspx">Attendance (Admin)</a></li>
 							<li><a href="AdminTimesheetM.aspx">Timesheet</a></li>
 							
 						</ul>
