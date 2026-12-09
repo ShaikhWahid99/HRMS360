@@ -1290,7 +1290,7 @@
 							<ul>
 								<li><a href="<%= ResolveUrl("~/Controller/Admin/ProjectList.aspx") %>">Project</a></li>
 								<li><a href="<%= ResolveUrl("~/Controller/Admin/TaskList.aspx") %>">Task</a></li>
-							<li><a href="javascript:void(0);">TaskBoard</a></li>
+							<li><a href="<%= ResolveUrl("~/Controller/Admin/TaskBoard.aspx") %>">TaskBoard</a></li>
 							</ul>
 						</li>
 
