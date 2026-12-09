@@ -91,6 +91,7 @@
   <ItemGroup>
     <Content Include="Controller\Admin\AddPromotion.aspx" />
     <Content Include="Controller\Admin\AddResignation.aspx" />
+    <Content Include="Controller\Admin\TaskForm.aspx" />
     <Content Include="Controller\Manager\AdminTimesheetM.aspx" />
     <Content Include="Controller\Employee\ApplyLeave.aspx" />
     <Content Include="Controller\Admin\AdminEventList.aspx" />
@@ -2030,6 +2031,7 @@
     <Content Include="Controller\Admin\ProjectList.aspx" />
     <Content Include="Controller\Employee\EmployeeDash.aspx" />
     <Content Include="Controller\Manager\ManagerDash.aspx" />
+    <Content Include="Controller\Admin\TaskList.aspx" />
     <Content Include="GoogleLoginCallback.aspx" />
     <Content Include="Controller\Employee\Attendance.aspx" />
     <Content Include="Controller\Manager\DepartmentLeaveDetailsM.aspx" />
@@ -2079,6 +2081,13 @@
     </Compile>
     <Compile Include="Controller\Admin\AdminDash.aspx.designer.cs">
       <DependentUpon>AdminDash.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\TaskForm.aspx.cs">
+      <DependentUpon>TaskForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\TaskForm.aspx.designer.cs">
+      <DependentUpon>TaskForm.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Manager\AdminTimesheetM.aspx.cs">
       <DependentUpon>AdminTimesheetM.aspx</DependentUpon>
@@ -2227,6 +2236,13 @@
     <Compile Include="Controller\Employee\Timesheets.aspx.designer.cs">
       <DependentUpon>Timesheets.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Admin\TaskList.aspx.cs">
+      <DependentUpon>TaskList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\TaskList.aspx.designer.cs">
+      <DependentUpon>TaskList.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2257,6 +2273,7 @@
     </Compile>
     <Compile Include="Interface\IAuthService.cs" />
     <Compile Include="Interface\IProjectService.cs" />
+    <Compile Include="Interface\ITaskService.cs" />
     <Compile Include="Models\Activitys.cs" />
     <Compile Include="Models\AddAdminDocName.cs" />
     <Compile Include="Models\AddEmployeeDocName.cs" />
@@ -2276,6 +2293,7 @@
     <Compile Include="Models\MasterLeaveType.cs" />
     <Compile Include="Models\Projects.cs" />
     <Compile Include="Models\Role.cs" />
+    <Compile Include="Models\Tasks.cs" />
     <Compile Include="Models\Timesheet.cs" />
     <Compile Include="Models\Timesheets.cs" />
     <Compile Include="Models\Trainers.cs" />
@@ -2286,6 +2304,7 @@
     <Compile Include="Services\ATrainersService.cs" />
     <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\ProjectService.cs" />
+    <Compile Include="Services\TaskService.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Services\TrainingTypeService.cs" />
   </ItemGroup>
