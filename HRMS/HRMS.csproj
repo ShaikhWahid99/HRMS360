@@ -91,6 +91,8 @@
   <ItemGroup>
     <Content Include="Controller\Admin\AddPromotion.aspx" />
     <Content Include="Controller\Admin\AddResignation.aspx" />
+    <Content Include="Controller\Admin\TaskBoard.aspx" />
+    <Content Include="Controller\Admin\TaskBoardForm.aspx" />
     <Content Include="Controller\Admin\TaskForm.aspx" />
     <Content Include="Controller\Manager\AdminTimesheetM.aspx" />
     <Content Include="Controller\Employee\ApplyLeave.aspx" />
@@ -2032,6 +2034,12 @@
     <Content Include="Controller\Employee\EmployeeDash.aspx" />
     <Content Include="Controller\Manager\ManagerDash.aspx" />
     <Content Include="Controller\Admin\TaskList.aspx" />
+    <Content Include="Employeeimages\employee_1.jpg" />
+    <Content Include="Employeeimages\employee_2.jpg" />
+    <Content Include="Employeeimages\employee_3.jpg" />
+    <Content Include="Employeeimages\employee_4.jpg" />
+    <Content Include="Employeeimages\employee_5.jpg" />
+    <Content Include="Employeeimages\employee_6.jpg" />
     <Content Include="GoogleLoginCallback.aspx" />
     <Content Include="Controller\Employee\Attendance.aspx" />
     <Content Include="Controller\Manager\DepartmentLeaveDetailsM.aspx" />
@@ -2081,6 +2089,20 @@
     </Compile>
     <Compile Include="Controller\Admin\AdminDash.aspx.designer.cs">
       <DependentUpon>AdminDash.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\TaskBoard.aspx.cs">
+      <DependentUpon>TaskBoard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\TaskBoard.aspx.designer.cs">
+      <DependentUpon>TaskBoard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\TaskBoardForm.aspx.cs">
+      <DependentUpon>TaskBoardForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\TaskBoardForm.aspx.designer.cs">
+      <DependentUpon>TaskBoardForm.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Admin\TaskForm.aspx.cs">
       <DependentUpon>TaskForm.aspx</DependentUpon>
@@ -2273,6 +2295,7 @@
     </Compile>
     <Compile Include="Interface\IAuthService.cs" />
     <Compile Include="Interface\IProjectService.cs" />
+    <Compile Include="Interface\ITaskBoardService.cs" />
     <Compile Include="Interface\ITaskService.cs" />
     <Compile Include="Models\Activitys.cs" />
     <Compile Include="Models\AddAdminDocName.cs" />
@@ -2293,6 +2316,7 @@
     <Compile Include="Models\MasterLeaveType.cs" />
     <Compile Include="Models\Projects.cs" />
     <Compile Include="Models\Role.cs" />
+    <Compile Include="Models\TaskBoards.cs" />
     <Compile Include="Models\Tasks.cs" />
     <Compile Include="Models\Timesheet.cs" />
     <Compile Include="Models\Timesheets.cs" />
@@ -2304,6 +2328,7 @@
     <Compile Include="Services\ATrainersService.cs" />
     <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\ProjectService.cs" />
+    <Compile Include="Services\TaskBoardService.cs" />
     <Compile Include="Services\TaskService.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Services\TrainingTypeService.cs" />
