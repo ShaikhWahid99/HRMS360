@@ -1,8 +1,10 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/Admin.Master" AutoEventWireup="true" CodeBehind="ATrainers.aspx.cs" Inherits="HRMS.Controller.ATrainers" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 
-<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">    <!-- Breadcrumb -->
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <!-- Breadcrumb -->
     <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
         <div class="my-auto mb-2">
             <h2 class="mb-1">Training Type</h2>
@@ -43,8 +45,7 @@
             <div class="d-flex my-xl-auto right-content align-items-center flex-wrap row-gap-3">
                 <div class="dropdown">
                     <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
-                        data-bs-toggle="dropdown">
-                        Sort By : Recently Added
+                        data-bs-toggle="dropdown">Sort By : Recently Added
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end p-3">
                         <li><a href="javascript:void(0);" class="dropdown-item">Recently Added</a></li>
@@ -130,131 +131,130 @@
         </div>
     </div>
 
-</div>
-
-<div class="footer d-sm-flex align-items-center justify-content-between border-top bg-white p-3">
-    <p class="mb-0">2014 - 2025 &copy; SmartHR.</p>
-    <p>Designed &amp; Developed By <a href="javascript:void(0);" class="text-primary">Dreams</a></p>
-</div>
-
-</div>
+    <div class="footer d-sm-flex align-items-center justify-content-between border-top bg-white p-3">
+        <p class="mb-0">2014 - 2025 &copy; SmartHR.</p>
+        <p>Designed &amp; Developed By <a href="javascript:void(0);" class="text-primary">Dreams</a></p>
+    </div>
 
 
-<!-- ADD TRAINING TYPE MODAL -->
-<div class="modal fade" id="add_training_type" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered modal-md">
-        <div class="modal-content">
 
-            <div class="modal-header">
-                <h4 class="modal-title">Add Training Type</h4>
-                <button type="button" class="btn-close custom-btn-close"
-                    data-bs-dismiss="modal" aria-label="Close">
-                    <i class="ti ti-x"></i>
-                </button>
-            </div>
+    <!-- ADD TRAINING TYPE MODAL -->
+    <div class="modal fade" id="add_training_type" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+            <div class="modal-content">
 
-            <div class="modal-body pb-0">
-                <div class="row">
-
-                    <div class="col-md-12">
-                        <div class="mb-3">
-                            <label class="form-label">Type</label>
-                            <asp:TextBox ID="txtType" runat="server"
-                                CssClass="form-control" placeholder="Enter Training Type" />
-                        </div>
-                    </div>
-
-                    <div class="col-md-12">
-                        <div class="mb-3">
-                            <label class="form-label">Description</label>
-                            <asp:TextBox ID="txtDescription" runat="server"
-                                CssClass="form-control" TextMode="MultiLine" Rows="3" />
-                        </div>
-                    </div>
-
-                    <div class="col-md-12">
-                        <div class="mb-3">
-                            <label class="form-label">Status</label>
-                            <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-select">
-                                <asp:ListItem Text="Active" Value="Active" Selected="True" />
-                                <asp:ListItem Text="Inactive" Value="Inactive" />
-                            </asp:DropDownList>
-                        </div>
-                    </div>
-
+                <div class="modal-header">
+                    <h4 class="modal-title">Add Training Type</h4>
+                    <button type="button" class="btn-close custom-btn-close"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ti ti-x"></i>
+                    </button>
                 </div>
+
+                <div class="modal-body pb-0">
+                    <div class="row">
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Type</label>
+                                <asp:TextBox ID="txtType" runat="server"
+                                    CssClass="form-control" placeholder="Enter Training Type" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <asp:TextBox ID="txtDescription" runat="server"
+                                    CssClass="form-control" TextMode="MultiLine" Rows="3" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Status</label>
+                                <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-select">
+                                    <asp:ListItem Text="Active" Value="Active" Selected="True" />
+                                    <asp:ListItem Text="Inactive" Value="Inactive" />
+                                </asp:DropDownList>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+
+                    <asp:Button ID="btnAdd" runat="server"
+                        Text="Add Training Type"
+                        CssClass="btn btn-primary"
+                        OnClick="btnAdd_Click" />
+                </div>
+
             </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
-
-                <asp:Button ID="btnAdd" runat="server"
-                    Text="Add Training Type"
-                    CssClass="btn btn-primary"
-                    OnClick="btnAdd_Click" />
-            </div>
-
         </div>
     </div>
-</div>
 
 
-<!-- EDIT TRAINING TYPE MODAL -->
-<div class="modal fade" id="edit_training_type" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered modal-md">
-        <div class="modal-content">
+    <!-- EDIT TRAINING TYPE MODAL -->
+    <div class="modal fade" id="edit_training_type" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+            <div class="modal-content">
 
-            <div class="modal-header">
-                <h4 class="modal-title">Edit Training Type</h4>
-                <button type="button" class="btn-close custom-btn-close"
-                    data-bs-dismiss="modal" aria-label="Close">
-                    <i class="ti ti-x"></i>
-                </button>
-            </div>
-
-            <div class="modal-body pb-0">
-                <div class="row">
-
-                    <asp:HiddenField ID="hfTrainingTypeId" runat="server" />
-
-                    <div class="col-md-12">
-                        <div class="mb-3">
-                            <label class="form-label">Type</label>
-                            <asp:TextBox ID="txtEditType" runat="server" CssClass="form-control" />
-                        </div>
-                    </div>
-
-                    <div class="col-md-12">
-                        <div class="mb-3">
-                            <label class="form-label">Description</label>
-                            <asp:TextBox ID="txtEditDescription" runat="server"
-                                CssClass="form-control" TextMode="MultiLine" Rows="3" />
-                        </div>
-                    </div>
-
-                    <div class="col-md-12">
-                        <div class="mb-3">
-                            <label class="form-label">Status</label>
-                            <asp:DropDownList ID="ddlEditStatus" runat="server" CssClass="form-select">
-                                <asp:ListItem Text="Active" Value="Active" />
-                                <asp:ListItem Text="Inactive" Value="Inactive" />
-                            </asp:DropDownList>
-                        </div>
-                    </div>
-
+                <div class="modal-header">
+                    <h4 class="modal-title">Edit Training Type</h4>
+                    <button type="button" class="btn-close custom-btn-close"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ti ti-x"></i>
+                    </button>
                 </div>
+
+                <div class="modal-body pb-0">
+                    <div class="row">
+
+                        <asp:HiddenField ID="hfTrainingTypeId" runat="server" />
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Type</label>
+                                <asp:TextBox ID="txtEditType" runat="server" CssClass="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <asp:TextBox ID="txtEditDescription" runat="server"
+                                    CssClass="form-control" TextMode="MultiLine" Rows="3" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Status</label>
+                                <asp:DropDownList ID="ddlEditStatus" runat="server" CssClass="form-select">
+                                    <asp:ListItem Text="Active" Value="Active" />
+                                    <asp:ListItem Text="Inactive" Value="Inactive" />
+                                </asp:DropDownList>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+
+                    <asp:Button ID="btnUpdate" runat="server"
+                        Text="Save Changes"
+                        CssClass="btn btn-primary"
+                        OnClick="btnUpdate_Click" />
+                </div>
+
             </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
-
-                <asp:Button ID="btnUpdate" runat="server"
-                    Text="Save Changes"
-                    CssClass="btn btn-primary"
-                    OnClick="btnUpdate_Click" />
-            </div>
-
         </div>
-   
+    </div>
+
 </asp:Content>
 

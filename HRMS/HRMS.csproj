@@ -91,6 +91,12 @@
   <ItemGroup>
     <Content Include="Controller\Admin\AddPromotion.aspx" />
     <Content Include="Controller\Admin\AddResignation.aspx" />
+    <Content Include="Controller\Admin\Department.aspx" />
+    <Content Include="Controller\Admin\Designation.aspx" />
+    <Content Include="Controller\Admin\EmpList.aspx" />
+    <Content Include="Controller\Admin\EmployeeDetails.aspx" />
+    <Content Include="Controller\Admin\EmployeeGrid.aspx" />
+    <Content Include="Controller\Admin\Role.aspx" />
     <Content Include="Controller\Manager\AdminTimesheetM.aspx" />
     <Content Include="Controller\Employee\ApplyLeave.aspx" />
     <Content Include="Controller\Admin\AdminEventList.aspx" />
@@ -2080,6 +2086,48 @@
     <Compile Include="Controller\Admin\AdminDash.aspx.designer.cs">
       <DependentUpon>AdminDash.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Admin\Department.aspx.cs">
+      <DependentUpon>Department.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\Department.aspx.designer.cs">
+      <DependentUpon>Department.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\Designation.aspx.cs">
+      <DependentUpon>Designation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\Designation.aspx.designer.cs">
+      <DependentUpon>Designation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\EmpList.aspx.cs">
+      <DependentUpon>EmpList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\EmpList.aspx.designer.cs">
+      <DependentUpon>EmpList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\EmployeeDetails.aspx.cs">
+      <DependentUpon>EmployeeDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\EmployeeDetails.aspx.designer.cs">
+      <DependentUpon>EmployeeDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\EmployeeGrid.aspx.cs">
+      <DependentUpon>EmployeeGrid.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\EmployeeGrid.aspx.designer.cs">
+      <DependentUpon>EmployeeGrid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\Role.aspx.cs">
+      <DependentUpon>Role.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\Role.aspx.designer.cs">
+      <DependentUpon>Role.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Manager\AdminTimesheetM.aspx.cs">
       <DependentUpon>AdminTimesheetM.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2256,6 +2304,7 @@
       <DependentUpon>ViewMyLeaveRequest.aspx</DependentUpon>
     </Compile>
     <Compile Include="Interface\IAuthService.cs" />
+    <Compile Include="Interface\IDepartmentService.cs" />
     <Compile Include="Interface\IProjectService.cs" />
     <Compile Include="Models\Activitys.cs" />
     <Compile Include="Models\AddAdminDocName.cs" />
@@ -2285,6 +2334,7 @@
     <Compile Include="Services\AEventService.cs" />
     <Compile Include="Services\ATrainersService.cs" />
     <Compile Include="Services\AuthService.cs" />
+    <Compile Include="Services\DepartmentService.cs" />
     <Compile Include="Services\ProjectService.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Services\TrainingTypeService.cs" />

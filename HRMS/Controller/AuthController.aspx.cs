@@ -10,49 +10,36 @@ namespace HRMS.Controller
 {
     public partial class AuthController : System.Web.UI.Page
     {
-        SqlConnection con;
-        protected void Page_Load(object sender, EventArgs e)
-        {
-
-            string connStr = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
-            con = new SqlConnection(connStr);
-            con.Open();
-        }
-
+       
         protected void btnLogin_Click(object sender, EventArgs e)
         {
-            string Email = txtEmail.Text;
-            string Pass = txtPassword.Text;
+            string Email = txtEmail.Text.Replace("'", "''");
+            string Pass = txtPassword.Text.Replace("'", "''");
+
+            string connStr = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
+            SqlConnection con = new SqlConnection(connStr);
+            con.Open();
+
             string q = $"exec sp_Login '{Email}','{Pass}'";
             SqlCommand cmd = new SqlCommand(q, con);
             SqlDataReader r = cmd.ExecuteReader();
-            if (r.HasRows)
+
+            string role = "";
+            if (r.Read() && r["Status"].ToString() == "Active")
             {
-                while (r.Read())
-                {
-                    if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
-                        r["RoleName"].Equals("Admin") && r["Status"].Equals("Active"))
-                    {
-                        Response.Redirect("Admin/AdminDash.aspx");
-                    }
-                    else if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
-                        r["RoleName"].Equals("Employee") && r["Status"].Equals("Active"))
-                    {
-                        Response.Redirect("Employee/EmployeeDash.aspx");
-                    }
-                    else if (r["Email"].Equals(Email) && r["PasswordHash"].Equals(Pass) &&
-                      r["RoleName"].Equals("Manager") && r["Status"].Equals("Active"))
-                    {
-                        Response.Redirect("Manager/ManagerDash.aspx");
-                    }
-
-
-                }
+                role = r["RoleName"].ToString();
+                Session["UserName"] = r["Email"].ToString();
             }
+            con.Close();
+
+            if (role == "Admin")
+                Response.Redirect("Admin/AdminDash.aspx");
+            else if (role == "Employee")
+                Response.Redirect("Employee/EmployeeDash.aspx");
+            else if (role == "Manager")
+                Response.Redirect("Manager/ManagerDash.aspx");
             else
-            {
                 Response.Write("<script>alert('Invalid details')</script>");
-            }
         }
 
         protected void btnGoogleLogin_Click(object sender, EventArgs e)

@@ -5,15 +5,12 @@ namespace HRMS.Controller
 {
     public partial class AdminMaster : System.Web.UI.MasterPage
     {
-        
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (IsPostBack && Request.Form["logoutAction"] == "sidebar")
+            if (Session["UserName"] == null)
             {
-                Session.Clear();
-                Session.Abandon();
-                FormsAuthentication.SignOut();
-                Response.Redirect("../AuthController.aspx");
+                Response.Redirect("~/Controller/AuthController.aspx");
             }
         }
 
