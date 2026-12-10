@@ -1202,8 +1202,8 @@
 					<span class="menu-arrow"></span>
 				</a>
 				<ul>
-					<li><a href="javascript:void(0);" >Tickets</a></li>
-					<li><a href="javascript:void(0);">Ticket Details</a></li>
+					<li><a href="<%= ResolveUrl("~/Controller/Manager/ManagerTickets.aspx") %>">Tickets</a></li>
+					<li><a href="<%= ResolveUrl("~/Controller/Manager/ManagerTicketsDetail.aspx") %>">Ticket Details</a></li>
 				</ul>
 			</li>
 			<%--<li class="submenu">

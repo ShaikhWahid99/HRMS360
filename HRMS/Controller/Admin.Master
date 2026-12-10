@@ -4,1454 +4,1460 @@
 
 <html>
 <head runat="server">
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title><asp:ContentPlaceHolder ID="head" runat="server">Our Admin</asp:ContentPlaceHolder></title>
-	
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        <asp:ContentPlaceHolder ID="head" runat="server">Our Admin</asp:ContentPlaceHolder>
+    </title>
 
-	<!-- Template CSS -->
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/css/bootstrap.min.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/icons/feather/feather.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/tabler-icons/tabler-icons.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/select2/css/select2.min.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/fontawesome/css/fontawesome.min.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/fontawesome/css/all.min.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/css/bootstrap-datetimepicker.min.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/summernote/summernote-lite.min.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/daterangepicker/daterangepicker.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/flatpickr/flatpickr.min.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/simonwep/pickr/themes/nano.min.css") %>" />
-	<link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/css/style.css") %>" />
 
-	<!-- Supporting libraries -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
-	<link rel="stylesheet" href="https://cdn.datatables.net/2.2.1/css/dataTables.dataTables.css" />
-	<link rel="icon" href="<%= ResolveUrl("~/Controller/assets/img/favicon.png") %>" type="image/x-icon" />
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/css/bootstrap.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/icons/feather/feather.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/tabler-icons/tabler-icons.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/select2/css/select2.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/fontawesome/css/fontawesome.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/fontawesome/css/all.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/css/bootstrap-datetimepicker.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/summernote/summernote-lite.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/daterangepicker/daterangepicker.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/flatpickr/flatpickr.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/plugins/simonwep/pickr/themes/nano.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Controller/assets/css/style.css") %>" />
+
+    <!-- Supporting libraries -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.2.1/css/dataTables.dataTables.css" />
+    <link rel="icon" href="<%= ResolveUrl("~/Controller/assets/img/favicon.png") %>" type="image/x-icon" />
 </head>
 <body>
- <form id="form1" runat="server">
-     <!-- pasted-->
-     <div>
-         
-	<!-- Main Wrapper -->
-	<div class="main-wrapper">
+    <form id="form1" runat="server">
+        <!-- pasted-->
+        <div>
 
-		<!-- Header -->
-		<div class="header">
-<div class="main-header">
+            <!-- Main Wrapper -->
+            <div class="main-wrapper">
 
-	<div class="header-left">
-		<a href="#" class="logo">
-			<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="pic">
-		</a>
-		<a href="#" class="dark-logo">
-			<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
-		</a>
-	</div>
+                <!-- Header -->
+                <div class="header">
+                    <div class="main-header">
 
-	<a id="mobile_btn" class="mobile_btn" href="#sidebar">
-		<span class="bar-icon">
-			<span></span>
-			<span></span>
-			<span></span>
-		</span>
-	</a>
+                        <div class="header-left">
+                            <a href="#" class="logo">
+                                <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="pic">
+                            </a>
+                            <a href="#" class="dark-logo">
+                                <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
+                            </a>
+                        </div>
 
-	<div class="header-user">
-		<div class="nav user-menu nav-list">
+                        <a id="mobile_btn" class="mobile_btn" href="#sidebar">
+                            <span class="bar-icon">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </a>
 
-			<div class="me-auto d-flex align-items-center" id="header-search">
-				<a id="toggle_btn" href="javascript:void(0);" class="btn btn-menubar me-1">
-					<i class="ti ti-arrow-bar-to-left"></i>
-				</a>
-				<!-- Search -->
-				<div class="input-group input-group-flat d-inline-flex me-1">
-					<span class="input-icon-addon">
-						<i class="ti ti-search"></i>
-					</span>
-					<input type="text" class="form-control" placeholder="Search in Pulse360">
-					<span class="input-group-text">
-						<kbd>CTRL + / </kbd>
-					</span>
-				</div>
-				<!-- /Search -->
-				<div class="dropdown crm-dropdown">
-					<a href="#" class="btn btn-menubar me-1" data-bs-toggle="dropdown">
-						<i class="ti ti-layout-grid"></i>
-					</a>
-					<div class="dropdown-menu dropdown-lg dropdown-menu-start">
-						<div class="card mb-0 border-0 shadow-none">
-							<div class="card-header">
-								<h4>CRM</h4>
-							</div>
-							<div class="card-body pb-1">
-								<div class="row">
-									<div class="col-sm-6">
-										<a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
-											<span class="d-flex align-items-center me-3">
-												<i class="ti ti-user-shield text-default me-2"></i>Contacts
-											</span>
-											<i class="ti ti-arrow-right"></i>
-										</a>
-										<a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
-											<span class="d-flex align-items-center me-3">
-												<i class="ti ti-heart-handshake text-default me-2"></i>Deals
-											</span>
-											<i class="ti ti-arrow-right"></i>
-										</a>
-										<a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
-											<span class="d-flex align-items-center me-3">
-												<i class="ti ti-timeline-event-text text-default me-2"></i>Pipeline
-											</span>
-											<i class="ti ti-arrow-right"></i>
-										</a>
-									</div>
-									<div class="col-sm-6">
-										<a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
-											<span class="d-flex align-items-center me-3">
-												<i class="ti ti-building text-default me-2"></i>Companies
-											</span>
-											<i class="ti ti-arrow-right"></i>
-										</a>
-										<a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
-											<span class="d-flex align-items-center me-3">
-												<i class="ti ti-user-check text-default me-2"></i>Leads
-											</span>
-											<i class="ti ti-arrow-right"></i>
-										</a>
-										<a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
-											<span class="d-flex align-items-center me-3">
-												<i class="ti ti-activity text-default me-2"></i>Activities
-											</span>
-											<i class="ti ti-arrow-right"></i>
-										</a>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<a href="javascript:void(0);" class="btn btn-menubar">
-					<i class="ti ti-settings-cog"></i>
-				</a>
-			</div>
+                        <div class="header-user">
+                            <div class="nav user-menu nav-list">
 
-			<!-- Horizontal Single -->
-			<div class="sidebar sidebar-horizontal" id="horizontal-single">
-				<div class="sidebar-menu">
-					<div class="main-menu">
-						<ul class="nav-menu">
-							<li class="menu-title">
-								<span>Main</span>
-							</li>
-							<li class="submenu">
-								<a href="#" class="active">
-									<i class="ti ti-smart-home"></i><span>Dashboard</span>
-									<span class="menu-arrow"></span>
-								</a>
-								<ul>
-									<li><a href="javascript:void(0);" class="active">Admin Dashboard</a></li>
-									<li><a href="javascript:void(0);">Employee Dashboard</a></li>
-									<li><a href="javascript:void(0);">Deals Dashboard</a></li>
-									<li><a href="javascript:void(0);">Leads Dashboard</a></li>
-								</ul>
-							</li>
-							<li class="submenu">
-								<a href="#">
-									<i class="ti ti-user-star"></i><span>Super Admin</span>
-									<span class="menu-arrow"></span>
-								</a>
-								<ul>
-									<li><a href="javascript:void(0);">Dashboard</a></li>
-									<li><a href="javascript:void(0);">Companies</a></li>
-									<li><a href="javascript:void(0);">Subscriptions</a></li>
-									<li><a href="javascript:void(0);">Packages</a></li>
-									<li><a href="javascript:void(0);">Domain</a></li>
-									<li><a href="javascript:void(0);">Purchase Transaction</a></li>
-								</ul>
-							</li>
-							<li class="submenu">
-								<a href="#">
-									<i class="ti ti-layout-grid-add"></i><span>Applications</span>
-									<span class="menu-arrow"></span>
-								</a>
-								<ul>
-									<li><a href="javascript:void(0);">Chat</a></li>
-									<li class="submenu submenu-two">
-										<a href="javascript:void(0);">
-											Calls<span class="menu-arrow inside-submenu"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Voice Call</a></li>
-											<li><a href="javascript:void(0);">Video Call</a></li>
-											<li><a href="javascript:void(0);">Outgoing Call</a></li>
-											<li><a href="javascript:void(0);">Incoming Call</a></li>
-											<li><a href="javascript:void(0);">Call History</a></li>
-										</ul>
-									</li>
-									<li><a href="javascript:void(0);">Calendar</a></li>
-									<li><a href="javascript:void(0);">Email</a></li>
-									<li><a href="javascript:void(0);">To Do</a></li>
-									<li><a href="javascript:void(0);">Notes</a></li>
-									<li><a href="javascript:void(0);">File Manager</a></li>
-									<li><a href="javascript:void(0);">Kanban</a></li>
-									<li><a href="javascript:void(0);">Invoices</a></li>
-								</ul>
-							</li>
-							<li class="submenu">
-								<a href="#">
-									<i class="ti ti-layout-board-split"></i><span>Layouts</span>
-									<span class="menu-arrow"></span>
-								</a>
-								<ul>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Horizontal</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Detached</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Modern</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Two Column </span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Hovered</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Boxed</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Horizontal Single</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Horizontal Overlay</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Horizontal Box</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Menu Aside</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Transparent</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Without Header</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>RTL</span>
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Dark</span>
-										</a>
-									</li>
-								</ul>
-							</li>
-							<li class="submenu">
-								<a href="#">
-									<i class="ti ti-user-star"></i><span>Projects</span>
-									<span class="menu-arrow"></span>
-								</a>
-								<ul>
-									<li>
-										<a href="javascript:void(0);">
-											<span>Clients</span>
-										</a>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Projects</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Projects</a></li>
-											<li><a href="javascript:void(0);">Tasks</a></li>
-											<li><a href="javascript:void(0);">Task Board</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">Crm<span class="menu-arrow"></span></a>
-										<ul>
-											<li><a href="javascript:void(0);"><span>Contacts</span></a></li>
-											<li><a href="javascript:void(0);"><span>Companies</span></a></li>
-											<li><a href="javascript:void(0);"><span>Deals</span></a></li>
-											<li><a href="javascript:void(0);"><span>Leads</span></a></li>
-											<li><a href="javascript:void(0);"><span>Pipeline</span></a></li>
-											<li><a href="javascript:void(0);"><span>Analytics</span></a></li>
-											<li><a href="javascript:void(0);"><span>Activities</span></a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Employees</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Employee Lists</a></li>
-											<li><a href="javascript:void(0);">Employee Grid</a></li>
-											<li><a href="javascript:void(0);">Employee Details</a></li>
-											<li><a href="javascript:void(0);">Departments</a></li>
-											<li><a href="javascript:void(0);">Designations</a></li>
-											<li><a href="javascript:void(0);">Policies</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Tickets</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Tickets</a></li>
-											<li><a href="javascript:void(0);">Ticket Details</a></li>
-										</ul>
-									</li>
-									<li><a href="javascript:void(0);"><span>Holidays</span></a></li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Attendance</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li class="submenu">
-												<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Leaves (Admin)</a></li>
-													<li><a href="javascript:void(0);">Leave (Employee)</a></li>
-													<li><a href="javascript:void(0);">Leave Settings</a></li>
-												</ul>
-											</li>
-											<li><a href="javascript:void(0);">Attendance (Admin)</a></li>
-											<li><a href="javascript:void(0);">Attendance (Employee)</a></li>
-											<li><a href="javascript:void(0);">Timesheets</a></li>
-											<li><a href="javascript:void(0);">Shift & Schedule</a></li>
-											<li><a href="javascript:void(0);">Overtime</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Performance</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Performance Indicator</a></li>
-											<li><a href="javascript:void(0);">Performance Review</a></li>
-											<li><a href="javascript:void(0);">Performance Appraisal</a></li>
-											<li><a href="javascript:void(0);">Goal List</a></li>
-											<li><a href="javascript:void(0);">Goal Type</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Training</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="ATrainingList.aspx">Training List</a></li>
-											<li><a href="ATrainers.aspx">Trainers</a></li>
-											<li><a href="ATrainingType.aspx">Training Type</a></li>
-										</ul>
-									</li>
-									<li><a href="javascript:void(0);"><span>Promotion</span></a></li>
-									<li><a href="javascript:void(0);"><span>Resignation</span></a></li>
-									<li><a href="javascript:void(0);"><span>Termination</span></a></li>
-								</ul>
-							</li>
-							<li class="submenu">
-								<a href="#">
-									<i class="ti ti-user-star"></i><span>Administration</span>
-									<span class="menu-arrow"></span>
-								</a>
-								<ul>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Sales</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Estimates</a></li>
-											<li><a href="javascript:void(0);">Invoices</a></li>
-											<li><a href="javascript:void(0);">Payments</a></li>
-											<li><a href="javascript:void(0);">Expenses</a></li>
-											<li><a href="javascript:void(0);">Provident Fund</a></li>
-											<li><a href="javascript:void(0);">Taxes</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Accounting</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Categories</a></li>
-											<li><a href="javascript:void(0);">Budgets</a></li>
-											<li><a href="javascript:void(0);">Budget Expenses</a></li>
-											<li><a href="javascript:void(0);">Budget Revenues</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Payroll</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Employee Salary</a></li>
-											<li><a href="javascript:void(0);">Payslip</a></li>
-											<li><a href="javascript:void(0);">Payroll Items</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Assets</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Assets</a></li>
-											<li><a href="javascript:void(0);">Asset Categories</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Help & Supports</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Knowledge Base</a></li>
-											<li><a href="javascript:void(0);">Activities</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>User Management</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Users</a></li>
-											<li><a href="javascript:void(0);">Roles & Permissions</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Reports</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li><a href="javascript:void(0);">Expense Report</a></li>
-											<li><a href="javascript:void(0);">Invoice Report</a></li>
-											<li><a href="javascript:void(0);">Payment Report</a></li>
-											<li><a href="javascript:void(0);">Project Report</a></li>
-											<li><a href="javascript:void(0);">Task Report</a></li>
-											<li><a href="javascript:void(0);">User Report</a></li>
-											<li><a href="javascript:void(0);">Employee Report</a></li>
-											<li><a href="javascript:void(0);">Payslip Report</a></li>
-											<li><a href="javascript:void(0);">Attendance Report</a></li>
-											<li><a href="javascript:void(0);">Leave Report</a></li>
-											<li><a href="javascript:void(0);">Daily Report</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="javascript:void(0);">
-											<span>Settings</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li class="submenu">
-												<a href="javascript:void(0);">General Settings<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Profile</a></li>
-													<li><a href="javascript:void(0);">Security</a></li>
-													<li><a href="javascript:void(0);">Notifications</a></li>
-													<li><a href="javascript:void(0);">Connected Apps</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">Website Settings<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Business Settings</a></li>
-													<li><a href="javascript:void(0);">SEO Settings</a></li>
-													<li><a href="javascript:void(0);">Localization</a></li>
-													<li><a href="javascript:void(0);">Prefixes</a></li>
-													<li><a href="javascript:void(0);">Preferences</a></li>
-													<li><a href="javascript:void(0);">Appearance</a></li>
-													<li><a href="javascript:void(0);">Language</a></li>
-													<li><a href="javascript:void(0);">Authentication</a></li>
-													<li><a href="javascript:void(0);">AI Settings</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">App Settings<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Salary Settings</a></li>
-													<li><a href="javascript:void(0);">Approval Settings</a></li>
-													<li><a href="javascript:void(0);">Invoice Settings</a></li>
-													<li><a href="javascript:void(0);">Leave Type</a></li>
-													<li><a href="javascript:void(0);">Custom Fields</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">System Settings<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Email Settings</a></li>
-													<li><a href="javascript:void(0);">Email Templates</a></li>
-													<li><a href="javascript:void(0);">SMS Settings</a></li>
-													<li><a href="javascript:void(0);">SMS Templates</a></li>
-													<li><a href="javascript:void(0);">OTP</a></li>
-													<li><a href="javascript:void(0);">GDPR Cookies</a></li>
-													<li><a href="javascript:void(0);">Maintenance Mode</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">Financial Settings<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Payment Gateways</a></li>
-													<li><a href="javascript:void(0);">Tax Rate</a></li>
-													<li><a href="javascript:void(0);">Currencies</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">Other Settings<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Custom CSS</a></li>
-													<li><a href="javascript:void(0);">Custom JS</a></li>
-													<li><a href="javascript:void(0);">Cronjob</a></li>
-													<li><a href="javascript:void(0);">Storage</a></li>
-													<li><a href="javascript:void(0);">Ban IP Address</a></li>
-													<li><a href="javascript:void(0);">Backup</a></li>
-													<li><a href="javascript:void(0);">Clear Cache</a></li>
-												</ul>
-											</li>
-										</ul>
-									</li>
-								</ul>
-							</li>
-							<li class="submenu">
-								<a href="#">
-									<i class="ti ti-page-break"></i><span>Pages</span>
-									<span class="menu-arrow"></span>
-								</a>
-								<ul>
-									<li><a href="javascript:void(0);"><span>Starter</span></a></li>
-									<li><a href="javascript:void(0);"><span>Profile</span></a></li>
-									<li><a href="javascript:void(0);"><span>Gallery</span></a></li>
-									<li><a href="javascript:void(0);"><span>Search Results</span></a></li>
-									<li><a href="javascript:void(0);"><span>Timeline</span></a></li>
-									<li><a href="javascript:void(0);"><span>Pricing</span></a></li>
-									<li><a href="javascript:void(0);"><span>Coming Soon</span></a></li>
-									<li><a href="javascript:void(0);"><span>Under Maintenance</span></a></li>
-									<li><a href="javascript:void(0);"><span>Under Construction</span></a></li>
-									<li><a href="javascript:void(0);"><span>API Keys</span></a></li>
-									<li><a href="javascript:void(0);"><span>Privacy Policy</span></a></li>
-									<li><a href="javascript:void(0);"><span>Terms & Conditions</span></a></li>
-									<li class="submenu">
-										<a href="#"><span>Content</span> <span class="menu-arrow"></span></a>
-										<ul>
-											<li><a href="javascript:void(0);">Pages</a></li>
-											<li class="submenu">
-												<a href="javascript:void(0);">Blogs<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">All Blogs</a></li>
-													<li><a href="javascript:void(0);">Categories</a></li>
-													<li><a href="javascript:void(0);">Comments</a></li>
-													<li><a href="javascript:void(0);">Tags</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">Locations<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Countries</a></li>
-													<li><a href="javascript:void(0);">States</a></li>
-													<li><a href="javascript:void(0);">Cities</a></li>
-												</ul>
-											</li>
-											<li><a href="javascript:void(0);">Testimonials</a></li>
-											<li><a href="javascript:void(0);">FAQ’S</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="#">
-											<span>Authentication</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li class="submenu">
-												<a href="javascript:void(0);" class="">Login<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Cover</a></li>
-													<li><a href="javascript:void(0);">Illustration</a></li>
-													<li><a href="javascript:void(0);">Basic</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);" class="">Register<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Cover</a></li>
-													<li><a href="javascript:void(0);">Illustration</a></li>
-													<li><a href="javascript:void(0);">Basic</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">Forgot Password<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Cover</a></li>
-													<li><a href="javascript:void(0);">Illustration</a></li>
-													<li><a href="javascript:void(0);">Basic</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">Reset Password<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Cover</a></li>
-													<li><a href="javascript:void(0);">Illustration</a></li>
-													<li><a href="javascript:void(0);">Basic</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">Email Verification<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Cover</a></li>
-													<li><a href="javascript:void(0);">Illustration</a></li>
-													<li><a href="javascript:void(0);">Basic</a></li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">2 Step Verification<span class="menu-arrow"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Cover</a></li>
-													<li><a href="javascript:void(0);">Illustration</a></li>
-													<li><a href="javascript:void(0);">Basic</a></li>
-												</ul>
-											</li>
-											<li><a href="javascript:void(0);">Lock Screen</a></li>
-											<li><a href="javascript:void(0);">404 Error</a></li>
-											<li><a href="javascript:void(0);">500 Error</a></li>
-										</ul>
-									</li>
-									<li class="submenu">
-										<a href="#">
-											<span>UI Interface</span>
-											<span class="menu-arrow"></span>
-										</a>
-										<ul>
-											<li class="submenu">
-												<a href="javascript:void(0);">
-													<i class="ti ti-hierarchy-2"></i>
-													<span>Base UI</span>
-													<span class="menu-arrow"></span>
-												</a>
-												<ul>
-													<li>
-														<a href="javascript:void(0);">Alerts</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Accordion</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Avatar</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Badges</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Border</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Buttons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Button Group</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Breadcrumb</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Card</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Carousel</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Colors</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Dropdowns</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Grid</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Images</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Lightbox</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Media</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Modals</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Offcanvas</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Pagination</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Popovers</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Progress</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Placeholders</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Spinner</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Sweet Alerts</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Tabs</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Toasts</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Tooltips</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Typography</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Video</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Sortable</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Swiperjs</a>
-													</li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">
-													<i class="ti ti-hierarchy-3"></i>
-													<span>Advanced UI</span>
-													<span class="menu-arrow"></span>
-												</a>
-												<ul>
-													<li>
-														<a href="javascript:void(0);">Ribbon</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Clipboard</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Drag & Drop</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Range Slider</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Rating</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Text Editor</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Counter</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Scrollbar</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Sticky Note</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Timeline</a>
-													</li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">
-													<i class="ti ti-input-search"></i>
-													<span>Forms</span>
-													<span class="menu-arrow"></span>
-												</a>
-												<ul>
-													<li class="submenu submenu-two">
-														<a href="javascript:void(0);">
-															Form Elements <span class="menu-arrow inside-submenu"></span>
-														</a>
-														<ul>
-															<li>
-																<a href="javascript:void(0);">Basic Inputs</a>
-															</li>
-															<li>
-																<a href="javascript:void(0);">Checkbox & Radios</a>
-															</li>
-															<li>
-																<a href="javascript:void(0);">Input Groups</a>
-															</li>
-															<li>
-																<a href="javascript:void(0);">Grid & Gutters</a>
-															</li>
-															<li>
-																<a href="javascript:void(0);">Form Select</a>
-															</li>
-															<li>
-																<a href="javascript:void(0);">Input Masks</a>
-															</li>
-															<li>
-																<a href="javascript:void(0);">File Uploads</a>
-															</li>
-														</ul>
-													</li>
-													<li class="submenu submenu-two">
-														<a href="javascript:void(0);">
-															Layouts <span class="menu-arrow inside-submenu"></span>
-														</a>
-														<ul>
-															<li>
-																<a href="javascript:void(0);">Horizontal Form</a>
-															</li>
-															<li>
-																<a href="javascript:void(0);">Vertical Form</a>
-															</li>
-															<li>
-																<a href="javascript:void(0);">Floating Labels</a>
-															</li>
-														</ul>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Form Validation</a>
-													</li>
+                                <div class="me-auto d-flex align-items-center" id="header-search">
+                                    <a id="toggle_btn" href="javascript:void(0);" class="btn btn-menubar me-1">
+                                        <i class="ti ti-arrow-bar-to-left"></i>
+                                    </a>
+                                    <!-- Search -->
+                                    <div class="input-group input-group-flat d-inline-flex me-1">
+                                        <span class="input-icon-addon">
+                                            <i class="ti ti-search"></i>
+                                        </span>
+                                        <input type="text" class="form-control" placeholder="Search in Pulse360">
+                                        <span class="input-group-text">
+                                            <kbd>CTRL + / </kbd>
+                                        </span>
+                                    </div>
+                                    <!-- /Search -->
+                                    <div class="dropdown crm-dropdown">
+                                        <a href="#" class="btn btn-menubar me-1" data-bs-toggle="dropdown">
+                                            <i class="ti ti-layout-grid"></i>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-lg dropdown-menu-start">
+                                            <div class="card mb-0 border-0 shadow-none">
+                                                <div class="card-header">
+                                                    <h4>CRM</h4>
+                                                </div>
+                                                <div class="card-body pb-1">
+                                                    <div class="row">
+                                                        <div class="col-sm-6">
+                                                            <a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+                                                                <span class="d-flex align-items-center me-3">
+                                                                    <i class="ti ti-user-shield text-default me-2"></i>Contacts
+                                                                </span>
+                                                                <i class="ti ti-arrow-right"></i>
+                                                            </a>
+                                                            <a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+                                                                <span class="d-flex align-items-center me-3">
+                                                                    <i class="ti ti-heart-handshake text-default me-2"></i>Deals
+                                                                </span>
+                                                                <i class="ti ti-arrow-right"></i>
+                                                            </a>
+                                                            <a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+                                                                <span class="d-flex align-items-center me-3">
+                                                                    <i class="ti ti-timeline-event-text text-default me-2"></i>Pipeline
+                                                                </span>
+                                                                <i class="ti ti-arrow-right"></i>
+                                                            </a>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+                                                                <span class="d-flex align-items-center me-3">
+                                                                    <i class="ti ti-building text-default me-2"></i>Companies
+                                                                </span>
+                                                                <i class="ti ti-arrow-right"></i>
+                                                            </a>
+                                                            <a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+                                                                <span class="d-flex align-items-center me-3">
+                                                                    <i class="ti ti-user-check text-default me-2"></i>Leads
+                                                                </span>
+                                                                <i class="ti ti-arrow-right"></i>
+                                                            </a>
+                                                            <a href="javascript:void(0);" class="d-flex align-items-center justify-content-between p-2 crm-link mb-3">
+                                                                <span class="d-flex align-items-center me-3">
+                                                                    <i class="ti ti-activity text-default me-2"></i>Activities
+                                                                </span>
+                                                                <i class="ti ti-arrow-right"></i>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="javascript:void(0);" class="btn btn-menubar">
+                                        <i class="ti ti-settings-cog"></i>
+                                    </a>
+                                </div>
 
-													<li>
-														<a href="javascript:void(0);">Select2</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Form Wizard</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Form Pickers</a>
-													</li>
+                                <!-- Horizontal Single -->
+                                <div class="sidebar sidebar-horizontal" id="horizontal-single">
+                                    <div class="sidebar-menu">
+                                        <div class="main-menu">
+                                            <ul class="nav-menu">
+                                                <li class="menu-title">
+                                                    <span>Main</span>
+                                                </li>
+                                                <li class="submenu">
+                                                    <a href="#" class="active">
+                                                        <i class="ti ti-smart-home"></i><span>Dashboard</span>
+                                                        <span class="menu-arrow"></span>
+                                                    </a>
+                                                    <ul>
+                                                        <li><a href="javascript:void(0);" class="active">Admin Dashboard</a></li>
+                                                        <li><a href="javascript:void(0);">Employee Dashboard</a></li>
+                                                        <li><a href="javascript:void(0);">Deals Dashboard</a></li>
+                                                        <li><a href="javascript:void(0);">Leads Dashboard</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="submenu">
+                                                    <a href="#">
+                                                        <i class="ti ti-user-star"></i><span>Super Admin</span>
+                                                        <span class="menu-arrow"></span>
+                                                    </a>
+                                                    <ul>
+                                                        <li><a href="javascript:void(0);">Dashboard</a></li>
+                                                        <li><a href="javascript:void(0);">Companies</a></li>
+                                                        <li><a href="javascript:void(0);">Subscriptions</a></li>
+                                                        <li><a href="javascript:void(0);">Packages</a></li>
+                                                        <li><a href="javascript:void(0);">Domain</a></li>
+                                                        <li><a href="javascript:void(0);">Purchase Transaction</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="submenu">
+                                                    <a href="#">
+                                                        <i class="ti ti-layout-grid-add"></i><span>Applications</span>
+                                                        <span class="menu-arrow"></span>
+                                                    </a>
+                                                    <ul>
+                                                        <li><a href="javascript:void(0);">Chat</a></li>
+                                                        <li class="submenu submenu-two">
+                                                            <a href="javascript:void(0);">Calls<span class="menu-arrow inside-submenu"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Voice Call</a></li>
+                                                                <li><a href="javascript:void(0);">Video Call</a></li>
+                                                                <li><a href="javascript:void(0);">Outgoing Call</a></li>
+                                                                <li><a href="javascript:void(0);">Incoming Call</a></li>
+                                                                <li><a href="javascript:void(0);">Call History</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li><a href="javascript:void(0);">Calendar</a></li>
+                                                        <li><a href="javascript:void(0);">Email</a></li>
+                                                        <li><a href="javascript:void(0);">To Do</a></li>
+                                                        <li><a href="javascript:void(0);">Notes</a></li>
+                                                        <li><a href="javascript:void(0);">File Manager</a></li>
+                                                        <li><a href="javascript:void(0);">Kanban</a></li>
+                                                        <li><a href="javascript:void(0);">Invoices</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="submenu">
+                                                    <a href="#">
+                                                        <i class="ti ti-layout-board-split"></i><span>Layouts</span>
+                                                        <span class="menu-arrow"></span>
+                                                    </a>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Horizontal</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Detached</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Modern</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Two Column </span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Hovered</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Boxed</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Horizontal Single</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Horizontal Overlay</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Horizontal Box</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Menu Aside</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Transparent</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Without Header</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>RTL</span>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Dark</span>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="submenu">
+                                                    <a href="#">
+                                                        <i class="ti ti-user-star"></i><span>Projects</span>
+                                                        <span class="menu-arrow"></span>
+                                                    </a>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <span>Clients</span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Projects</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Projects</a></li>
+                                                                <li><a href="javascript:void(0);">Tasks</a></li>
+                                                                <li><a href="javascript:void(0);">Task Board</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">Crm<span class="menu-arrow"></span></a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);"><span>Contacts</span></a></li>
+                                                                <li><a href="javascript:void(0);"><span>Companies</span></a></li>
+                                                                <li><a href="javascript:void(0);"><span>Deals</span></a></li>
+                                                                <li><a href="javascript:void(0);"><span>Leads</span></a></li>
+                                                                <li><a href="javascript:void(0);"><span>Pipeline</span></a></li>
+                                                                <li><a href="javascript:void(0);"><span>Analytics</span></a></li>
+                                                                <li><a href="javascript:void(0);"><span>Activities</span></a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Employees</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Employee Lists</a></li>
+                                                                <li><a href="javascript:void(0);">Employee Grid</a></li>
+                                                                <li><a href="javascript:void(0);">Employee Details</a></li>
+                                                                <li><a href="javascript:void(0);">Departments</a></li>
+                                                                <li><a href="javascript:void(0);">Designations</a></li>
+                                                                <li><a href="javascript:void(0);">Policies</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Tickets</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Tickets</a></li>
+                                                                <li><a href="javascript:void(0);">Ticket Details</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li><a href="javascript:void(0);"><span>Holidays</span></a></li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Attendance</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Leaves (Admin)</a></li>
+                                                                        <li><a href="javascript:void(0);">Leave (Employee)</a></li>
+                                                                        <li><a href="javascript:void(0);">Leave Settings</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><a href="javascript:void(0);">Attendance (Admin)</a></li>
+                                                                <li><a href="javascript:void(0);">Attendance (Employee)</a></li>
+                                                                <li><a href="javascript:void(0);">Timesheets</a></li>
+                                                                <li><a href="javascript:void(0);">Shift & Schedule</a></li>
+                                                                <li><a href="javascript:void(0);">Overtime</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Performance</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Performance Indicator</a></li>
+                                                                <li><a href="javascript:void(0);">Performance Review</a></li>
+                                                                <li><a href="javascript:void(0);">Performance Appraisal</a></li>
+                                                                <li><a href="javascript:void(0);">Goal List</a></li>
+                                                                <li><a href="javascript:void(0);">Goal Type</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Training</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="ATrainingList.aspx">Training List</a></li>
+                                                                <li><a href="ATrainers.aspx">Trainers</a></li>
+                                                                <li><a href="ATrainingType.aspx">Training Type</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li><a href="javascript:void(0);"><span>Promotion</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Resignation</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Termination</span></a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="submenu">
+                                                    <a href="#">
+                                                        <i class="ti ti-user-star"></i><span>Administration</span>
+                                                        <span class="menu-arrow"></span>
+                                                    </a>
+                                                    <ul>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Sales</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Estimates</a></li>
+                                                                <li><a href="javascript:void(0);">Invoices</a></li>
+                                                                <li><a href="javascript:void(0);">Payments</a></li>
+                                                                <li><a href="javascript:void(0);">Expenses</a></li>
+                                                                <li><a href="javascript:void(0);">Provident Fund</a></li>
+                                                                <li><a href="javascript:void(0);">Taxes</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Accounting</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Categories</a></li>
+                                                                <li><a href="javascript:void(0);">Budgets</a></li>
+                                                                <li><a href="javascript:void(0);">Budget Expenses</a></li>
+                                                                <li><a href="javascript:void(0);">Budget Revenues</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Payroll</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Employee Salary</a></li>
+                                                                <li><a href="javascript:void(0);">Payslip</a></li>
+                                                                <li><a href="javascript:void(0);">Payroll Items</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Assets</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Assets</a></li>
+                                                                <li><a href="javascript:void(0);">Asset Categories</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Help & Supports</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Knowledge Base</a></li>
+                                                                <li><a href="javascript:void(0);">Activities</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>User Management</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Users</a></li>
+                                                                <li><a href="javascript:void(0);">Roles & Permissions</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Reports</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Expense Report</a></li>
+                                                                <li><a href="javascript:void(0);">Invoice Report</a></li>
+                                                                <li><a href="javascript:void(0);">Payment Report</a></li>
+                                                                <li><a href="javascript:void(0);">Project Report</a></li>
+                                                                <li><a href="javascript:void(0);">Task Report</a></li>
+                                                                <li><a href="javascript:void(0);">User Report</a></li>
+                                                                <li><a href="javascript:void(0);">Employee Report</a></li>
+                                                                <li><a href="javascript:void(0);">Payslip Report</a></li>
+                                                                <li><a href="javascript:void(0);">Attendance Report</a></li>
+                                                                <li><a href="javascript:void(0);">Leave Report</a></li>
+                                                                <li><a href="javascript:void(0);">Daily Report</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);">
+                                                                <span>Settings</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">General Settings<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Profile</a></li>
+                                                                        <li><a href="javascript:void(0);">Security</a></li>
+                                                                        <li><a href="javascript:void(0);">Notifications</a></li>
+                                                                        <li><a href="javascript:void(0);">Connected Apps</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">Website Settings<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Business Settings</a></li>
+                                                                        <li><a href="javascript:void(0);">SEO Settings</a></li>
+                                                                        <li><a href="javascript:void(0);">Localization</a></li>
+                                                                        <li><a href="javascript:void(0);">Prefixes</a></li>
+                                                                        <li><a href="javascript:void(0);">Preferences</a></li>
+                                                                        <li><a href="javascript:void(0);">Appearance</a></li>
+                                                                        <li><a href="javascript:void(0);">Language</a></li>
+                                                                        <li><a href="javascript:void(0);">Authentication</a></li>
+                                                                        <li><a href="javascript:void(0);">AI Settings</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">App Settings<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Salary Settings</a></li>
+                                                                        <li><a href="javascript:void(0);">Approval Settings</a></li>
+                                                                        <li><a href="javascript:void(0);">Invoice Settings</a></li>
+                                                                        <li><a href="javascript:void(0);">Leave Type</a></li>
+                                                                        <li><a href="javascript:void(0);">Custom Fields</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">System Settings<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Email Settings</a></li>
+                                                                        <li><a href="javascript:void(0);">Email Templates</a></li>
+                                                                        <li><a href="javascript:void(0);">SMS Settings</a></li>
+                                                                        <li><a href="javascript:void(0);">SMS Templates</a></li>
+                                                                        <li><a href="javascript:void(0);">OTP</a></li>
+                                                                        <li><a href="javascript:void(0);">GDPR Cookies</a></li>
+                                                                        <li><a href="javascript:void(0);">Maintenance Mode</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">Financial Settings<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Payment Gateways</a></li>
+                                                                        <li><a href="javascript:void(0);">Tax Rate</a></li>
+                                                                        <li><a href="javascript:void(0);">Currencies</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">Other Settings<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Custom CSS</a></li>
+                                                                        <li><a href="javascript:void(0);">Custom JS</a></li>
+                                                                        <li><a href="javascript:void(0);">Cronjob</a></li>
+                                                                        <li><a href="javascript:void(0);">Storage</a></li>
+                                                                        <li><a href="javascript:void(0);">Ban IP Address</a></li>
+                                                                        <li><a href="javascript:void(0);">Backup</a></li>
+                                                                        <li><a href="javascript:void(0);">Clear Cache</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="submenu">
+                                                    <a href="#">
+                                                        <i class="ti ti-page-break"></i><span>Pages</span>
+                                                        <span class="menu-arrow"></span>
+                                                    </a>
+                                                    <ul>
+                                                        <li><a href="javascript:void(0);"><span>Starter</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Profile</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Gallery</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Search Results</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Timeline</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Pricing</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Coming Soon</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Under Maintenance</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Under Construction</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>API Keys</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Privacy Policy</span></a></li>
+                                                        <li><a href="javascript:void(0);"><span>Terms & Conditions</span></a></li>
+                                                        <li class="submenu">
+                                                            <a href="#"><span>Content</span> <span class="menu-arrow"></span></a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Pages</a></li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">Blogs<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">All Blogs</a></li>
+                                                                        <li><a href="javascript:void(0);">Categories</a></li>
+                                                                        <li><a href="javascript:void(0);">Comments</a></li>
+                                                                        <li><a href="javascript:void(0);">Tags</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">Locations<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Countries</a></li>
+                                                                        <li><a href="javascript:void(0);">States</a></li>
+                                                                        <li><a href="javascript:void(0);">Cities</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><a href="javascript:void(0);">Testimonials</a></li>
+                                                                <li><a href="javascript:void(0);">FAQ’S</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="#">
+                                                                <span>Authentication</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);" class="">Login<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Cover</a></li>
+                                                                        <li><a href="javascript:void(0);">Illustration</a></li>
+                                                                        <li><a href="javascript:void(0);">Basic</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);" class="">Register<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Cover</a></li>
+                                                                        <li><a href="javascript:void(0);">Illustration</a></li>
+                                                                        <li><a href="javascript:void(0);">Basic</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">Forgot Password<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Cover</a></li>
+                                                                        <li><a href="javascript:void(0);">Illustration</a></li>
+                                                                        <li><a href="javascript:void(0);">Basic</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">Reset Password<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Cover</a></li>
+                                                                        <li><a href="javascript:void(0);">Illustration</a></li>
+                                                                        <li><a href="javascript:void(0);">Basic</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">Email Verification<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Cover</a></li>
+                                                                        <li><a href="javascript:void(0);">Illustration</a></li>
+                                                                        <li><a href="javascript:void(0);">Basic</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">2 Step Verification<span class="menu-arrow"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Cover</a></li>
+                                                                        <li><a href="javascript:void(0);">Illustration</a></li>
+                                                                        <li><a href="javascript:void(0);">Basic</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><a href="javascript:void(0);">Lock Screen</a></li>
+                                                                <li><a href="javascript:void(0);">404 Error</a></li>
+                                                                <li><a href="javascript:void(0);">500 Error</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="submenu">
+                                                            <a href="#">
+                                                                <span>UI Interface</span>
+                                                                <span class="menu-arrow"></span>
+                                                            </a>
+                                                            <ul>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">
+                                                                        <i class="ti ti-hierarchy-2"></i>
+                                                                        <span>Base UI</span>
+                                                                        <span class="menu-arrow"></span>
+                                                                    </a>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Alerts</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Accordion</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Avatar</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Badges</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Border</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Buttons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Button Group</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Breadcrumb</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Card</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Carousel</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Colors</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Dropdowns</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Grid</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Images</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Lightbox</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Media</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Modals</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Offcanvas</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Pagination</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Popovers</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Progress</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Placeholders</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Spinner</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Sweet Alerts</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Tabs</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Toasts</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Tooltips</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Typography</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Video</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Sortable</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Swiperjs</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">
+                                                                        <i class="ti ti-hierarchy-3"></i>
+                                                                        <span>Advanced UI</span>
+                                                                        <span class="menu-arrow"></span>
+                                                                    </a>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Ribbon</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Clipboard</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Drag & Drop</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Range Slider</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Rating</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Text Editor</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Counter</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Scrollbar</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Sticky Note</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Timeline</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">
+                                                                        <i class="ti ti-input-search"></i>
+                                                                        <span>Forms</span>
+                                                                        <span class="menu-arrow"></span>
+                                                                    </a>
+                                                                    <ul>
+                                                                        <li class="submenu submenu-two">
+                                                                            <a href="javascript:void(0);">Form Elements <span class="menu-arrow inside-submenu"></span>
+                                                                            </a>
+                                                                            <ul>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">Basic Inputs</a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">Checkbox & Radios</a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">Input Groups</a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">Grid & Gutters</a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">Form Select</a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">Input Masks</a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">File Uploads</a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </li>
+                                                                        <li class="submenu submenu-two">
+                                                                            <a href="javascript:void(0);">Layouts <span class="menu-arrow inside-submenu"></span>
+                                                                            </a>
+                                                                            <ul>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">Horizontal Form</a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">Vertical Form</a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="javascript:void(0);">Floating Labels</a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Form Validation</a>
+                                                                        </li>
 
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">
-													<i class="ti ti-table-plus"></i>
-													<span>Tables</span>
-													<span class="menu-arrow"></span>
-												</a>
-												<ul>
-													<li>
-														<a href="javascript:void(0);">Basic Tables </a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Data Table </a>
-													</li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">
-													<i class="ti ti-chart-line"></i>
-													<span>Charts</span>
-													<span class="menu-arrow"></span>
-												</a>
-												<ul>
-													<li>
-														<a href="javascript:void(0);">Apex Charts</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Chart C3</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Chart Js</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Morris Charts</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Flot Charts</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Peity Charts</a>
-													</li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">
-													<i class="ti ti-icons"></i>
-													<span>Icons</span>
-													<span class="menu-arrow"></span>
-												</a>
-												<ul>
-													<li>
-														<a href="javascript:void(0);">Fontawesome Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Tabler Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Bootstrap Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Remix Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Feather Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Ionic Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Material Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Pe7 Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Simpleline Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Themify Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Weather Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Typicon Icons</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Flag Icons</a>
-													</li>
-												</ul>
-											</li>
-											<li class="submenu">
-												<a href="javascript:void(0);">
-													<i class="ti ti-table-plus"></i>
-													<span>Maps</span>
-													<span class="menu-arrow"></span>
-												</a>
-												<ul>
-													<li>
-														<a href="javascript:void(0);">Vector</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);">Leaflet</a>
-													</li>
-												</ul>
-											</li>
-										</ul>
-									</li>
-									<li><a href="#">Documentation</a></li>
-									<li><a href="#">Change Log</a></li>
-									<li class="submenu">
-										<a href="javascript:void(0);"><span>Multi Level</span><span class="menu-arrow"></span></a>
-										<ul>
-											<li><a href="javascript:void(0);">Multilevel 1</a></li>
-											<li class="submenu submenu-two">
-												<a href="javascript:void(0);">Multilevel 2<span class="menu-arrow inside-submenu"></span></a>
-												<ul>
-													<li><a href="javascript:void(0);">Multilevel 2.1</a></li>
-													<li class="submenu submenu-two submenu-three">
-														<a href="javascript:void(0);">Multilevel 2.2<span class="menu-arrow inside-submenu inside-submenu-two"></span></a>
-														<ul>
-															<li><a href="javascript:void(0);">Multilevel 2.2.1</a></li>
-															<li><a href="javascript:void(0);">Multilevel 2.2.2</a></li>
-														</ul>
-													</li>
-												</ul>
-											</li>
-											<li><a href="javascript:void(0);">Multilevel 3</a></li>
-										</ul>
-									</li>
-								</ul>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-			<!-- /Horizontal Single -->
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Select2</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Form Wizard</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Form Pickers</a>
+                                                                        </li>
 
-			<div class="d-flex align-items-center">
-				<div class="me-1">
-					<a href="#" class="btn btn-menubar btnFullscreen">
-						<i class="ti ti-maximize"></i>
-					</a>
-				</div>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">
+                                                                        <i class="ti ti-table-plus"></i>
+                                                                        <span>Tables</span>
+                                                                        <span class="menu-arrow"></span>
+                                                                    </a>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Basic Tables </a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Data Table </a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">
+                                                                        <i class="ti ti-chart-line"></i>
+                                                                        <span>Charts</span>
+                                                                        <span class="menu-arrow"></span>
+                                                                    </a>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Apex Charts</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Chart C3</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Chart Js</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Morris Charts</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Flot Charts</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Peity Charts</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">
+                                                                        <i class="ti ti-icons"></i>
+                                                                        <span>Icons</span>
+                                                                        <span class="menu-arrow"></span>
+                                                                    </a>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Fontawesome Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Tabler Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Bootstrap Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Remix Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Feather Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Ionic Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Material Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Pe7 Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Simpleline Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Themify Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Weather Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Typicon Icons</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Flag Icons</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li class="submenu">
+                                                                    <a href="javascript:void(0);">
+                                                                        <i class="ti ti-table-plus"></i>
+                                                                        <span>Maps</span>
+                                                                        <span class="menu-arrow"></span>
+                                                                    </a>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Vector</a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript:void(0);">Leaflet</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li><a href="#">Documentation</a></li>
+                                                        <li><a href="#">Change Log</a></li>
+                                                        <li class="submenu">
+                                                            <a href="javascript:void(0);"><span>Multi Level</span><span class="menu-arrow"></span></a>
+                                                            <ul>
+                                                                <li><a href="javascript:void(0);">Multilevel 1</a></li>
+                                                                <li class="submenu submenu-two">
+                                                                    <a href="javascript:void(0);">Multilevel 2<span class="menu-arrow inside-submenu"></span></a>
+                                                                    <ul>
+                                                                        <li><a href="javascript:void(0);">Multilevel 2.1</a></li>
+                                                                        <li class="submenu submenu-two submenu-three">
+                                                                            <a href="javascript:void(0);">Multilevel 2.2<span class="menu-arrow inside-submenu inside-submenu-two"></span></a>
+                                                                            <ul>
+                                                                                <li><a href="javascript:void(0);">Multilevel 2.2.1</a></li>
+                                                                                <li><a href="javascript:void(0);">Multilevel 2.2.2</a></li>
+                                                                            </ul>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><a href="javascript:void(0);">Multilevel 3</a></li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /Horizontal Single -->
 
-				
-				<div class="dropdown profile-dropdown">
-					<a href="javascript:void(0);" class="dropdown-toggle d-flex align-items-center"
-					   data-bs-toggle="dropdown">
-						<span class="avatar avatar-sm online">
-							<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
-						</span>
-					</a>
-					<div class="dropdown-menu shadow-none">
-						<div class="card mb-0">
-							<div class="card-header">
-								<div class="d-flex align-items-center">
-									<span class="avatar avatar-lg me-2 avatar-rounded">
-										<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="img">
-									</span>
-									<div>
-										<h5 class="mb-0">Admin</h5>
-										<p class="fs-12 fw-medium mb-0"></p>
-									</div>
-								</div>
-							</div>
-							<div class="card-body">
-								<a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
-									<i class="ti ti-user-circle me-1"></i>My Profile
-								</a>
-								
-								<a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
-									<i class="ti ti-question-mark me-1"></i>Knowledge Base
-								</a>
-							</div>
-                            <div class="dropdown-item d-inline-flex align-items-center p-0 py-2">
-                                <asp:LinkButton ID="btnLogoutHeader" runat="server" CssClass="btn text-danger w-100 text-start" OnClick="btnLogout_Click" CausesValidation="false">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-1">
+                                        <a href="#" class="btn btn-menubar btnFullscreen">
+                                            <i class="ti ti-maximize"></i>
+                                        </a>
+                                    </div>
+
+
+                                    <div class="dropdown profile-dropdown">
+                                        <a href="javascript:void(0);" class="dropdown-toggle d-flex align-items-center"
+                                            data-bs-toggle="dropdown">
+                                            <span class="avatar avatar-sm online">
+                                                <img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
+                                            </span>
+                                        </a>
+                                        <div class="dropdown-menu shadow-none">
+                                            <div class="card mb-0">
+                                                <div class="card-header">
+                                                    <div class="d-flex align-items-center">
+                                                        <span class="avatar avatar-lg me-2 avatar-rounded">
+                                                            <img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="img">
+                                                        </span>
+                                                        <div>
+                                                            <h5 class="mb-0">Admin</h5>
+                                                            <p class="fs-12 fw-medium mb-0"></p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="card-body">
+                                                    <a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
+                                                        <i class="ti ti-user-circle me-1"></i>My Profile
+                                                    </a>
+
+                                                    <a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
+                                                        <i class="ti ti-question-mark me-1"></i>Knowledge Base
+                                                    </a>
+                                                </div>
+                                                <div class="dropdown-item d-inline-flex align-items-center p-0 py-2">
+                                                    <asp:LinkButton ID="btnLogoutHeader" runat="server" CssClass="btn text-danger w-100 text-start" OnClick="btnLogout_Click" CausesValidation="false">
 									<i class="ti ti-power"></i> Logout
+                                                    </asp:LinkButton>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Menu -->
+                        <div class="dropdown mobile-user-menu">
+                            <a href="javascript:void(0);" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="javascript:void(0);">My Profile</a>
+                                <a class="dropdown-item" href="javascript:void(0);">Settings</a>
+                                <asp:LinkButton ID="btnLogoutMobile" runat="server" CssClass="dropdown-item text-danger" OnClick="btnLogout_Click" CausesValidation="false">
+	Logout
                                 </asp:LinkButton>
                             </div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+                        </div>
+                        <!-- /Mobile Menu -->
 
-	<!-- Mobile Menu -->
-	<div class="dropdown mobile-user-menu">
-		<a href="javascript:void(0);" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-			<i class="fa fa-ellipsis-v"></i>
-		</a>
-        <div class="dropdown-menu dropdown-menu-end">
-            <a class="dropdown-item" href="javascript:void(0);">My Profile</a>
-            <a class="dropdown-item" href="javascript:void(0);">Settings</a>
-            <asp:LinkButton ID="btnLogoutMobile" runat="server" CssClass="dropdown-item text-danger" OnClick="btnLogout_Click" CausesValidation="false">
-	Logout
-            </asp:LinkButton>
+                    </div>
+
+                </div>
+                <!-- /Header -->
+                <!-- Sidebar -->
+                <div class="sidebar" id="sidebar">
+                    <!-- Logo -->
+                    <div class="sidebar-logo">
+                        <a href="javascript:void(0);" class="logo logo-normal">
+                            <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Pic">
+                        </a>
+                        <a href="javascript:void(0);" class="logo-small">
+                            <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
+                        </a>
+                        <a href="javascript:void(0);" class="dark-logo">
+                            <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
+                        </a>
+                    </div>
+                    <!-- /Logo -->
+                    <div class="modern-profile p-3 pb-0">
+                        <div class="text-center rounded bg-light p-3 mb-4 user-profile">
+                            <div class="avatar avatar-lg online mb-3">
+                                <img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
+                            </div>
+                            <h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
+                            <p class="fs-10">System Admin</p>
+                        </div>
+                        <div class="sidebar-nav mb-3">
+                            <ul class="nav nav-tabs nav-tabs-solid nav-tabs-rounded nav-justified bg-transparent" role="tablist">
+                                <li class="nav-item"><a class="nav-link active border-0" href="#">Menu</a></li>
+                                <li class="nav-item"><a class="nav-link border-0" href="javascript:void(0);">Chats</a></li>
+                                <li class="nav-item"><a class="nav-link border-0" href="javascript:void(0);">Inbox</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="sidebar-header p-3 pb-0 pt-2">
+                        <div class="text-center rounded bg-light p-2 mb-4 sidebar-profile d-flex align-items-center">
+                            <div class="avatar avatar-md onlin">
+                                <img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
+                            </div>
+                            <div class="text-start sidebar-profile-info ms-2">
+                                <h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
+                                <p class="fs-10">System Admin</p>
+                            </div>
+                        </div>
+                        <div class="input-group input-group-flat d-inline-flex mb-4">
+                            <span class="input-icon-addon">
+                                <i class="ti ti-search"></i>
+                            </span>
+                            <input type="text" class="form-control" placeholder="Search in HRMS">
+                            <span class="input-group-text">
+                                <kbd>CTRL + / </kbd>
+                            </span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between menu-item mb-3">
+                            <div class="me-3">
+                                <a href="javascript:void(0);" class="btn btn-menubar">
+                                    <i class="ti ti-layout-grid-remove"></i>
+                                </a>
+                            </div>
+                            <div class="me-3">
+                                <a href="javascript:void(0);" class="btn btn-menubar position-relative">
+                                    <i class="ti ti-brand-hipchat"></i>
+                                    <span class="badge bg-info rounded-pill d-flex align-items-center justify-content-center header-badge">5</span>
+                                </a>
+                            </div>
+                            <div class="me-3 notification-item">
+                                <a href="javascript:void(0);" class="btn btn-menubar position-relative me-1">
+                                    <i class="ti ti-bell"></i>
+                                    <span class="notification-status-dot"></span>
+                                </a>
+                            </div>
+                            <div class="me-0">
+                                <a href="javascript:void(0);" class="btn btn-menubar">
+                                    <i class="ti ti-message"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="sidebar-inner slimscroll">
+                        <div id="sidebar-menu" class="sidebar-menu">
+                            <ul>
+                                <li class="menu-title"><span>MAIN MENU</span></li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);" class="active subdrop">
+                                        <i class="ti ti-smart-home"></i><span>Dashboard</span>
+                                        <span class="badge badge-danger fs-10 fw-medium text-white p-1">Hot</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="javascript:void(0);">Admin Dashboard</a></li>
+                                        <li><a href="javascript:void(0);">Organisation List</a></li>
+                                    </ul>
+                                </li>
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-users"></i><span>Employees</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="javascript:void(0);">Add Department</a></li>
+                                        <li><a href="javascript:void(0);">Add Role</a></li>
+                                        <li><a href="javascript:void(0);">Add Designation</a></li>
+                                        <li><a href="javascript:void(0);">Employee List</a></li>
+                                        <li><a href="javascript:void(0);">Employee Grid</a></li>
+                                        <li><a href="javascript:void(0);">Employee Details</a></li>
+
+                                    </ul>
+
+                                    <li class="submenu">
+                                        <a href="javascript:void(0);">
+                                            <i class="ti ti-users"></i><span>Events</span>
+                                            <span class="menu-arrow"></span>
+                                        </a>
+                                        <ul>
+                                            <li><a href="Event.aspx">Add  Event</a></li>
+                                            <li><a href="AEventType.aspx">Add Master Event</a></li>
+                                            <li><a href="AdminEventList.aspx">Event List</a></li>
+
+                                        </ul>
+                                    </li>
+
+                                </li>
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-edit"></i><span>Training</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="ATrainingList.aspx">Training List</a></li>
+                                        <li><a href="ATrainers.aspx">Trainers</a></li>
+                                        <li><a href="ATrainingType.aspx">Training Type</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-file"></i><span>Performance & Goal</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li class="submenu">
+                                            <a href="javascript:void(0);">Performance <span class="menu-arrow"></span></a>
+                                            <ul>
+                                                <li><a href="javascript:void(0);">Performance Indicators</a></li>
+                                                <li><a href="javascript:void(0);">Performance Appraisal</a></li>
+                                                <li><a href="javascript:void(0);">Performance Review</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="submenu">
+                                            <a href="javascript:void(0);">Goal <span class="menu-arrow"></span></a>
+                                            <ul>
+                                                <li><a href="javascript:void(0);">Goal Type</a></li>
+                                                <li><a href="javascript:void(0);">Goal Tracking</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-file"></i><span>Master Documents</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li class="submenu">
+                                            <a href="javascript:void(0);">Add Master Documents <span class="menu-arrow"></span></a>
+                                            <ul>
+                                                <li><a href="javascript:void(0);">Add Document Name(Admin)</a></li>
+                                                <li><a href="javascript:void(0);">Add Document Name(Employee)</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="submenu">
+                                            <a href="javascript:void(0);">Master Document List <span class="menu-arrow"></span></a>
+                                            <ul>
+                                                <li><a href="javascript:void(0);">Admin Document List</a></li>
+                                                <li><a href="javascript:void(0);">Employee Document List</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-file"></i><span>Documents</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li class="submenu">
+                                            <a href="javascript:void(0);">Upload Documents <span class="menu-arrow"></span></a>
+                                            <ul>
+                                                <li><a href="javascript:void(0);">Upload Document</a></li>
+                                                <li><a href="javascript:void(0);">Document List</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="submenu">
+                                            <a href="javascript:void(0);">Generate Letter <span class="menu-arrow"></span></a>
+                                            <ul>
+                                                <li><a href="javascript:void(0);">Generate Offer Letter</a></li>
+                                                <li><a href="javascript:void(0);">Generate Resignation Letter</a></li>
+                                                <li><a href="javascript:void(0);">Generated Letters List</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-box"></i><span>Projects</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="<%= ResolveUrl("~/Controller/Admin/ProjectList.aspx") %>">Project</a></li>
+                                        <li><a href="javascript:void(0);">Task</a></li>
+                                        <li><a href="javascript:void(0);">TaskBoard</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-user-star "></i><span>Reports</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="javascript:void(0);">Employee Report</a></li>
+                                        <li><a href="javascript:void(0);">Attendance Report</a></li>
+                                        <li><a href="javascript:void(0);">Leave Report</a></li>
+                                        <li><a href="javascript:void(0);">PaySlip Report</a></li>
+                                        <li><a href="javascript:void(0);">Project Report</a></li>
+                                        <li><a href="javascript:void(0);">Task Report</a></li>
+                                        <li><a href="javascript:void(0);">Daily Report</a></li>
+                                    </ul>
+                                </li>
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <span><i class="ti ti-file-time"></i>Attendance</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li class="submenu">
+                                            <a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
+                                            <ul>
+                                                <li><a href="javascript:void(0);">Add Leave Type</a></li>
+                                                <li><a href="javascript:void(0);">Add Leave</a></li>
+                                                <li><a href="javascript:void(0);">Department Leave Deatils</a></li>
+                                                <li><a href="javascript:void(0);">Leave Setting</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li><a href="javascript:void(0);">Attendance (Admin)</a></li>
+                                        <li><a href="AdminTimesheetM.aspx">Timesheet</a></li>
+
+                                    </ul>
+                                </li>
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <span><i class="ti ti-cash"></i>Payroll</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="javascript:void(0);">Add Employee Salary</a></li>
+                                        <li><a href="javascript:void(0);">Master Payroll</a></li>
+                                        <li><a href="javascript:void(0);">Employee Salary List</a></li>
+                                        <li><a href="javascript:void(0);">Generate Payslip Monthly</a></li>
+                                        <li><a href="javascript:void(0);">Transaction History</a></li>
+                                    </ul>
+                                </li>
+
+                                <li><a href="<%= ResolveUrl("~/Controller/Admin/promotion.aspx") %>"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
+                                <li><a href="<%= ResolveUrl("~/Controller/Admin/resignation.aspx") %>"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
+                                <li><a href="<%= ResolveUrl("~/Controller/Admin/Termination.aspx") %>"><i class="ti ti-user-x"></i><span>Termination</span></a></li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-headset"></i><span>Help & Supports</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="javascript:void(0);">Knowledge Base</a></li>
+                                        <li><a href="javascript:void(0);">Activities</a></li>
+                                    </ul>
+                                </li>
+
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-ticket"></i>
+                                        <span>Tickets</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+
+                                    <ul>
+                                        <li>
+                                            <a href="<%= ResolveUrl("~/Controller/Admin/AdminTickets.aspx") %>">Tickets
+            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="<%= ResolveUrl("~/Controller/Admin/AdminTicketsDetails.aspx") %>">Ticket Details
+            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="submenu">
+                                    <button type="submit" name="logoutAction" value="sidebar" formnovalidate class="btn text-danger w-100 text-start">
+                                        <i class="ti ti-power"></i>Logout
+                                    </button>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="page-wrapper">
+                    <div class="content">
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- /Main Wrapper -->
+
+            <!-- Datetimepicker JS -->
+
+            <!-- Daterangepikcer JS -->
+
+            <!-- Summernote JS -->
+
+            <!-- Bootstrap Tagsinput JS -->
+
+            <!-- Select2 JS -->
+
+            <!-- Color Picker JS -->
+
+            <!-- Custom JS -->
+
+            <!-- Datetimepicker JS -->
+
+            <!-- Daterangepikcer JS -->
+
+            <!-- Summernote JS -->
+
+            <!-- Bootstrap Tagsinput JS -->
+
+            <!-- Select2 JS -->
+
+            <!-- Color Picker JS -->
+
+            <!-- Custom JS -->
+
         </div>
-	</div>
-	<!-- /Mobile Menu -->
+        <!-- pasted-->
 
-</div>
+        <div>
+        </div>
 
-		</div>
-		<!-- /Header -->
-		<!-- Sidebar -->
-		<div class="sidebar" id="sidebar">
-<!-- Logo -->
-<div class="sidebar-logo">
-	<a href="javascript:void(0);" class="logo logo-normal">
-		<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Pic">
-	</a>
-	<a href="javascript:void(0);" class="logo-small">
-		<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
-	</a>
-	<a href="javascript:void(0);" class="dark-logo">
-		<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
-	</a>
-</div>
-<!-- /Logo -->
-<div class="modern-profile p-3 pb-0">
-	<div class="text-center rounded bg-light p-3 mb-4 user-profile">
-		<div class="avatar avatar-lg online mb-3">
-			<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
-		</div>
-		<h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
-		<p class="fs-10">System Admin</p>
-	</div>
-	<div class="sidebar-nav mb-3">
-		<ul class="nav nav-tabs nav-tabs-solid nav-tabs-rounded nav-justified bg-transparent" role="tablist">
-			<li class="nav-item"><a class="nav-link active border-0" href="#">Menu</a></li>
-			<li class="nav-item"><a class="nav-link border-0" href="javascript:void(0);">Chats</a></li>
-			<li class="nav-item"><a class="nav-link border-0" href="javascript:void(0);">Inbox</a></li>
-		</ul>
-	</div>
-</div>
-<div class="sidebar-header p-3 pb-0 pt-2">
-	<div class="text-center rounded bg-light p-2 mb-4 sidebar-profile d-flex align-items-center">
-		<div class="avatar avatar-md onlin">
-			<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
-		</div>
-		<div class="text-start sidebar-profile-info ms-2">
-			<h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
-			<p class="fs-10">System Admin</p>
-		</div>
-	</div>
-	<div class="input-group input-group-flat d-inline-flex mb-4">
-		<span class="input-icon-addon">
-			<i class="ti ti-search"></i>
-		</span>
-		<input type="text" class="form-control" placeholder="Search in HRMS">
-		<span class="input-group-text">
-			<kbd>CTRL + / </kbd>
-		</span>
-	</div>
-	<div class="d-flex align-items-center justify-content-between menu-item mb-3">
-		<div class="me-3">
-			<a href="javascript:void(0);" class="btn btn-menubar">
-				<i class="ti ti-layout-grid-remove"></i>
-			</a>
-		</div>
-		<div class="me-3">
-			<a href="javascript:void(0);" class="btn btn-menubar position-relative">
-				<i class="ti ti-brand-hipchat"></i>
-				<span class="badge bg-info rounded-pill d-flex align-items-center justify-content-center header-badge">5</span>
-			</a>
-		</div>
-		<div class="me-3 notification-item">
-			<a href="javascript:void(0);" class="btn btn-menubar position-relative me-1">
-				<i class="ti ti-bell"></i>
-				<span class="notification-status-dot"></span>
-			</a>
-		</div>
-		<div class="me-0">
-			<a href="javascript:void(0);" class="btn btn-menubar">
-				<i class="ti ti-message"></i>
-			</a>
-		</div>
+        <!-- JavaScript: jQuery must load before Bootstrap and template plugins. -->
 
-	</div>
-</div>
-<div class="sidebar-inner slimscroll">
-	<div id="sidebar-menu" class="sidebar-menu">
-		<ul>
-			<li class="menu-title"><span>MAIN MENU</span></li>
+        <!-- JavaScript: load jQuery once, then Bootstrap, plugins, and template scripts. -->
+        <script src="<%= ResolveUrl("~/Controller/assets/js/jquery-3.7.1.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/js/bootstrap.bundle.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/js/theme-script.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/js/feather.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/js/jquery.slimscroll.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/plugins/apexchart/apexcharts.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/plugins/apexchart/chart-data.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/plugins/chartjs/chart.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/plugins/chartjs/chart-data.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/js/moment.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/js/bootstrap-datetimepicker.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/plugins/daterangepicker/daterangepicker.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/plugins/summernote/summernote-lite.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/plugins/select2/js/select2.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/plugins/simonwep/pickr/pickr.es5.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/js/todo.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/js/theme-colorpicker.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Controller/assets/js/script.js") %>"></script>
+        <script src="https://cdn.datatables.net/2.2.1/js/dataTables.min.js"></script>
 
-					<li class="submenu">
-						<a href="javascript:void(0);" class="active subdrop">
-							<i class="ti ti-smart-home"></i><span>Dashboard</span>
-							<span class="badge badge-danger fs-10 fw-medium text-white p-1">Hot</span>
-							<span class="menu-arrow"></span>
-						</a>
-						<ul>
-							<li><a href="javascript:void(0);">Admin Dashboard</a></li>
-							<li><a href="javascript:void(0);">Organisation List</a></li>
-						</ul>
-					</li>
-					<li class="submenu">
-						<a href="javascript:void(0);">
-							<i class="ti ti-users"></i><span>Employees</span>
-							<span class="menu-arrow"></span>
-						</a>
-						<ul>
-							<li><a href="javascript:void(0);">Add Department</a></li>
-							<li><a href="javascript:void(0);">Add Role</a></li>
-							<li><a href="javascript:void(0);">Add Designation</a></li>
-							<li><a href="javascript:void(0);">Employee List</a></li>
-							<li><a href="javascript:void(0);">Employee Grid</a></li>
-							<li><a href="javascript:void(0);">Employee Details</a></li>
-
-						</ul>
-
-					<li class="submenu">
-						<a href="javascript:void(0);">
-							<i class="ti ti-users"></i><span>Events</span>
-							<span class="menu-arrow"></span>
-						</a>
-						<ul>
-							<li><a href="Event.aspx">Add  Event</a></li>
-							<li><a href="AEventType.aspx">Add Master Event</a></li>
-							<li><a href="AdminEventList.aspx">Event List</a></li>
-
-						</ul>
-					</li>
-
-					</li>
-					<li class="submenu">
-						<a href="javascript:void(0);">
-							<i class="ti ti-edit"></i><span>Training</span>
-							<span class="menu-arrow"></span>
-						</a>
-						<ul>
-							<li><a href="ATrainingList.aspx">Training List</a></li>
-							<li><a href="ATrainers.aspx"> Trainers</a></li>
-							<li><a href="ATrainingType.aspx">Training Type</a></li>
-						</ul>
-					</li>
-
-					<li class="submenu">
-						<a href="javascript:void(0);">
-							<i class="ti ti-file"></i><span>Performance & Goal</span>
-							<span class="menu-arrow"></span>
-						</a>
-						<ul>
-							<li class="submenu">
-								<a href="javascript:void(0);">Performance <span class="menu-arrow"></span></a>
-								<ul>
-									<li><a href="javascript:void(0);">Performance Indicators</a></li>
-									<li><a href="javascript:void(0);">Performance Appraisal</a></li>
-									<li><a href="javascript:void(0);">Performance Review</a></li>
-								</ul>
-							</li>
-
-							<li class="submenu">
-								<a href="javascript:void(0);">Goal <span class="menu-arrow"></span></a>
-								<ul>
-									<li><a href="javascript:void(0);">Goal Type</a></li>
-									<li><a href="javascript:void(0);">Goal Tracking</a></li>
-								</ul>
-							</li>
-						</ul>
-					</li>
-
-						<li class="submenu">
-							<a href="javascript:void(0);">
-							<i class="ti ti-file"></i><span>Master Documents</span>
-							<span class="menu-arrow"></span>
-							</a>
-							<ul>
-								<li class="submenu">
-							    <a href="javascript:void(0);">Add Master Documents <span class="menu-arrow"></span></a>
-							 <ul>
-								 <li><a href="javascript:void(0);">Add Document Name(Admin)</a></li>
-								 <li><a href="javascript:void(0);">Add Document Name(Employee)</a></li>
-									</ul>
-								</li>
-
-								<li class="submenu">
-									<a href="javascript:void(0);">Master Document List <span class="menu-arrow"></span></a>
-									<ul>
-										<li><a href="javascript:void(0);">Admin Document List</a></li>
-										<li><a href="javascript:void(0);">Employee Document List</a></li>
-									</ul>
-								</li>
-							</ul>
-						</li>
-
-							<li class="submenu">
-							<a href="javascript:void(0);">
-							<i class="ti ti-file"></i><span>Documents</span>
-							<span class="menu-arrow"></span>
-							</a>
-							<ul>
-							<li class="submenu">
-								<a href="javascript:void(0);">Upload Documents <span class="menu-arrow"></span></a>
-								<ul>
-									<li><a href="javascript:void(0);">Upload Document</a></li>
-									<li><a href="javascript:void(0);">Document List</a></li>
-								</ul>
-							</li>
-
-							<li class="submenu">
-								<a href="javascript:void(0);">Generate Letter <span class="menu-arrow"></span></a>
-								<ul>
-									<li><a href="javascript:void(0);">Generate Offer Letter</a></li>
-									<li><a href="javascript:void(0);">Generate Resignation Letter</a></li>
-									<li><a href="javascript:void(0);">Generated Letters List</a></li>
-								</ul>
-							</li>
-						</ul>
-						</li>
-							
-						<li class="submenu">
-							<a href="javascript:void(0);">
-						<i class="ti ti-box"></i><span>Projects</span>
-								<span class="menu-arrow"></span>
-							</a>
-							<ul>
-								<li><a href="<%= ResolveUrl("~/Controller/Admin/ProjectList.aspx") %>">Project</a></li>
-								<li><a href="javascript:void(0);">Task</a></li>
-							<li><a href="javascript:void(0);">TaskBoard</a></li>
-							</ul>
-						</li>
-
-					<li class="submenu">
-						<a href="javascript:void(0);">
-							<i class="ti ti-user-star "></i><span>Reports</span>
-							<span class="menu-arrow"></span>
-						</a>
-						<ul>
-							<li><a href="javascript:void(0);">Employee Report</a></li>
-							<li><a href="javascript:void(0);">Attendance Report</a></li>
-							<li><a href="javascript:void(0);">Leave Report</a></li>
-							<li><a href="javascript:void(0);">PaySlip Report</a></li>
-							<li><a href="javascript:void(0);">Project Report</a></li>
-							<li><a href="javascript:void(0);">Task Report</a></li>
-							<li><a href="javascript:void(0);">Daily Report</a></li>
-						</ul>
-					</li>
-					<li class="submenu">
-						<a href="javascript:void(0);">
-							<span><i class="ti ti-file-time"></i>Attendance</span>
-							<span class="menu-arrow"></span>
-						</a>
-						<ul>
-							<li class="submenu">
-								<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
-								<ul>
-									<li><a href="javascript:void(0);">Add Leave Type</a></li>
-									<li><a href="javascript:void(0);">Add Leave</a></li>
-									<li><a href="javascript:void(0);">Department Leave Deatils</a></li>
-									<li><a href="javascript:void(0);">Leave Setting</a></li>
-								</ul>
-							</li>
-
-							<li><a href="javascript:void(0);">Attendance (Admin)</a></li>
-							<li><a href="AdminTimesheetM.aspx">Timesheet</a></li>
-							
-						</ul>
-					</li>
-					<li class="submenu">
-						<a href="javascript:void(0);">
-							<span><i class="ti ti-cash"></i>Payroll</span>
-							<span class="menu-arrow"></span>
-						</a>
-						<ul>
-							<li><a href="javascript:void(0);">Add Employee Salary</a></li>
-							<li><a href="javascript:void(0);">Master Payroll</a></li>
-							<li><a href="javascript:void(0);">Employee Salary List</a></li>
-							<li><a href="javascript:void(0);">Generate Payslip Monthly</a></li>
-							<li><a href="javascript:void(0);">Transaction History</a></li>
-						</ul>
-					</li>
-
-					<li ><a href="<%= ResolveUrl("~/Controller/Admin/promotion.aspx") %>"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
-					<li><a href="<%= ResolveUrl("~/Controller/Admin/resignation.aspx") %>"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
-					<li><a href="<%= ResolveUrl("~/Controller/Admin/Termination.aspx") %>"><i class="ti ti-user-x"></i><span>Termination</span></a></li>
-
-					<li class="submenu">
-						<a href="javascript:void(0);">
-							<i class="ti ti-headset"></i><span>Help & Supports</span>
-							<span class="menu-arrow"></span>
-						</a>
-						<ul>
-							<li><a href="javascript:void(0);">Knowledge Base</a></li>
-							<li><a href="javascript:void(0);">Activities</a></li>
-						</ul>
-					</li>
-
-
-							
-			<li class="submenu">
-				<a href="javascript:void(0);">
-					<span><i class="ti ti-cash"></i>Tickets</span>
-					<span class="menu-arrow"></span>
-				</a>
-				<ul>
-					<li><a href="javascript:void(0);" >Tickets</a></li>
-					<li><a href="javascript:void(0);">Ticket Details</a></li>
-				</ul>
-			</li>
-           <li class="submenu">
-	<button type="submit" name="logoutAction" value="sidebar" formnovalidate class="btn text-danger w-100 text-start">
-		<i class="ti ti-power"></i> Logout
-	</button>
-</li>
-
-		</ul>
-	</div>
-</div>
-
-		</div>
-
-		<div class="page-wrapper">
-<div class="content">
-	<asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
-</div>
-		</div>
-
-	</div>
-
-	<!-- /Main Wrapper -->
-
-	<!-- Datetimepicker JS -->
-
-	<!-- Daterangepikcer JS -->
-
-	<!-- Summernote JS -->
-
-	<!-- Bootstrap Tagsinput JS -->
-
-	<!-- Select2 JS -->
-
-	<!-- Color Picker JS -->
-
-	<!-- Custom JS -->
-
-	<!-- Datetimepicker JS -->
-
-	<!-- Daterangepikcer JS -->
-
-	<!-- Summernote JS -->
-
-	<!-- Bootstrap Tagsinput JS -->
-
-	<!-- Select2 JS -->
-
-	<!-- Color Picker JS -->
-
-	<!-- Custom JS -->
-
-     </div>
-         <!-- pasted-->
-
-     <div>
-         
-     </div>
-
-	<!-- JavaScript: jQuery must load before Bootstrap and template plugins. -->
-
-	<!-- JavaScript: load jQuery once, then Bootstrap, plugins, and template scripts. -->
-	<script src="<%= ResolveUrl("~/Controller/assets/js/jquery-3.7.1.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/bootstrap.bundle.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/theme-script.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/feather.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/jquery.slimscroll.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/apexchart/apexcharts.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/apexchart/chart-data.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/chartjs/chart.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/chartjs/chart-data.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/moment.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/bootstrap-datetimepicker.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/daterangepicker/daterangepicker.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/summernote/summernote-lite.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/select2/js/select2.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/simonwep/pickr/pickr.es5.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/todo.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/theme-colorpicker.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/script.js") %>"></script>
-	<script src="https://cdn.datatables.net/2.2.1/js/dataTables.min.js"></script>
-
- </form>
+    </form>
 </body>
 </html>

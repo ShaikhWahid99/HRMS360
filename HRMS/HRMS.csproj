@@ -91,7 +91,12 @@
   <ItemGroup>
     <Content Include="Controller\Admin\AddPromotion.aspx" />
     <Content Include="Controller\Admin\AddResignation.aspx" />
+    <Content Include="Controller\Admin\AdminTickets.aspx" />
+    <Content Include="Controller\Admin\AdminTicketsDetails.aspx" />
     <Content Include="Controller\Admin\Termination.aspx" />
+    <Content Include="Controller\Employee\EmployeeRaiseTickets.aspx" />
+    <Content Include="Controller\Employee\EmployeeTickets.aspx" />
+    <Content Include="Controller\Employee\EmployeeTicketsDetail.aspx" />
     <Content Include="Controller\Manager\AdminTimesheetM.aspx" />
     <Content Include="Controller\Employee\ApplyLeave.aspx" />
     <Content Include="Controller\Admin\AdminEventList.aspx" />
@@ -2031,6 +2036,8 @@
     <Content Include="Controller\Admin\ProjectList.aspx" />
     <Content Include="Controller\Employee\EmployeeDash.aspx" />
     <Content Include="Controller\Manager\ManagerDash.aspx" />
+    <Content Include="Controller\Manager\ManagerTickets.aspx" />
+    <Content Include="Controller\Manager\ManagerTicketsDetail.aspx" />
     <Content Include="GoogleLoginCallback.aspx" />
     <Content Include="Controller\Employee\Attendance.aspx" />
     <Content Include="Controller\Manager\DepartmentLeaveDetailsM.aspx" />
@@ -2081,12 +2088,47 @@
     <Compile Include="Controller\Admin\AdminDash.aspx.designer.cs">
       <DependentUpon>AdminDash.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Admin\AdminTickets.aspx.cs">
+      <DependentUpon>AdminTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\AdminTickets.aspx.designer.cs">
+      <DependentUpon>AdminTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\AdminTicketsDetails.aspx.cs">
+      <DependentUpon>AdminTicketsDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\AdminTicketsDetails.aspx.designer.cs">
+      <DependentUpon>AdminTicketsDetails.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Admin\Termination.aspx.cs">
       <DependentUpon>Termination.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\Admin\Termination.aspx.designer.cs">
       <DependentUpon>Termination.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeRaiseTickets.aspx.cs">
+      <DependentUpon>EmployeeRaiseTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeRaiseTickets.aspx.designer.cs">
+      <DependentUpon>EmployeeRaiseTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeTickets.aspx.cs">
+      <DependentUpon>EmployeeTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeTickets.aspx.designer.cs">
+      <DependentUpon>EmployeeTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeTicketsDetail.aspx.cs">
+      <DependentUpon>EmployeeTicketsDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeTicketsDetail.aspx.designer.cs">
+      <DependentUpon>EmployeeTicketsDetail.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Manager\AdminTimesheetM.aspx.cs">
       <DependentUpon>AdminTimesheetM.aspx</DependentUpon>
@@ -2234,6 +2276,20 @@
     </Compile>
     <Compile Include="Controller\Employee\Timesheets.aspx.designer.cs">
       <DependentUpon>Timesheets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Manager\ManagerTickets.aspx.cs">
+      <DependentUpon>ManagerTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Manager\ManagerTickets.aspx.designer.cs">
+      <DependentUpon>ManagerTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Manager\ManagerTicketsDetail.aspx.cs">
+      <DependentUpon>ManagerTicketsDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Manager\ManagerTicketsDetail.aspx.designer.cs">
+      <DependentUpon>ManagerTicketsDetail.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
