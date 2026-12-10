@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="SelectPayslipMonth.aspx.cs" Inherits="HRMS.Controller.SelectPayslipMonth" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="SelectPayslipMonth.aspx.cs" Inherits="HRMS.Controller.Employee.SelectPayslipMonth" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
       <title>Select Payslip Month</title>
 
