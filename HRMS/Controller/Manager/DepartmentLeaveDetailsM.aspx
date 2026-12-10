@@ -137,7 +137,7 @@
 
                     CssClass="table table-bordered table-hover"
                     AutoGenerateColumns="False"
-                    DataKeyNames="LeaveTypeId"
+                    DataKeyNames="DepartmentLeavesId"
                     GridLines="Both"
                     ShowHeaderWhenEmpty="True"
                     EmptyDataText="No leave records found."
@@ -154,7 +154,7 @@
 
                             <ItemTemplate>
 
-                               <%# Eval("DepartmentName") %>
+                               <%# Eval("Name") %>
 
                             </ItemTemplate>
 
@@ -211,7 +211,7 @@
 
                                     CommandName="DeleteLeave"
 
-                                    CommandArgument='<%# Eval("LeaveTypeId") %>'
+                                    CommandArgument='<%# Eval("DepartmentLeavesId") %>'
 
                                     CssClass="text-danger"
 

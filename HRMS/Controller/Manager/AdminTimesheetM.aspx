@@ -238,7 +238,7 @@
                                         <a href="#"
                                             class="avatar avatar-md border avatar-rounded">
 
-                                            <img src='<%# GetProfilePicture(Eval("User.ProfilePicture")) %>'
+                                            <img src='<%# GetProfilePicture(Eval("ProfilePicture")) %>'
                                                 class="img-fluid"
                                                 alt="User Image" />
 
@@ -250,7 +250,7 @@
 
                                                 <a href="#">
 
-                                                    <%# GetEmployeeName(Eval("User.FirstName"), Eval("User.LastName")) %>
+                                                    <%# GetEmployeeName(Eval("FirstName"), Eval("LastName")) %>
 
                                                 </a>
 
@@ -279,7 +279,7 @@
 
                                 <ItemTemplate>
 
-                                    <%# Eval("Projects.ProjectName") == null ? "N/A" : Eval("Projects.ProjectName") %>
+                                    <%# Eval("ProjectName") == null ? "N/A" : Eval("ProjectName") %>
 
                                 </ItemTemplate>
 
@@ -420,9 +420,20 @@
 
             // Filter by Project
 
+            //$('#ddlProjectFilter').on('change', function () {
+
+            //    table.column(3).search(this.value).draw();
+
+            //});
             $('#ddlProjectFilter').on('change', function () {
 
-                table.column(3).search(this.value).draw();
+                var projectName = $(this).find('option:selected').text();
+
+                if ($(this).val() === '') {
+                    projectName = '';
+                }
+
+                table.column(3).search(projectName).draw();
 
             });
 
@@ -458,5 +469,5 @@
 
         });
 
-</script>
+    </script>
 </asp:Content>
