@@ -1170,10 +1170,19 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a href="javascript:void(0);">Project</a></li>
-								<li><a href="javascript:void(0);">Task</a></li>
-							<li><a href="javascript:void(0);">TaskBoard</a></li>
-							</ul>
+								<li>
+    <a href="<%= ResolveUrl("~/Controller/Manager/ProjectList.aspx") %>">Projects</a>
+</li>
+
+<li>
+    <a href="<%= ResolveUrl("~/Controller/Manager/Task.aspx") %>">Tasks</a>
+</li>
+
+<li>
+    <a href="<%= ResolveUrl("~/Controller/Manager/TaskBoard.aspx") %>">
+        Task Board
+    </a>
+</li>							</ul>
 						</li>
 
 					

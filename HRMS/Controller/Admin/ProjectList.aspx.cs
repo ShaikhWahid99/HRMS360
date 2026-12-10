@@ -3,8 +3,14 @@ using HRMS.Models;
 using HRMS.Services;
 using System;
 using System.Collections.Generic;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.IO;
+using WebListItem = System.Web.UI.WebControls.ListItem;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+using ClosedXML.Excel;
 
 namespace HRMS.Controller
 {
@@ -61,7 +67,7 @@ namespace HRMS.Controller
 
             List<string> selectedMembers = new List<string>();
 
-            foreach (ListItem item in cblTeamMembers.Items)
+            foreach (WebListItem item in cblTeamMembers.Items)
             {
                 if (item.Selected)
                     selectedMembers.Add(item.Text);
@@ -110,7 +116,7 @@ namespace HRMS.Controller
                         txtDescription.Text = project.Description;
                         txtLeader.Text = project.Leader;
 
-                        foreach (ListItem item in cblTeamMembers.Items)
+                        foreach (WebListItem item in cblTeamMembers.Items)
                         {
                             item.Selected = false;
 
@@ -118,7 +124,8 @@ namespace HRMS.Controller
 
                             foreach (string member in savedMembers)
                             {
-                                if (item.Text.Trim().Equals(member.Trim(),
+                                if (item.Text.Trim().Equals(
+                                    member.Trim(),
                                     StringComparison.OrdinalIgnoreCase))
                                 {
                                     item.Selected = true;
@@ -165,15 +172,15 @@ namespace HRMS.Controller
             BindFilteredProjects();
         }
 
-        private void BindFilteredProjects()
+        private List<Projects> GetFilteredProjects()
         {
             var projects = projectService.GetProjects();
 
-            string search = txtSearch.Text.ToLower();
+            string search = (txtSearch.Text ?? "").Trim().ToLower();
             string priority = ddlFilterPriority.SelectedValue;
             string status = ddlFilterStatus.SelectedValue;
 
-            var filteredProjects = projects.FindAll(p =>
+            return projects.FindAll(p =>
                 (
                     (p.ProjectName ?? "").ToLower().Contains(search) ||
                     (p.Leader ?? "").ToLower().Contains(search) ||
@@ -184,12 +191,196 @@ namespace HRMS.Controller
                 (priority == "" || p.Priority == priority) &&
                 (status == "" || p.Status == status)
             );
+        }
+
+        private void BindFilteredProjects()
+        {
+            var filteredProjects = GetFilteredProjects();
 
             gvProjects.DataSource = filteredProjects;
             gvProjects.DataBind();
 
             rptProjects.DataSource = filteredProjects;
             rptProjects.DataBind();
+        }
+
+        // PDF Export
+        protected void btnExportPDF_Click(object sender, EventArgs e)
+        {
+            List<Projects> projects = GetFilteredProjects();
+
+            using (MemoryStream memoryStream = new MemoryStream())
+            {
+                Document document = new Document(
+                    PageSize.A4.Rotate(), 20, 20, 25, 25);
+
+                PdfWriter.GetInstance(document, memoryStream);
+
+                document.Open();
+
+                Font titleFont = FontFactory.GetFont(
+                    FontFactory.HELVETICA_BOLD, 18, BaseColor.BLACK);
+
+                Font headerFont = FontFactory.GetFont(
+                    FontFactory.HELVETICA_BOLD, 9, BaseColor.WHITE);
+
+                Font bodyFont = FontFactory.GetFont(
+                    FontFactory.HELVETICA, 8, BaseColor.BLACK);
+
+                Paragraph title = new Paragraph("Project List", titleFont);
+                title.Alignment = Element.ALIGN_CENTER;
+                title.SpacingAfter = 15;
+                document.Add(title);
+
+                PdfPTable table = new PdfPTable(9);
+                table.WidthPercentage = 100;
+
+                string[] headers =
+                {
+                    "Project ID", "Project Name", "Description",
+                    "Leader", "Team", "Deadline",
+                    "Priority", "Status", "Tasks"
+                };
+
+                foreach (string header in headers)
+                {
+                    PdfPCell cell = new PdfPCell(
+                        new Phrase(header, headerFont));
+
+                    cell.BackgroundColor = new BaseColor(255, 107, 0);
+                    cell.Padding = 6;
+                    table.AddCell(cell);
+                }
+
+                foreach (Projects p in projects)
+                {
+                    table.AddCell(new Phrase(p.ProjectID.ToString(), bodyFont));
+                    table.AddCell(new Phrase(p.ProjectName ?? "", bodyFont));
+                    table.AddCell(new Phrase(p.Description ?? "", bodyFont));
+                    table.AddCell(new Phrase(p.Leader ?? "", bodyFont));
+                    table.AddCell(new Phrase(p.Team ?? "", bodyFont));
+
+                    table.AddCell(new Phrase(
+                        p.Deadline.HasValue
+                            ? p.Deadline.Value.ToString("dd-MM-yyyy")
+                            : "", bodyFont));
+
+                    table.AddCell(new Phrase(p.Priority ?? "", bodyFont));
+                    table.AddCell(new Phrase(p.Status ?? "", bodyFont));
+
+                    table.AddCell(new Phrase(
+                        p.CompletedTasks + " / " + p.TotalTasks, bodyFont));
+                }
+
+                if (projects.Count == 0)
+                {
+                    PdfPCell emptyCell = new PdfPCell(
+                        new Phrase("No project records found.", bodyFont));
+
+                    emptyCell.Colspan = 9;
+                    emptyCell.HorizontalAlignment =
+                        Element.ALIGN_CENTER;
+                    emptyCell.Padding = 10;
+
+                    table.AddCell(emptyCell);
+                }
+
+                document.Add(table);
+                document.Close();
+
+                byte[] bytes = memoryStream.ToArray();
+
+                Response.Clear();
+                Response.Buffer = true;
+                Response.ContentType = "application/pdf";
+
+                Response.AddHeader(
+                    "Content-Disposition",
+                    "attachment;filename=ProjectList.pdf");
+
+                Response.BinaryWrite(bytes);
+                Response.Flush();
+
+                HttpContext.Current.ApplicationInstance.CompleteRequest();
+            }
+        }
+
+        // Excel Export
+        protected void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            List<Projects> projects = GetFilteredProjects();
+
+            using (XLWorkbook workbook = new XLWorkbook())
+            {
+                var worksheet = workbook.Worksheets.Add("Projects");
+
+                string[] headers =
+                {
+                    "Project ID", "Project Name", "Description",
+                    "Leader", "Team", "Deadline",
+                    "Priority", "Status", "Completed Tasks", "Total Tasks"
+                };
+
+                for (int i = 0; i < headers.Length; i++)
+                {
+                    worksheet.Cell(1, i + 1).Value = headers[i];
+                }
+
+                var headerRange = worksheet.Range(
+                    1, 1, 1, headers.Length);
+
+                headerRange.Style.Font.Bold = true;
+                headerRange.Style.Font.FontColor = XLColor.White;
+                headerRange.Style.Fill.BackgroundColor =
+                    XLColor.FromHtml("#FF6B00");
+
+                int row = 2;
+
+                foreach (Projects p in projects)
+                {
+                    worksheet.Cell(row, 1).Value = p.ProjectID;
+                    worksheet.Cell(row, 2).Value = p.ProjectName ?? "";
+                    worksheet.Cell(row, 3).Value = p.Description ?? "";
+                    worksheet.Cell(row, 4).Value = p.Leader ?? "";
+                    worksheet.Cell(row, 5).Value = p.Team ?? "";
+
+                    if (p.Deadline.HasValue)
+                    {
+                        worksheet.Cell(row, 6).Value = p.Deadline.Value;
+                        worksheet.Cell(row, 6).Style.DateFormat.Format =
+                            "dd-MM-yyyy";
+                    }
+
+                    worksheet.Cell(row, 7).Value = p.Priority ?? "";
+                    worksheet.Cell(row, 8).Value = p.Status ?? "";
+                    worksheet.Cell(row, 9).Value = p.CompletedTasks;
+                    worksheet.Cell(row, 10).Value = p.TotalTasks;
+
+                    row++;
+                }
+
+                worksheet.Columns().AdjustToContents();
+
+                using (MemoryStream memoryStream = new MemoryStream())
+                {
+                    workbook.SaveAs(memoryStream);
+
+                    Response.Clear();
+                    Response.Buffer = true;
+
+                    Response.ContentType =
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+                    Response.AddHeader(
+                        "Content-Disposition",
+                        "attachment;filename=ProjectList.xlsx");
+
+                    Response.BinaryWrite(memoryStream.ToArray());
+                    Response.Flush();
+
+                    HttpContext.Current.ApplicationInstance.CompleteRequest();
+                }
+            }
         }
 
         private void ClearFields()
@@ -201,7 +392,7 @@ namespace HRMS.Controller
             txtLeader.Text = "";
             txtDeadline.Text = "";
 
-            foreach (ListItem item in cblTeamMembers.Items)
+            foreach (WebListItem item in cblTeamMembers.Items)
                 item.Selected = false;
 
             ddlPriority.SelectedIndex = 0;
