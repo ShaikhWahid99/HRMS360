@@ -3,6 +3,8 @@ using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web;
+using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace HRMS.Controller
@@ -10,6 +12,7 @@ namespace HRMS.Controller
     public partial class promotion : System.Web.UI.Page
     {
         string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
+
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -19,7 +22,9 @@ namespace HRMS.Controller
             }
         }
 
+
         // Display Promotion List
+
         private void LoadPromotions()
         {
             using (SqlConnection con = new SqlConnection(cs))
@@ -28,7 +33,9 @@ namespace HRMS.Controller
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
+
                 DataTable dt = new DataTable();
+
                 da.Fill(dt);
 
                 string data = "";
@@ -37,7 +44,20 @@ namespace HRMS.Controller
                 {
                     data += "<tr>";
 
-                    string imagePath = ResolveUrl("~/" + row["ProfilePicture"].ToString());
+                    // Profile Picture
+
+                    string imagePath = "";
+
+                    if (row["ProfilePicture"] != DBNull.Value &&
+                        !string.IsNullOrWhiteSpace(row["ProfilePicture"].ToString()))
+                    {
+                        imagePath = ResolveUrl("~/" + row["ProfilePicture"].ToString());
+                    }
+                    else
+                    {
+                        imagePath = ResolveUrl("~/Content/uploads/default.png");
+                    }
+
                     data += "<td>";
 
                     data += "<img src='" + imagePath + "' " +
@@ -51,46 +71,84 @@ namespace HRMS.Controller
                             "vertical-align:middle; " +
                             "margin-right:10px;' />";
 
-                    data += row["EmployeeName"] + "</td>";
+                    data += row["EmployeeName"].ToString() + "</td>";
 
-                    data += "<td>" + row["DesignationFrom"] + "</td>";
-                    data += "<td>" + row["DesignationTo"] + "</td>";
+
+                    // Designation From
+
+                    data += "<td>" + row["DesignationFrom"].ToString() + "</td>";
+
+
+                    // Designation To
+
+                    data += "<td>" + row["DesignationTo"].ToString() + "</td>";
+
+
+                    // Promotion Date
 
                     data += "<td>" +
                             Convert.ToDateTime(row["PromotionDate"]).ToString("yyyy-MM-dd")
                             + "</td>";
 
+
+                    // Promotion ID
+
                     int id = Convert.ToInt32(row["PromotionId"]);
 
                     data += "<td>";
 
+
                     // Edit Icon
+
                     data += "<a href='#' onclick='openEditPromotion(" + id + "); return false;' title='Edit'>";
+
                     data += "<i class='ti ti-edit'></i>";
+
                     data += "</a> ";
 
-                   
+
+                    // Delete Icon
+
                     data += "<a href='#' onclick='deletePromotion(" + id + "); return false;' title='Delete'>";
+
                     data += "<i class='ti ti-trash'></i>";
+
                     data += "</a>";
+
+
+                    // Close Action Column and Table Row
+
+                    data += "</td></tr>";
                 }
+
+
+                // Display Data in HTML Table
+
+                string script =
+                    "document.getElementById('table').innerHTML = \"" +
+                    HttpUtility.JavaScriptStringEncode(data) + "\";";
 
                 ClientScript.RegisterStartupScript(
                     this.GetType(),
                     "loadData",
-                    "document.getElementById('table').innerHTML = `" + data + "`;",
+                    script,
                     true
                 );
             }
         }
 
+
+
         // Edit Icon Click
+
         protected void btnLoadPromotion_Click(object sender, EventArgs e)
         {
             int id = Convert.ToInt32(hfSelectedPromotionId.Value);
 
             LoadEditDropdowns();
+
             LoadPromotionDetails(id);
+
             LoadPromotions();
 
             ClientScript.RegisterStartupScript(
@@ -101,6 +159,8 @@ namespace HRMS.Controller
             );
         }
 
+
+
         // Load Employee and Designation Dropdowns
 
         private void LoadEditDropdowns()
@@ -108,40 +168,58 @@ namespace HRMS.Controller
             using (SqlConnection con = new SqlConnection(cs))
             {
                 // Load Employees
+
                 SqlDataAdapter da = new SqlDataAdapter(
                     "SP_GetPromotionEmployees", con);
 
                 da.SelectCommand.CommandType = CommandType.StoredProcedure;
 
                 DataTable dt = new DataTable();
+
                 da.Fill(dt);
 
                 ddlEditUser.DataSource = dt;
+
                 ddlEditUser.DataTextField = "FullName";
+
                 ddlEditUser.DataValueField = "UserId";
+
                 ddlEditUser.DataBind();
 
                 ddlEditUser.Items.Insert(0,
                     new ListItem("Select Employee", ""));
 
+
                 // Load Designations
+
                 SqlCommand cmd = new SqlCommand("SP_GetDesignations", con);
+
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 da = new SqlDataAdapter(cmd);
 
                 dt = new DataTable();
+
                 da.Fill(dt);
 
+
                 ddlEditDesignationFrom.DataSource = dt;
+
                 ddlEditDesignationFrom.DataTextField = "Name";
+
                 ddlEditDesignationFrom.DataValueField = "Name";
+
                 ddlEditDesignationFrom.DataBind();
 
+
                 ddlEditDesignationTo.DataSource = dt;
+
                 ddlEditDesignationTo.DataTextField = "Name";
+
                 ddlEditDesignationTo.DataValueField = "Name";
+
                 ddlEditDesignationTo.DataBind();
+
 
                 ddlEditDesignationFrom.Items.Insert(0,
                     new ListItem("Select Designation", ""));
@@ -152,17 +230,22 @@ namespace HRMS.Controller
         }
 
 
+
         // Load Selected Promotion Details
+
         private void LoadPromotionDetails(int id)
         {
             using (SqlConnection con = new SqlConnection(cs))
             using (SqlCommand cmd = new SqlCommand("SP_GetPromotionById", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
+
                 cmd.Parameters.AddWithValue("@PromotionId", id);
 
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
+
                 DataTable dt = new DataTable();
+
                 da.Fill(dt);
 
                 if (dt.Rows.Count > 0)
@@ -185,7 +268,10 @@ namespace HRMS.Controller
             }
         }
 
+
+
         // Update Promotion
+
         protected void btnUpdatePromotion_Click(object sender, EventArgs e)
         {
             using (SqlConnection con = new SqlConnection(cs))
@@ -194,32 +280,43 @@ namespace HRMS.Controller
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 cmd.Parameters.AddWithValue("@PromotionId", hfEditPromotionId.Value);
+
                 cmd.Parameters.AddWithValue("@UserID", ddlEditUser.SelectedValue);
-                cmd.Parameters.AddWithValue("@DesignationFrom", ddlEditDesignationFrom.SelectedValue);
-                cmd.Parameters.AddWithValue("@DesignationTo", ddlEditDesignationTo.SelectedValue);
+
+                cmd.Parameters.AddWithValue("@DesignationFrom",
+                    ddlEditDesignationFrom.SelectedValue);
+
+                cmd.Parameters.AddWithValue("@DesignationTo",
+                    ddlEditDesignationTo.SelectedValue);
+
                 cmd.Parameters.AddWithValue("@Date",
                     DateTime.Parse(txtEditPromotionDate.Text));
 
                 con.Open();
+
                 cmd.ExecuteNonQuery();
             }
 
             Response.Redirect("promotion.aspx");
         }
 
+
+
+        // Delete Promotion
+
         protected void btnDeletePromotion_Click(object sender, EventArgs e)
         {
             int id = Convert.ToInt32(hfDeletePromotionId.Value);
-
-            string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
 
             using (SqlConnection con = new SqlConnection(cs))
             using (SqlCommand cmd = new SqlCommand("SP_DeletePromotion", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
+
                 cmd.Parameters.AddWithValue("@PromotionId", id);
 
                 con.Open();
+
                 cmd.ExecuteNonQuery();
             }
 

@@ -112,6 +112,7 @@
     <Content Include="Controller\Admin\TaskBoard.aspx" />
     <Content Include="Controller\Admin\TaskBoardForm.aspx" />
     <Content Include="Controller\Admin\TaskForm.aspx" />
+    <Content Include="Controller\Admin\Termination.aspx" />
     <Content Include="Controller\Manager\AdminTimesheetM.aspx" />
     <Content Include="Controller\Employee\ApplyLeave.aspx" />
     <Content Include="Controller\Admin\AdminEventList.aspx" />
@@ -2253,6 +2254,13 @@
     </Compile>
     <Compile Include="Controller\Admin\TaskForm.aspx.designer.cs">
       <DependentUpon>TaskForm.aspx</DependentUpon>
+      </Compile>
+    <Compile Include="Controller\Admin\Termination.aspx.cs">
+      <DependentUpon>Termination.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\Termination.aspx.designer.cs">
+      <DependentUpon>Termination.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Manager\AdminTimesheetM.aspx.cs">
       <DependentUpon>AdminTimesheetM.aspx</DependentUpon>
