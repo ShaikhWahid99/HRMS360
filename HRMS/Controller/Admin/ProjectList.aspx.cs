@@ -2,6 +2,7 @@
 using HRMS.Models;
 using HRMS.Services;
 using System;
+using System.Collections.Generic;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -15,24 +16,28 @@ namespace HRMS.Controller
         {
             if (!IsPostBack)
             {
+                BindTeamMembers();
                 BindProjects();
             }
+        }
+
+        private void BindTeamMembers()
+        {
+            cblTeamMembers.DataSource = projectService.GetTeamMembers();
+            cblTeamMembers.DataBind();
         }
 
         private void BindProjects()
         {
             var projects = projectService.GetProjects();
 
-            // Bind data to List View
             gvProjects.DataSource = projects;
             gvProjects.DataBind();
 
-            // Bind data to Grid View
             rptProjects.DataSource = projects;
             rptProjects.DataBind();
         }
 
-        // Open Add Project Modal
         protected void btnAddProject_Click(object sender, EventArgs e)
         {
             ClearFields();
@@ -46,7 +51,6 @@ namespace HRMS.Controller
                 true);
         }
 
-        // Save or Update Project
         protected void btnSaveProject_Click(object sender, EventArgs e)
         {
             Projects project = new Projects();
@@ -54,7 +58,16 @@ namespace HRMS.Controller
             project.ProjectName = txtProjectName.Text;
             project.Description = txtDescription.Text;
             project.Leader = txtLeader.Text;
-            project.Team = txtTeam.Text;
+
+            List<string> selectedMembers = new List<string>();
+
+            foreach (ListItem item in cblTeamMembers.Items)
+            {
+                if (item.Selected)
+                    selectedMembers.Add(item.Text);
+            }
+
+            project.Team = string.Join(", ", selectedMembers);
 
             if (txtDeadline.Text != "")
                 project.Deadline = DateTime.Parse(txtDeadline.Text);
@@ -79,7 +92,6 @@ namespace HRMS.Controller
             BindProjects();
         }
 
-        // Edit and Delete Project
         protected void gvProjects_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             int projectID = int.Parse(e.CommandArgument.ToString());
@@ -97,12 +109,26 @@ namespace HRMS.Controller
                         txtProjectName.Text = project.ProjectName;
                         txtDescription.Text = project.Description;
                         txtLeader.Text = project.Leader;
-                        txtTeam.Text = project.Team;
 
-                        if (project.Deadline.HasValue)
-                            txtDeadline.Text = project.Deadline.Value.ToString("yyyy-MM-dd");
-                        else
-                            txtDeadline.Text = "";
+                        foreach (ListItem item in cblTeamMembers.Items)
+                        {
+                            item.Selected = false;
+
+                            string[] savedMembers = (project.Team ?? "").Split(',');
+
+                            foreach (string member in savedMembers)
+                            {
+                                if (item.Text.Trim().Equals(member.Trim(),
+                                    StringComparison.OrdinalIgnoreCase))
+                                {
+                                    item.Selected = true;
+                                }
+                            }
+                        }
+
+                        txtDeadline.Text = project.Deadline.HasValue
+                            ? project.Deadline.Value.ToString("yyyy-MM-dd")
+                            : "";
 
                         ddlPriority.SelectedValue = project.Priority;
                         ddlStatus.SelectedValue = project.Status;
@@ -125,24 +151,20 @@ namespace HRMS.Controller
             else if (e.CommandName == "DeleteProject")
             {
                 projectService.DeleteProject(projectID);
-
                 BindProjects();
             }
         }
 
-        // Search Projects
         protected void txtSearch_TextChanged(object sender, EventArgs e)
         {
             BindFilteredProjects();
         }
 
-        // Filter Projects
         protected void ddlFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
             BindFilteredProjects();
         }
 
-        // Apply Search and Filters
         private void BindFilteredProjects()
         {
             var projects = projectService.GetProjects();
@@ -170,7 +192,6 @@ namespace HRMS.Controller
             rptProjects.DataBind();
         }
 
-        // Clear Form Fields
         private void ClearFields()
         {
             hfProjectID.Value = "";
@@ -178,8 +199,10 @@ namespace HRMS.Controller
             txtProjectName.Text = "";
             txtDescription.Text = "";
             txtLeader.Text = "";
-            txtTeam.Text = "";
             txtDeadline.Text = "";
+
+            foreach (ListItem item in cblTeamMembers.Items)
+                item.Selected = false;
 
             ddlPriority.SelectedIndex = 0;
             ddlStatus.SelectedIndex = 0;

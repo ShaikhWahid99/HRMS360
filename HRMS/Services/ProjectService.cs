@@ -11,68 +11,79 @@ namespace HRMS.Services
 {
     public class ProjectService : IProjectService
     {
-        string connectionString = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
+        string connectionString =
+            ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
 
         private string SqlText(string value)
         {
-            if (value == null)
-                return "NULL";
-
+            if (value == null) return "NULL";
             return "'" + value.Replace("'", "''") + "'";
         }
 
         private string SqlDate(DateTime? value)
         {
-            if (value == null)
-                return "NULL";
-
+            if (value == null) return "NULL";
             return "'" + value.Value.ToString("yyyyMMdd") + "'";
         }
 
-        // Get All Projects
+        public List<string> GetTeamMembers()
+        {
+            List<string> members = new List<string>();
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT FirstName + ' ' + LastName AS FullName FROM [User] ORDER BY FirstName", con))
+            {
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    members.Add(dr["FullName"].ToString());
+                }
+            }
+
+            return members;
+        }
+
         public List<Projects> GetProjects()
         {
             List<Projects> projects = new List<Projects>();
 
             using (SqlConnection con = new SqlConnection(connectionString))
+            using (SqlCommand cmd = new SqlCommand("sp_GetProjects", con))
             {
-                using (SqlCommand cmd = new SqlCommand("sp_GetProjects", con))
+                cmd.CommandType = CommandType.StoredProcedure;
+                con.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
                 {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                    Projects project = new Projects();
 
-                    con.Open();
+                    project.ProjectID = Convert.ToInt32(dr["ProjectID"]);
+                    project.ProjectName = dr["ProjectName"].ToString();
+                    project.Description = dr["Description"].ToString();
+                    project.Leader = dr["Leader"].ToString();
+                    project.Team = dr["Team"].ToString();
 
-                    SqlDataReader dr = cmd.ExecuteReader();
+                    project.Deadline = dr["Deadline"] == DBNull.Value
+                        ? (DateTime?)null
+                        : Convert.ToDateTime(dr["Deadline"]);
 
-                    while (dr.Read())
-                    {
-                        Projects project = new Projects();
+                    project.Priority = dr["Priority"].ToString();
+                    project.Status = dr["Status"].ToString();
+                    project.CompletedTasks = Convert.ToInt32(dr["CompletedTasks"]);
+                    project.TotalTasks = Convert.ToInt32(dr["TotalTasks"]);
 
-                        project.ProjectID = int.Parse(dr["ProjectID"].ToString());
-                        project.ProjectName = dr["ProjectName"].ToString();
-                        project.Description = dr["Description"].ToString();
-                        project.Leader = dr["Leader"].ToString();
-                        project.Team = dr["Team"].ToString();
-
-                        if (dr["Deadline"] != DBNull.Value)
-                            project.Deadline = DateTime.Parse(dr["Deadline"].ToString());
-                        else
-                            project.Deadline = null;
-
-                        project.Priority = dr["Priority"].ToString();
-                        project.Status = dr["Status"].ToString();
-                        project.CompletedTasks = int.Parse(dr["CompletedTasks"].ToString());
-                        project.TotalTasks = int.Parse(dr["TotalTasks"].ToString());
-
-                        projects.Add(project);
-                    }
+                    projects.Add(project);
                 }
             }
 
             return projects;
         }
 
-        // Insert Project
         public void InsertProject(Projects project)
         {
             using (SqlConnection con = new SqlConnection(connectionString))
@@ -96,7 +107,6 @@ namespace HRMS.Services
             }
         }
 
-        // Update Project
         public void UpdateProject(Projects project)
         {
             using (SqlConnection con = new SqlConnection(connectionString))
@@ -121,19 +131,16 @@ namespace HRMS.Services
             }
         }
 
-        // Delete Project
         public void DeleteProject(int projectID)
         {
             using (SqlConnection con = new SqlConnection(connectionString))
+            using (SqlCommand cmd = new SqlCommand(
+                $"EXEC sp_DeleteProject {projectID}", con))
             {
-                string query = $"EXEC sp_DeleteProject {projectID}";
-
-                using (SqlCommand cmd = new SqlCommand(query, con))
-                {
-                    con.Open();
-                    cmd.ExecuteNonQuery();
-                }
+                con.Open();
+                cmd.ExecuteNonQuery();
             }
         }
     }
 }
+
