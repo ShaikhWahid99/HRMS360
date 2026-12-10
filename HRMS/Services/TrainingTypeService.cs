@@ -13,8 +13,10 @@ namespace HRMS.Services
         private readonly string cs =
             ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
 
-        // GET ALL TRAINING TYPES
-        public List<TrainingType> GetTrainingTypes()
+
+        // GET ALL, SEARCH AND SORT
+
+        public List<TrainingType> GetTrainingTypes(string search, string sort)
         {
             List<TrainingType> list = new List<TrainingType>();
 
@@ -22,18 +24,26 @@ namespace HRMS.Services
             using (SqlCommand cmd = new SqlCommand("sp_GetTrainingTypes", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@Search", SqlDbType.VarChar, 100).Value =
+                    search ?? "";
+
+                cmd.Parameters.Add("@Sort", SqlDbType.VarChar, 30).Value =
+                    sort ?? "recentlyAdded";
+
                 conn.Open();
 
                 using (SqlDataReader dr = cmd.ExecuteReader())
                 {
                     while (dr.Read())
                     {
-                        TrainingType t = new TrainingType();
-
-                        t.TrainingTypeId = Convert.ToInt32(dr["TrainingTypeId"]);
-                        t.TrainingTypeName = dr["TrainingTypeName"].ToString();
-                        t.Description = dr["Description"].ToString();
-                        t.Status = dr["Status"].ToString();
+                        TrainingType t = new TrainingType
+                        {
+                            TrainingTypeId = Convert.ToInt32(dr["TrainingTypeId"]),
+                            TrainingTypeName = Convert.ToString(dr["TrainingTypeName"]),
+                            Description = Convert.ToString(dr["Description"]),
+                            Status = Convert.ToString(dr["Status"])
+                        };
 
                         list.Add(t);
                     }
@@ -43,7 +53,9 @@ namespace HRMS.Services
             return list;
         }
 
-        // GET TRAINING TYPE BY ID
+
+        // GET BY ID
+
         public TrainingType GetTrainingTypeById(int id)
         {
             TrainingType t = null;
@@ -52,7 +64,8 @@ namespace HRMS.Services
             using (SqlCommand cmd = new SqlCommand("sp_GetTrainingTypeById", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@TrainingTypeId", id);
+
+                cmd.Parameters.Add("@TrainingTypeId", SqlDbType.Int).Value = id;
 
                 conn.Open();
 
@@ -60,12 +73,13 @@ namespace HRMS.Services
                 {
                     if (dr.Read())
                     {
-                        t = new TrainingType();
-
-                        t.TrainingTypeId = Convert.ToInt32(dr["TrainingTypeId"]);
-                        t.TrainingTypeName = dr["TrainingTypeName"].ToString();
-                        t.Description = dr["Description"].ToString();
-                        t.Status = dr["Status"].ToString();
+                        t = new TrainingType
+                        {
+                            TrainingTypeId = Convert.ToInt32(dr["TrainingTypeId"]),
+                            TrainingTypeName = Convert.ToString(dr["TrainingTypeName"]),
+                            Description = Convert.ToString(dr["Description"]),
+                            Status = Convert.ToString(dr["Status"])
+                        };
                     }
                 }
             }
@@ -73,7 +87,9 @@ namespace HRMS.Services
             return t;
         }
 
-        // INSERT TRAINING TYPE
+
+        // INSERT
+
         public int InsertTrainingType(TrainingType t)
         {
             using (SqlConnection conn = new SqlConnection(cs))
@@ -81,16 +97,24 @@ namespace HRMS.Services
             {
                 cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.AddWithValue("@TrainingTypeName", t.TrainingTypeName);
-                cmd.Parameters.AddWithValue("@Description", t.Description ?? "");
-                cmd.Parameters.AddWithValue("@Status", t.Status);
+                cmd.Parameters.Add("@TrainingTypeName", SqlDbType.VarChar, 100).Value =
+                    t.TrainingTypeName;
+
+                cmd.Parameters.Add("@Description", SqlDbType.VarChar, 500).Value =
+                    t.Description ?? "";
+
+                cmd.Parameters.Add("@Status", SqlDbType.VarChar, 20).Value =
+                    t.Status;
 
                 conn.Open();
+
                 return cmd.ExecuteNonQuery();
             }
         }
 
-        // UPDATE TRAINING TYPE
+
+        // UPDATE
+
         public int UpdateTrainingType(TrainingType t)
         {
             using (SqlConnection conn = new SqlConnection(cs))
@@ -98,26 +122,38 @@ namespace HRMS.Services
             {
                 cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.AddWithValue("@TrainingTypeId", t.TrainingTypeId);
-                cmd.Parameters.AddWithValue("@TrainingTypeName", t.TrainingTypeName);
-                cmd.Parameters.AddWithValue("@Description", t.Description ?? "");
-                cmd.Parameters.AddWithValue("@Status", t.Status);
+                cmd.Parameters.Add("@TrainingTypeId", SqlDbType.Int).Value =
+                    t.TrainingTypeId;
+
+                cmd.Parameters.Add("@TrainingTypeName", SqlDbType.VarChar, 100).Value =
+                    t.TrainingTypeName;
+
+                cmd.Parameters.Add("@Description", SqlDbType.VarChar, 500).Value =
+                    t.Description ?? "";
+
+                cmd.Parameters.Add("@Status", SqlDbType.VarChar, 20).Value =
+                    t.Status;
 
                 conn.Open();
+
                 return cmd.ExecuteNonQuery();
             }
         }
 
-        // DELETE TRAINING TYPE
+
+        // DELETE
+
         public int DeleteTrainingType(int id)
         {
             using (SqlConnection conn = new SqlConnection(cs))
             using (SqlCommand cmd = new SqlCommand("sp_DeleteTrainingType", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@TrainingTypeId", id);
+
+                cmd.Parameters.Add("@TrainingTypeId", SqlDbType.Int).Value = id;
 
                 conn.Open();
+
                 return cmd.ExecuteNonQuery();
             }
         }

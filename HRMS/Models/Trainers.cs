@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Web;
-
+﻿
 namespace HRMS.Models
 {
-    public class Trainers
+    public class Trainer
     {
         public int TrainerId { get; set; }
 
@@ -23,7 +17,7 @@ namespace HRMS.Models
 
         public string Status { get; set; }
 
-        public long Phone { get; set; }
+        public string Phone { get; set; }
 
         public string ProfilePicture { get; set; }
     }

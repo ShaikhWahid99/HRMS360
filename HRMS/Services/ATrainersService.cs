@@ -1,134 +1,186 @@
-﻿using System;
+﻿
+using HRMS.Models;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Web;
-using HRMS.Models;
 
 namespace HRMS.Services
 {
-    public class ATrainersService
+    public class ATrainerService
     {
-        string cs = ConfigurationManager
-            .ConnectionStrings["dbcs"].ConnectionString;
+        private readonly string cs =
+            ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
 
 
-        
-        public DataTable GetAllTrainers(string search, string sortOrder)
+        // GET TRAINER LIST
+
+        public List<Trainer> GetTrainers(string search, string sort)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            List<Trainer> list = new List<Trainer>();
+
+            using (SqlConnection conn = new SqlConnection(cs))
+            using (SqlCommand cmd = new SqlCommand("sp_GetTrainers", conn))
             {
-                using (SqlCommand cmd = new SqlCommand("sp_GetAllTrainers", con))
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@Search", SqlDbType.VarChar, 100).Value =
+                    search ?? "";
+
+                cmd.Parameters.Add("@Sort", SqlDbType.VarChar, 30).Value =
+                    sort ?? "recentlyAdded";
+
+                conn.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
                 {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                    while (dr.Read())
+                    {
+                        Trainer t = new Trainer
+                        {
+                            TrainerId = Convert.ToInt32(dr["TrainerId"]),
+                            FirstName = Convert.ToString(dr["FirstName"]),
+                            LastName = Convert.ToString(dr["LastName"]),
+                            Role = Convert.ToString(dr["Role"]),
+                            Email = Convert.ToString(dr["Email"]),
+                            Description = Convert.ToString(dr["Description"]),
+                            Status = Convert.ToString(dr["Status"]),
+                            Phone = Convert.ToString(dr["Phone"]),
+                            ProfilePicture = Convert.ToString(dr["ProfilePicture"])
+                        };
 
-                    cmd.Parameters.AddWithValue("@Search", search);
-                    cmd.Parameters.AddWithValue("@SortOrder", sortOrder);
-
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
-
-                    DataTable dt = new DataTable();
-
-                    da.Fill(dt);
-
-                    return dt;
+                        list.Add(t);
+                    }
                 }
             }
+
+            return list;
+        }
+
+
+        // GET TRAINER BY ID
+
+        public Trainer GetTrainerById(int id)
+        {
+            Trainer t = null;
+
+            using (SqlConnection conn = new SqlConnection(cs))
+            using (SqlCommand cmd = new SqlCommand("sp_GetTrainerById", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@TrainerId", SqlDbType.Int).Value = id;
+
+                conn.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    if (dr.Read())
+                    {
+                        t = new Trainer
+                        {
+                            TrainerId = Convert.ToInt32(dr["TrainerId"]),
+                            FirstName = Convert.ToString(dr["FirstName"]),
+                            LastName = Convert.ToString(dr["LastName"]),
+                            Role = Convert.ToString(dr["Role"]),
+                            Email = Convert.ToString(dr["Email"]),
+                            Description = Convert.ToString(dr["Description"]),
+                            Status = Convert.ToString(dr["Status"]),
+                            Phone = Convert.ToString(dr["Phone"]),
+                            ProfilePicture = Convert.ToString(dr["ProfilePicture"])
+                        };
+                    }
+                }
+            }
+
+            return t;
         }
 
 
         // INSERT TRAINER
-        public void InsertTrainer(Trainers t)
+
+        public int InsertTrainer(Trainer t)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            using (SqlConnection conn = new SqlConnection(cs))
+            using (SqlCommand cmd = new SqlCommand("sp_InsertTrainer", conn))
             {
-                using (SqlCommand cmd = new SqlCommand("sp_InsertTrainer", con))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandType = CommandType.StoredProcedure;
 
-                    cmd.Parameters.AddWithValue("@FirstName", t.FirstName);
-                    cmd.Parameters.AddWithValue("@LastName", t.LastName);
-                    cmd.Parameters.AddWithValue("@Role", t.Role);
-                    cmd.Parameters.AddWithValue("@Email", t.Email);
-                    cmd.Parameters.AddWithValue("@Description",
-                        (object)t.Description ?? DBNull.Value);
-                    cmd.Parameters.AddWithValue("@Status", t.Status);
-                    cmd.Parameters.AddWithValue("@Phone", t.Phone);
-                    cmd.Parameters.AddWithValue("@ProfilePicture",
-                        (object)t.ProfilePicture ?? DBNull.Value);
+                AddTrainerParameters(cmd, t);
 
-                    con.Open();
-                    cmd.ExecuteNonQuery();
-                }
+                conn.Open();
+
+                return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
 
 
-     
-        public DataTable GetTrainerById(int id)
+        // UPDATE TRAINER
+
+        public int UpdateTrainer(Trainer t)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            using (SqlConnection conn = new SqlConnection(cs))
+            using (SqlCommand cmd = new SqlCommand("sp_UpdateTrainer", conn))
             {
-                using (SqlCommand cmd = new SqlCommand("sp_GetTrainerById", con))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandType = CommandType.StoredProcedure;
 
-                    cmd.Parameters.AddWithValue("@TrainerId", id);
+                cmd.Parameters.Add("@TrainerId", SqlDbType.Int).Value =
+                    t.TrainerId;
 
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                AddTrainerParameters(cmd, t);
 
-                    DataTable dt = new DataTable();
+                conn.Open();
 
-                    da.Fill(dt);
-
-                    return dt;
-                }
+                return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
 
-       public void UpdateTrainer(Trainers t)
+
+        // COMMON PARAMETERS
+
+        private void AddTrainerParameters(SqlCommand cmd, Trainer t)
         {
-            using (SqlConnection con = new SqlConnection(cs))
-            {
-                using (SqlCommand cmd = new SqlCommand("sp_UpdateTrainer", con))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add("@FirstName", SqlDbType.VarChar, 100).Value =
+                t.FirstName ?? "";
 
-                    cmd.Parameters.AddWithValue("@TrainerId", t.TrainerId);
-                    cmd.Parameters.AddWithValue("@FirstName", t.FirstName);
-                    cmd.Parameters.AddWithValue("@LastName", t.LastName);
-                    cmd.Parameters.AddWithValue("@Role", t.Role);
-                    cmd.Parameters.AddWithValue("@Email", t.Email);
-                    cmd.Parameters.AddWithValue("@Description",
-                        (object)t.Description ?? DBNull.Value);
-                    cmd.Parameters.AddWithValue("@Status", t.Status);
-                    cmd.Parameters.AddWithValue("@Phone", t.Phone);
-                    cmd.Parameters.AddWithValue("@ProfilePicture",
-                        (object)t.ProfilePicture ?? DBNull.Value);
+            cmd.Parameters.Add("@LastName", SqlDbType.VarChar, 100).Value =
+                t.LastName ?? "";
 
-                    con.Open();
-                    cmd.ExecuteNonQuery();
-                }
-            }
+            cmd.Parameters.Add("@Role", SqlDbType.VarChar, 50).Value =
+                t.Role ?? "";
+
+            cmd.Parameters.Add("@Email", SqlDbType.VarChar, 150).Value =
+                t.Email ?? "";
+
+            cmd.Parameters.Add("@Description", SqlDbType.VarChar, 500).Value =
+                t.Description ?? "";
+
+            cmd.Parameters.Add("@Status", SqlDbType.VarChar, 20).Value =
+                t.Status ?? "";
+
+            cmd.Parameters.Add("@Phone", SqlDbType.VarChar, 20).Value =
+                t.Phone ?? "";
+
+            cmd.Parameters.Add("@ProfilePicture", SqlDbType.VarChar, 255).Value =
+                t.ProfilePicture ?? "";
         }
 
 
         // DELETE TRAINER
-        public void DeleteTrainer(int id)
+
+        public int DeleteTrainer(int id)
         {
-            using (SqlConnection con = new SqlConnection(cs))
+            using (SqlConnection conn = new SqlConnection(cs))
+            using (SqlCommand cmd = new SqlCommand("sp_DeleteTrainer", conn))
             {
-                using (SqlCommand cmd = new SqlCommand("sp_DeleteTrainer", con))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandType = CommandType.StoredProcedure;
 
-                    cmd.Parameters.AddWithValue("@TrainerId", id);
+                cmd.Parameters.Add("@TrainerId", SqlDbType.Int).Value = id;
 
-                    con.Open();
-                    cmd.ExecuteNonQuery();
-                }
+                conn.Open();
+
+                return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
     }

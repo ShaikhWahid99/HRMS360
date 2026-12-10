@@ -5,112 +5,239 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
-    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.css"
-        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
 
     <style>
 
-        .calendar-main {
-            display: flex;
-            width: 100%;
-            gap: 20px;
-            align-items: flex-start;
+        body {
+            background: #f5f6fa;
+            font-family: Arial, sans-serif;
         }
 
-        #calendar {
-            width: 70%;
-            min-height: 780px;
-            background: #fff;
-            padding: 15px;
-            border-radius: 5px;
-        }
+        /* Main Layout */
 
-        #sidebar-container {
-            width: 30%;
-        }
-
-        /* Right Side Panel */
-        #event-sidebar {
-            width: 100%;
-            min-height: 700px;
+        .calendar-card {
+            background: white;
+            border-radius: 10px;
             padding: 20px;
-            background-color: #f9f9f9;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,.05);
         }
 
-        /* Add New Event Button - TOP */
-        .btn-add-event-container {
-            width: 100%;
-            margin-bottom: 20px;
+        .upcoming-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+            min-height: 400px;
         }
 
-        .btn-add-event {
-            background-color: #f36b21;
-            color: white;
-            font-size: 22px;
+        /* Calendar Header */
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .calendar-month {
+            text-align: center;
+            font-size: 25px;
             font-weight: bold;
-            padding: 22px;
-            width: 100%;
-            border: none;
-            border-radius: 5px;
-        }
-
-        .btn-add-event:hover {
-            background-color: #e85d16;
-            color: white;
-        }
-
-        /* Event List */
-        .event-list {
-            list-style: none;
-            padding: 0;
+            color: #202b3c;
             margin: 0;
         }
 
-        .event-item {
-            background-color: #ffffff;
-            padding: 20px;
-            margin-bottom: 18px;
+        .calendar-navigation {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .calendar-navigation .btn-dark {
+            background: #171c2b;
+            border: none;
+            padding: 10px 16px;
+        }
+
+        .btn-today {
+            background: #43818d;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+        }
+
+        .btn-today:hover {
+            background: #356b76;
+            color: white;
+        }
+
+        /* Calendar Table */
+
+        .calendar-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .calendar-table th {
             border: 1px solid #ddd;
-            border-radius: 7px;
-            font-size: 16px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 18px 10px;
+            text-align: center;
+            background: white;
+            color: #202b3c;
+            font-weight: 600;
         }
 
-        .event-item h6 {
-            margin: 0 0 12px 0;
-            font-weight: bold;
-            font-size: 22px;
-            color: #26364a;
+        .calendar-table td {
+            height: 115px;
+            border: 1px solid #ddd;
+            padding: 7px;
+            vertical-align: top;
+            background: white;
         }
 
-        .event-item .event-date {
-            color: #39a5aa;
-            font-weight: bold;
-            font-size: 18px;
+        .day-number {
+            font-size: 15px;
+            font-weight: 600;
         }
 
-        .event-item .event-description {
+        .other-month {
+            color: #bbb;
+        }
+
+        .today-cell {
+            background: #fff9df !important;
+        }
+
+        .event-item {
+            color: white;
+            font-size: 12px;
+            padding: 8px 4px;
             margin-top: 8px;
-            font-size: 14px;
-            color: #555;
+            border-radius: 5px;
+            text-align: center;
+            overflow-wrap: anywhere;
         }
 
-        .fc-event {
-            color: white !important;
+        /* Add New Event Button */
+
+        .btn-add-event {
+            display: block;
+            width: 100%;
+            background: #f36b21;
+            color: white;
+            border: none;
+            padding: 19px 10px;
+            font-size: 22px;
+            font-weight: 600;
+            border-radius: 7px;
+            margin-bottom: 24px;
         }
+
+        .btn-add-event:hover {
+            background: #dc5b16;
+            color: white;
+        }
+
+        /* Upcoming Event Cards */
+
+        .event-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-left: 5px solid #c90000;
+            border-radius: 7px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,.08);
+        }
+
+        .event-card h5 {
+            color: #202b3c;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .event-date {
+            color: #45a6a8;
+            font-weight: bold;
+            font-size: 17px;
+            margin-top: 8px;
+        }
+
+        /* Add Event Popup */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .event-form {
+            background: white;
+            width: 100%;
+            max-width: 620px;
+            border-radius: 8px;
+            padding: 22px;
+        }
+
+        .type-color {
+            width: 35px;
+            height: 25px;
+            border: 1px solid #ccc;
+        }
+
+        /* Responsive */
 
         @media(max-width: 992px) {
 
-            .calendar-main {
-                flex-direction: column;
+            .calendar-header {
+                grid-template-columns: 1fr;
+                text-align: center;
             }
 
-            #calendar,
-            #sidebar-container {
-                width: 100%;
+            .calendar-navigation {
+                justify-content: center;
+            }
+
+            .calendar-table td {
+                height: 90px;
+            }
+
+        }
+
+        @media(max-width: 576px) {
+
+            .calendar-table th {
+                padding: 8px 2px;
+                font-size: 11px;
+            }
+
+            .calendar-table td {
+                height: 75px;
+                padding: 3px;
+            }
+
+            .event-item {
+                font-size: 9px;
+                padding: 3px;
+            }
+
+            .calendar-month {
+                font-size: 21px;
+            }
+
+            .event-card h5 {
+                font-size: 17px;
             }
 
         }
@@ -119,160 +246,62 @@
 
 </asp:Content>
 
-
 <asp:Content ID="Content2"
     ContentPlaceHolderID="ContentPlaceHolder1"
     runat="server">
 
+<div class="container-fluid p-4">
 
-    <div class="calendar-main">
+    <h2 class="mb-4">Calendar</h2>
+
+    <div class="row g-4">
 
         <!-- LEFT SIDE CALENDAR -->
 
-        <div id="calendar"></div>
+        <div class="col-xl-9 col-lg-8">
 
+            <div class="calendar-card">
 
-        <!-- RIGHT SIDE EVENT PANEL -->
+                <!-- Calendar Header -->
 
-        <div id="sidebar-container">
+                <div class="calendar-header">
 
-            <div id="event-sidebar">
+                    <div class="calendar-navigation">
 
+                        <asp:Button ID="btnPrevious" runat="server"
+                            Text="❮"
+                            CssClass="btn btn-dark"
+                            OnClick="btnPrevious_Click" />
 
-                <!-- ADD NEW EVENT BUTTON FIRST -->
+                        <asp:Button ID="btnNext" runat="server"
+                            Text="❯"
+                            CssClass="btn btn-dark"
+                            OnClick="btnNext_Click" />
 
-                <% if (Session["UserRole"] != null &&
-                       Session["UserRole"].ToString() == "Admin")
-                   { %>
-
-                    <div class="btn-add-event-container">
-
-                        <button type="button"
-                            class="btn btn-add-event"
-                            id="btnmod"
-                            data-bs-toggle="modal"
-                            data-bs-target="#addEventModal">
-
-                            Add New Event
-
-                        </button>
+                        <asp:Button ID="btnToday" runat="server"
+                            Text="Today"
+                            CssClass="btn btn-today"
+                            OnClick="btnToday_Click" />
 
                     </div>
 
-                <% } %>
+                    <h3 class="calendar-month">
 
+                        <asp:Label ID="lblMonth" runat="server">
+                        </asp:Label>
 
-                <!-- EVENT CARDS BELOW BUTTON -->
+                    </h3>
 
-                <ul class="event-list" id="eventList">
-
-                    <!-- Events loaded through event.js -->
-
-                </ul>
-
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ADD NEW EVENT POPUP -->
-
-    <div class="modal fade"
-        id="addEventModal"
-        tabindex="-1"
-        aria-labelledby="addEventModalLabel"
-        aria-hidden="true">
-
-        <div class="modal-dialog">
-
-            <div class="modal-content">
-
-                <div class="modal-header">
-
-                    <h5 class="modal-title" id="addEventModalLabel">
-                        Add New Event
-                    </h5>
-
-                    <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal">
-                    </button>
+                    <div></div>
 
                 </div>
 
+                <!-- Calendar Table -->
 
-                <div class="modal-body">
+                <div class="table-responsive">
 
-                    <div id="addEventForm">
-
-                        <!-- EVENT TITLE -->
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Event Title
-                            </label>
-
-                            <input type="text"
-                                class="form-control"
-                                id="eventTitle"
-                                placeholder="Enter Event Title"
-                                required />
-
-                        </div>
-
-
-                        <!-- EVENT DATE -->
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Event Date
-                            </label>
-
-                            <input type="date"
-                                class="form-control"
-                                id="eventDate"
-                                required />
-
-                        </div>
-
-
-                        <!-- EVENT TYPE -->
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Event Type
-                            </label>
-
-                            <select class="form-control"
-                                id="eventType"
-                                required>
-
-                                <option value="">
-                                    Select Event Type
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- SAVE BUTTON -->
-
-                        <button type="button"
-                            id="savemod"
-                            class="btn btn-primary">
-
-                            Add Event
-
-                        </button>
-
-                    </div>
+                    <asp:Literal ID="litCalendar" runat="server">
+                    </asp:Literal>
 
                 </div>
 
@@ -280,68 +309,116 @@
 
         </div>
 
+        <!-- RIGHT SIDE UPCOMING EVENTS -->
+
+        <div class="col-xl-3 col-lg-4">
+
+            <div class="upcoming-card">
+
+                <!-- Orange Add New Event Button -->
+
+                <asp:Button ID="btnAddEvent" runat="server"
+                    Text="Add New Event"
+                    CssClass="btn-add-event"
+                    OnClick="btnAddEvent_Click" />
+
+                <!-- Event Cards From Database -->
+
+                <asp:Literal ID="litUpcomingEvents" runat="server">
+                </asp:Literal>
+
+            </div>
+
+        </div>
+
     </div>
 
+</div>
 
-    <!-- JQUERY -->
+<!-- ADD EVENT POPUP -->
 
-    <script src="assets/js/jquery-3.7.1.min.js"></script>
+<asp:Panel ID="pnlAddEvent" runat="server"
+    CssClass="modal-overlay"
+    Visible="false">
 
+    <div class="event-form shadow-lg">
 
-    <!-- BOOTSTRAP -->
+        <!-- Popup Header -->
 
-    <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <div class="d-flex justify-content-between
+                    align-items-center border-bottom pb-3 mb-3">
 
+            <h4 class="mb-0">Add New Event</h4>
 
-    <!-- FULLCALENDAR -->
+            <asp:Button ID="btnClose" runat="server"
+                Text="✕"
+                CssClass="btn btn-light"
+                OnClick="btnClose_Click" />
 
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.js"></script>
+        </div>
 
+        <!-- Event Title -->
 
-    <!-- YOUR EVENT JS -->
+        <div class="mb-3">
 
-    <script src="<%= ResolveUrl("~/js/event.js") %>"></script>
+            <label class="form-label">Event Title</label>
 
+            <asp:TextBox ID="txtTitle" runat="server"
+                CssClass="form-control"
+                placeholder="Enter event title">
+            </asp:TextBox>
 
-    <!-- CALENDAR INITIALIZATION -->
+        </div>
 
-    <script>
+        <!-- Event Date -->
 
-document.addEventListener('DOMContentLoaded', function () {
+        <div class="mb-3">
 
-    var calendarEl = document.getElementById('calendar');
+            <label class="form-label">Event Date</label>
 
-    var calendar = new FullCalendar.Calendar(calendarEl, {
+            <asp:TextBox ID="txtDate" runat="server"
+                TextMode="Date"
+                CssClass="form-control">
+            </asp:TextBox>
 
-        initialView: 'dayGridMonth',
+        </div>
 
-        headerToolbar: {
-            left: 'prev,next today',
-            center: 'title',
-            right: 'dayGridMonth,timeGridWeek,timeGridDay'
-        },
+        <!-- Event Type -->
 
-        height: 750,
+        <div class="mb-3">
 
-        events: [],
+            <label class="form-label">Event Type</label>
 
-        eventClick: function (info) {
+            <asp:DropDownList ID="ddlEventType" runat="server"
+                CssClass="form-select">
+            </asp:DropDownList>
 
-            alert(
-                "Event: " + info.event.title +
-                "\nDate: " +
-                info.event.start.toLocaleDateString()
-            );
+        </div>
 
-        }
+        <!-- Message -->
 
-    });
+        <asp:Label ID="lblMessage" runat="server"
+            CssClass="d-block mb-3">
+        </asp:Label>
 
-    calendar.render();
+        <!-- Buttons -->
 
-});
+        <div class="d-flex gap-2">
 
-</script>
+            <asp:Button ID="btnSaveEvent" runat="server"
+                Text="Add Event"
+                CssClass="btn btn-orange"
+                OnClick="btnSaveEvent_Click" />
 
+            <asp:Button ID="btnCancel" runat="server"
+                Text="Cancel"
+                CssClass="btn btn-secondary"
+                OnClick="btnClose_Click" />
+
+        </div>
+
+    </div>
+
+</asp:Panel>
 
 </asp:Content>
