@@ -1198,8 +1198,8 @@
 										<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 										<ul>
 											
-											<li><a href="ApplyLeave.aspx">Apply Leave</a></li>
-											<li><a href="DepartmentLeaveDetails.aspx">Leave Details</a></li>
+											<li><a href="ViewMyLeaveRequest.aspx">Apply Leave</a></li>
+											<li><a href="DepartmentLeaveDetailsE.aspx">Leave Details</a></li>
 										</ul>
 									</li>
 									<li><a href="Attendance.aspx">Attendance (Employee)</a></li>

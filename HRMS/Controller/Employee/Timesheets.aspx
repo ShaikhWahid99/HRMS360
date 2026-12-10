@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="Timesheets.aspx.cs" Inherits="HRMS.Controller.Timesheets" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="Timesheets.aspx.cs" Inherits="HRMS.Controller.Employee.Timesheets" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
       <title>Timesheets</title>
 
@@ -84,23 +84,20 @@
 
     <div class="mb-3">
 
-        <asp:Button ID="allBtn"
-            runat="server"
-            Text="All"
-            CssClass="btn btn-outline-secondary"
-            OnClientClick="return false;" />
+       <asp:Button ID="allBtn" runat="server"
+    Text="All"
+    CssClass="btn btn-outline-secondary"
+    OnClick="allBtn_Click" />
 
-        <asp:Button ID="weeklyBtn"
-            runat="server"
-            Text="Weekly"
-            CssClass="btn btn-outline-secondary"
-            OnClientClick="return false;" />
+<asp:Button ID="weeklyBtn" runat="server"
+    Text="Weekly"
+    CssClass="btn btn-outline-secondary"
+    OnClick="weeklyBtn_Click" />
 
-        <asp:Button ID="monthlyBtn"
-            runat="server"
-            Text="Monthly"
-            CssClass="btn btn-outline-secondary"
-            OnClientClick="return false;" />
+<asp:Button ID="monthlyBtn" runat="server"
+    Text="Monthly"
+    CssClass="btn btn-outline-secondary"
+    OnClick="monthlyBtn_Click" />
 
 
         <asp:Button ID="btnSendApproval"
@@ -128,7 +125,9 @@
                 <asp:TextBox ID="inp"
                     runat="server"
                     CssClass="form-control"
-                    placeholder="Search by project name">
+                    placeholder="Search by project name"
+                      AutoPostBack="true"
+                    OnTextChanged="inp_TextChanged">
                 </asp:TextBox>
 
 
@@ -136,7 +135,9 @@
 
                 <asp:DropDownList ID="opt"
                     runat="server"
-                    CssClass="form-control">
+                    CssClass="form-control" 
+                    AutoPostBack="true"
+                    OnSelectedIndexChanged="opt_SelectedIndexChanged">
 
                     <asp:ListItem Value="">Sort By</asp:ListItem>
                     <asp:ListItem Value="asc">Ascending</asp:ListItem>
@@ -270,6 +271,7 @@
                     AutoGenerateColumns="False"
                     CssClass="table table-bordered table-striped"
                     DataKeyNames="TimesheetId"
+                    OnRowDataBound="gvTimesheet_RowDataBound"
                     GridLines="Both"
                     Width="100%"
                     EmptyDataText="No Timesheet Records Found">
@@ -280,13 +282,17 @@
 
                             <HeaderTemplate>
                                 <asp:CheckBox ID="selectAll"
-                                    runat="server" />
+                                    runat="server" 
+                                    AutoPostBack="true"
+                                    OnCheckedChanged="selectAll_CheckedChanged" />/>
                             </HeaderTemplate>
 
                             <ItemTemplate>
 
                                 <asp:CheckBox ID="chkSelect"
-                                    runat="server" />
+                                    runat="server"
+                                     AutoPostBack="true"
+                                     OnCheckedChanged="chkSelect_CheckedChanged"/>
 
                             </ItemTemplate>
 

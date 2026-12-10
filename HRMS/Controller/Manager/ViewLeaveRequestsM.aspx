@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/Manager.Master" AutoEventWireup="true" CodeBehind="ViewLeaveRequestsM.aspx.cs" Inherits="HRMS.Controller.ViewLeaveRequestsM" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/Manager.Master" AutoEventWireup="true" CodeBehind="ViewLeaveRequestsM.aspx.cs" Inherits="HRMS.Controller.Manager.ViewLeaveRequestsM" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
  <title>View Leave Requests</title>
@@ -117,25 +117,42 @@
 
         <asp:DropDownList ID="ddlLeaveType" runat="server"
             CssClass="form-select"
-            Style="width: 180px;">
+            Style="width: 180px;"
+             AutoPostBack="true"
+    OnSelectedIndexChanged="ddlLeaveType_SelectedIndexChanged">
         </asp:DropDownList>
 
-        <select id="startDateSortBy" class="form-select"
-            style="width: 180px;">
-            <option value="">Filters</option>
-            <option value="last7days">Last 7 Days</option>
-            <option value="lastMonth">Last Month</option>
-            <option value="today">Today</option>
-            <option value="thisYear">This Year</option>
-            <option value="yesterday">Yesterday</option>
-        </select>
+       <div class="d-flex gap-2">
 
-        <select id="startDate" class="form-select"
-            style="width: 180px;">
-            <option value="">Sort By</option>
-            <option value="ascending">Ascending</option>
-            <option value="descending">Descending</option>
-        </select>
+    <asp:DropDownList ID="ddlStartDateSortBy" runat="server"
+        CssClass="form-select"
+        Style="width: 180px;"
+        AutoPostBack="true"
+        OnSelectedIndexChanged="ddlStartDateSortBy_SelectedIndexChanged">
+
+        <asp:ListItem Text="Filters" Value=""></asp:ListItem>
+        <asp:ListItem Text="Last 7 Days" Value="last7days"></asp:ListItem>
+        <asp:ListItem Text="Last Month" Value="lastMonth"></asp:ListItem>
+        <asp:ListItem Text="Today" Value="today"></asp:ListItem>
+        <asp:ListItem Text="This Year" Value="thisYear"></asp:ListItem>
+        <asp:ListItem Text="Yesterday" Value="yesterday"></asp:ListItem>
+
+    </asp:DropDownList>
+
+
+    <asp:DropDownList ID="ddlStartDate" runat="server"
+        CssClass="form-select"
+        Style="width: 180px;"
+        AutoPostBack="true"
+        OnSelectedIndexChanged="ddlStartDate_SelectedIndexChanged">
+
+        <asp:ListItem Text="Sort By" Value=""></asp:ListItem>
+        <asp:ListItem Text="Ascending" Value="ascending"></asp:ListItem>
+        <asp:ListItem Text="Descending" Value="descending"></asp:ListItem>
+
+    </asp:DropDownList>
+
+</div>
 
     </div>
 

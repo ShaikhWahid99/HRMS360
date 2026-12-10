@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/Manager.Master" AutoEventWireup="true" CodeBehind="AdminTimesheetM.aspx.cs" Inherits="HRMS.Controller.AdminTimesheetM" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/Manager.Master" AutoEventWireup="true" CodeBehind="AdminTimesheetM.aspx.cs" Inherits="HRMS.Controller.Manager.AdminTimesheetM" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
      <title>Admin Timesheet Management</title>
 

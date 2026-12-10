@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="ViewMyLeaveRequest.aspx.cs" Inherits="HRMS.Controller.ViewMyLeaveRequest" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="ViewMyLeaveRequest.aspx.cs" Inherits="HRMS.Controller.Employee.ViewMyLeaveRequest" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
       <style>
       #myLeaveRequestsTable th,
@@ -192,7 +192,7 @@
 
                                 <ItemTemplate>
 
-                                    <%# Eval("MasterLeaveType.LeaveType") %>
+                                    <%# Eval("LeaveType") %>
 
                                 </ItemTemplate>
 
@@ -275,29 +275,19 @@
 
 $(document).ready(function () {
 
-    $('#myLeaveRequestsTable').DataTable({
-
+    $('#gvMyLeaveRequests').DataTable({
         paging: true,
-
         searching: true,
-
         lengthChange: true,
-
         pageLength: 5,
-
         lengthMenu: [5, 10, 25, 50, 100],
-
         language: {
-
             lengthMenu: "Row Per Page _MENU_ Entries",
-
             emptyTable: "No records found."
-
         }
-
     });
 
 });
 
-</script>
+    </script>
 </asp:Content>

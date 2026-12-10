@@ -1318,15 +1318,15 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
 								<ul>
-									<li><a href="javascript:void(0);">Add Leave Type</a></li>
-									<li><a href="javascript:void(0);">Add Leave</a></li>
-									<li><a href="javascript:void(0);">Department Leave Deatils</a></li>
-									<li><a href="javascript:void(0);">Leave Setting</a></li>
+									<li><a href="AddLeaveTypeA.aspx">Add Leave Type</a></li>
+									<li><a href="AddLeaveDeptwiseA.aspx">Add Leave</a></li>
+									<li><a href="DepartmentLeaveDetailsA.aspx">Department Leave Deatils</a></li>
+									<li><a href="ManageLeaveSettingA.aspx">Leave Setting</a></li>
 								</ul>
 							</li>
 
-							<li><a href="javascript:void(0);">Attendance (Admin)</a></li>
-							<li><a href="AdminTimesheetM.aspx">Timesheet</a></li>
+							<li><a href="AdminAttendanceListA.aspx">Attendance (Admin)</a></li>
+							<li><a href="AdminTimesheetA.aspx">Timesheet</a></li>
 							
 						</ul>
 					</li>
@@ -1336,11 +1336,11 @@
 							<span class="menu-arrow"></span>
 						</a>
 						<ul>
-							<li><a href="javascript:void(0);">Add Employee Salary</a></li>
-							<li><a href="javascript:void(0);">Master Payroll</a></li>
-							<li><a href="javascript:void(0);">Employee Salary List</a></li>
-							<li><a href="javascript:void(0);">Generate Payslip Monthly</a></li>
-							<li><a href="javascript:void(0);">Transaction History</a></li>
+							<li><a href="AddEmployeeSalaryA.aspx">Add Employee Salary</a></li>
+							<li><a href="EarningTypeA.aspx">Master Payroll</a></li>
+							<li><a href="EmployeeSalaryA.aspx">Employee Salary List</a></li>
+							<li><a href="GeneratePayslipForAllUserByDateA.aspx">Generate Payslip Monthly</a></li>
+							<li><a href="TransactionHistory.aspx">Transaction History</a></li>
 						</ul>
 					</li>
 

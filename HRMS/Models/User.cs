@@ -36,7 +36,7 @@ namespace HRMS.Models
 
         [ForeignKey("Department")]
 
-        public int? DepartmentId { get; set; }
+        public int DepartmentId { get; set; }
         public Department Department { get; set; }
 
         [ForeignKey("Designation")]

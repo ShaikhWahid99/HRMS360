@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="Attendance.aspx.cs" Inherits="HRMS.Controller.Attendance" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="Attendance.aspx.cs" Inherits="HRMS.Controller.Employee.Attendance" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.1/xlsx.full.min.js"></script>

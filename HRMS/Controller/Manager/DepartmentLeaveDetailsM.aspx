@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/Manager.Master" AutoEventWireup="true" CodeBehind="DepartmentLeaveDetailsM.aspx.cs" Inherits="HRMS.Controller.DepartmentLeaveDetailsM" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/Manager.Master" AutoEventWireup="true" CodeBehind="DepartmentLeaveDetailsM.aspx.cs" Inherits="HRMS.Controller.Manager.DepartmentLeaveDetailsM" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
      <title>Department Leave Details</title>
 

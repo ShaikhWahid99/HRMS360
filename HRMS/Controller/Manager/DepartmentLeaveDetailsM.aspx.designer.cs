@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HRMS.Controller
+namespace HRMS.Controller.Manager
 {
 
 

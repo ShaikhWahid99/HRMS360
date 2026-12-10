@@ -5,7 +5,8 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HRMS.Controller
+namespace HRMS.Controller.Employee
+
 {
     public partial class SelectPayslipMonth : System.Web.UI.Page
     {

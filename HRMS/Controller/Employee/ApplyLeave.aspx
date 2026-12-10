@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="ApplyLeave.aspx.cs" Inherits="HRMS.Controller.ApplyLeave" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/User.Master" AutoEventWireup="true" CodeBehind="ApplyLeave.aspx.cs" Inherits="HRMS.Controller.Employee.ApplyLeave" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
        <title>Apply Leave</title>
 
@@ -300,7 +300,7 @@
 
                     <asp:HyperLink ID="lnkBack"
                         runat="server"
-                        NavigateUrl="~/Controller/ViewMyLeaveRequest.aspx"
+                        NavigateUrl="~/Controller/Employee/ViewMyLeaveRequest.aspx"
                         CssClass="btn btn-secondary">
 
                         Back to List

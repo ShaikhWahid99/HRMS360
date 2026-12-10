@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HRMS.Controller
+namespace HRMS.Controller.Manager
 {
     public partial class DepartmentLeaveDetailsM : System.Web.UI.Page
     {
