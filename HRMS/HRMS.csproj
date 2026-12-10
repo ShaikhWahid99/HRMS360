@@ -2305,7 +2305,10 @@
     </Compile>
     <Compile Include="Interface\IAuthService.cs" />
     <Compile Include="Interface\IDepartmentService.cs" />
+    <Compile Include="Interface\IDesignationService.cs" />
+    <Compile Include="Interface\IEmployeeService.cs" />
     <Compile Include="Interface\IProjectService.cs" />
+    <Compile Include="Interface\IRoleService.cs" />
     <Compile Include="Models\Activitys.cs" />
     <Compile Include="Models\AddAdminDocName.cs" />
     <Compile Include="Models\AddEmployeeDocName.cs" />
@@ -2335,7 +2338,10 @@
     <Compile Include="Services\ATrainersService.cs" />
     <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\DepartmentService.cs" />
+    <Compile Include="Services\DesignationService.cs" />
+    <Compile Include="Services\EmployeeService.cs" />
     <Compile Include="Services\ProjectService.cs" />
+    <Compile Include="Services\RoleService.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Services\TrainingTypeService.cs" />
   </ItemGroup>
