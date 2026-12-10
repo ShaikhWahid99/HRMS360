@@ -6,7 +6,7 @@
 <head runat="server">
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title><asp:ContentPlaceHolder ID="head" runat="server">Our Admin</asp:ContentPlaceHolder></title>
+	<title>Our Admin</title>
 	
 
 	<!-- Template CSS -->
@@ -29,6 +29,8 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 	<link rel="stylesheet" href="https://cdn.datatables.net/2.2.1/css/dataTables.dataTables.css" />
 	<link rel="icon" href="<%= ResolveUrl("~/Controller/assets/img/favicon.png") %>" type="image/x-icon" />
+	    <asp:ContentPlaceHolder ID="head" runat="server">
+</asp:ContentPlaceHolder>
 </head>
 <body>
    <form id="form1" runat="server">
@@ -1224,7 +1226,7 @@
 									<span class="menu-arrow"></span>
 								</a>
 								<ul>
-									<li><a href="javascript:void(0);">Events</a></li>
+									<li><a href="EMEvent.aspx">Events</a></li>
 
 								</ul>
 							</li>

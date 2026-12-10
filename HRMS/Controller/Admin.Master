@@ -6,7 +6,7 @@
 <head runat="server">
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title><asp:ContentPlaceHolder ID="head" runat="server">Our Admin</asp:ContentPlaceHolder></title>
+	<title>Our Admin</title>
 	
 
 	<!-- Template CSS -->
@@ -29,10 +29,12 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 	<link rel="stylesheet" href="https://cdn.datatables.net/2.2.1/css/dataTables.dataTables.css" />
 	<link rel="icon" href="<%= ResolveUrl("~/Controller/assets/img/favicon.png") %>" type="image/x-icon" />
+	    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
 </head>
 <body>
- <form id="form1" runat="server">
-     <!-- pasted-->
+<form id="form1" runat="server" enctype="multipart/form-data">   
      <div>
          
 	<!-- Main Wrapper -->
@@ -1242,16 +1244,16 @@
 								<li class="submenu">
 							    <a href="javascript:void(0);">Add Master Documents <span class="menu-arrow"></span></a>
 							 <ul>
-								 <li><a href="javascript:void(0);">Add Document Name(Admin)</a></li>
-								 <li><a href="javascript:void(0);">Add Document Name(Employee)</a></li>
+								 <li><a href="AddAdminDocName.aspx">Add Document Name(Admin)</a></li>
+								 <li><a href="AddEmployeeDocName.aspx">Add Document Name(Employee)</a></li>
 									</ul>
 								</li>
 
 								<li class="submenu">
 									<a href="javascript:void(0);">Master Document List <span class="menu-arrow"></span></a>
 									<ul>
-										<li><a href="javascript:void(0);">Admin Document List</a></li>
-										<li><a href="javascript:void(0);">Employee Document List</a></li>
+										<li><a href="AdminDocNameList.aspx">Admin Document List</a></li>
+										<li><%--<a href="EmployeeDocNameList.aspx">Employee Document List</a>--%></li>
 									</ul>
 								</li>
 							</ul>
@@ -1266,7 +1268,7 @@
 							<li class="submenu">
 								<a href="javascript:void(0);">Upload Documents <span class="menu-arrow"></span></a>
 								<ul>
-									<li><a href="javascript:void(0);">Upload Document</a></li>
+									<li><a href="AFileUpload.aspx">Upload Document</a></li>
 									<li><a href="javascript:void(0);">Document List</a></li>
 								</ul>
 							</li>

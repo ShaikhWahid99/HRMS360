@@ -20,14 +20,38 @@ namespace HRMS.Controller
             }
         }
 
-        // Display all training types
+        // DISPLAY TRAINING TYPES
+
         private void BindTrainingType()
         {
-            rptTrainingType.DataSource = service.GetTrainingTypes();
+            string search = txtSearch.Text.Trim();
+            string sort = ddlSort.SelectedValue;
+
+            rptTrainingType.DataSource =
+                service.GetTrainingTypes(search, sort);
+
             rptTrainingType.DataBind();
         }
 
-        // Add Training Type
+
+        // SEARCH TRAINING TYPE
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            BindTrainingType();
+        }
+
+
+        // SORT TRAINING TYPES
+
+        protected void ddlSort_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            BindTrainingType();
+        }
+
+
+        // ADD TRAINING TYPE
+
         protected void btnAdd_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtType.Text))
@@ -55,50 +79,29 @@ namespace HRMS.Controller
             }
         }
 
-        // Edit and Delete events
+
+        // DELETE TRAINING TYPE
+
         protected void rptTrainingType_ItemCommand(
             object source, RepeaterCommandEventArgs e)
         {
-            int id;
-
-            if (!int.TryParse(e.CommandArgument.ToString(), out id))
+            if (e.CommandName == "DeleteTraining")
             {
-                ShowMessage("Invalid Training Type ID.");
-                return;
-            }
+                int id;
 
-            if (e.CommandName == "EditTraining")
-            {
-                TrainingType t = service.GetTrainingTypeById(id);
-
-                if (t != null)
+                if (!int.TryParse(
+                    Convert.ToString(e.CommandArgument), out id))
                 {
-                    hfTrainingTypeId.Value = id.ToString();
-
-                    txtEditType.Text = t.TrainingTypeName;
-                    txtEditDescription.Text = t.Description;
-                    ddlEditStatus.SelectedValue = t.Status;
-
-                    ScriptManager.RegisterStartupScript(
-                        this,
-                        GetType(),
-                        "EditModal",
-                        "var m = new bootstrap.Modal(document.getElementById('edit_training')); m.show();",
-                        true
-                    );
+                    ShowMessage("Invalid Training Type ID.");
+                    return;
                 }
-                else
-                {
-                    ShowMessage("Training Type not found.");
-                }
-            }
-            else if (e.CommandName == "DeleteTraining")
-            {
+
                 int result = service.DeleteTrainingType(id);
 
                 if (result > 0)
                 {
                     BindTrainingType();
+                    ShowMessage("Training Type deleted successfully.");
                 }
                 else
                 {
@@ -107,47 +110,13 @@ namespace HRMS.Controller
             }
         }
 
-        // Update Training Type
-        protected void btnUpdate_Click(object sender, EventArgs e)
-        {
-            int id;
 
-            if (!int.TryParse(hfTrainingTypeId.Value, out id))
-            {
-                ShowMessage("Invalid Training Type ID.");
-                return;
-            }
+        // SHOW MESSAGE
 
-            if (string.IsNullOrWhiteSpace(txtEditType.Text))
-            {
-                ShowMessage("Please enter Training Type.");
-                return;
-            }
-
-            TrainingType t = new TrainingType
-            {
-                TrainingTypeId = id,
-                TrainingTypeName = txtEditType.Text.Trim(),
-                Description = txtEditDescription.Text.Trim(),
-                Status = ddlEditStatus.SelectedValue
-            };
-
-            int result = service.UpdateTrainingType(t);
-
-            if (result > 0)
-            {
-                Response.Redirect("ATrainingType.aspx");
-            }
-            else
-            {
-                ShowMessage("Unable to update Training Type.");
-            }
-        }
-
-        // Display message
         private void ShowMessage(string message)
         {
-            string safeMessage = HttpUtility.JavaScriptStringEncode(message);
+            string safeMessage =
+                HttpUtility.JavaScriptStringEncode(message);
 
             ScriptManager.RegisterStartupScript(
                 this,
