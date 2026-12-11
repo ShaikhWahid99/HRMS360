@@ -1249,8 +1249,8 @@
 								</a>
 								<ul>
 									<li><a href="javascript:void(0);">Company Letters</a></li>
-									<li><a href="javascript:void(0);">My Document</a></li>
-									<li><a href="javascript:void(0);">Upload Document</a></li>
+									<li><a href="EmployeeFileList.aspx">My Document</a></li>
+									<li><a href="EmployeeFileUpload.aspx">Upload Document</a></li>
 								</ul>
 							</li>
 

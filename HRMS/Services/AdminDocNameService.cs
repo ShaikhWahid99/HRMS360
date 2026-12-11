@@ -3,10 +3,12 @@ using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Configuration;
+using HRMS.Interface;
 
 namespace HRMS.Services
+
 {
-    public class AdminDocNameService
+    public class AdminDocNameService :IAdminDocNameService
     {
         SqlConnection con = new SqlConnection(
             ConfigurationManager.ConnectionStrings["DBconn"].ConnectionString

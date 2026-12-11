@@ -252,7 +252,7 @@ namespace HRMS.Controller.Admin
             // Result
             if (result > 0)
             {
-                Response.Redirect("~/Controller/ATrainingList.aspx", false);
+                Response.Redirect("~/Controller/Admin/ATrainingList.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
             }
             else

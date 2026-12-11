@@ -5,7 +5,7 @@ using System.Data;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HRMS.Controller
+namespace HRMS.Controller.Admin
 {
     public partial class ATrainingList : System.Web.UI.Page
     {
@@ -19,7 +19,7 @@ namespace HRMS.Controller
             }
         }
 
-        // Display all training records
+       
         private void BindTraining()
         {
             DataTable dt = service.GetAllTraining();
@@ -42,7 +42,7 @@ namespace HRMS.Controller
                     " OR Status LIKE '%" + search + "%'";
             }
 
-            // Sorting
+         
             string sort = ddlSort.SelectedValue;
 
             if (sort == "ASC" || sort == "DESC")
@@ -50,7 +50,7 @@ namespace HRMS.Controller
                 dv.Sort = "TrainingId " + sort;
             }
 
-            // Page size
+           
             gvTraining.PageSize =
                 Convert.ToInt32(ddlPageSize.SelectedValue);
 
@@ -71,7 +71,7 @@ namespace HRMS.Controller
             BindTraining();
         }
 
-        // Sort ascending / descending
+       
         protected void ddlSort_SelectedIndexChanged(
             object sender, EventArgs e)
         {
@@ -80,7 +80,7 @@ namespace HRMS.Controller
             BindTraining();
         }
 
-        // Change page size
+       
         protected void ddlPageSize_SelectedIndexChanged(
             object sender, EventArgs e)
         {
@@ -89,7 +89,7 @@ namespace HRMS.Controller
             BindTraining();
         }
 
-        // GridView pagination
+        
         protected void gvTraining_PageIndexChanging(
             object sender, GridViewPageEventArgs e)
         {
@@ -98,7 +98,7 @@ namespace HRMS.Controller
             BindTraining();
         }
 
-        // Edit and Delete commands
+        
         protected void gvTraining_RowCommand(
             object sender, GridViewCommandEventArgs e)
         {

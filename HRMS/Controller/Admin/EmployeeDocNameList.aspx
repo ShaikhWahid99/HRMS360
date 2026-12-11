@@ -81,13 +81,29 @@
             font-weight: bold;
         }
 
-        .edit-link {
+/*        .edit-link {
             color: #1684c7;
         }
 
         .delete-link {
             color: #dc3545;
-        }
+        }*/
+
+
+       .action-icon {
+    color: #202c2c;
+    margin-right: 12px;
+    font-size: 18px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.action-icon:hover {
+    color: #f36b21;
+}
 
         .search-box {
             width: 210px;
@@ -193,18 +209,19 @@
 
                                 <ItemTemplate>
 
-                                    <a class="action-link edit-link"
+                                    <a class="action-link"
                                        href='AddEmployeeDocName.aspx?id=<%# Eval("Id") %>'>
-                                        Edit
+                                       <i class="ti ti-edit"></i>
                                     </a>
 
                                     <asp:LinkButton ID="btnDelete"
                                         runat="server"
                                         Text="Delete"
-                                        CssClass="action-link delete-link"
+                                        CssClass="action-link"
                                         CommandName="DeleteDocument"
                                         CommandArgument='<%# Eval("Id") %>'
                                         OnClientClick="return confirm('Are you sure you want to delete this document?');">
+                                         <i class="ti ti-trash"></i>
                                     </asp:LinkButton>
 
                                 </ItemTemplate>
