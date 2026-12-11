@@ -164,9 +164,10 @@
                             <div class="me-3">
                                 <div class="input-icon-end position-relative">
                                     <asp:TextBox ID="txtDateFilter" runat="server"
-                                        CssClass="form-control date-range bookingrange"
-                                        placeholder="dd/mm/yyyy - dd/mm/yyyy">
-                </asp:TextBox>
+                                        CssClass="form-control date-range daterange"
+                                        placeholder="dd/mm/yyyy - dd/mm/yyyy"
+                                        autocomplete="off">
+                                    </asp:TextBox>
                                 </div>
                             </div>
 
@@ -220,8 +221,8 @@
                         CssClass="text-danger d-block mb-2">
 					</asp:Label>
                     <div class="card-body p-0">
-						<div class="custom-datatable-filter table-responsive">
-                            <table class="table datatable">
+						<div class="custom-datatable-filter txtEmail-responsive">
+                            <table id="tblEmployees" class="table datatable" data-order="[]">
                                 <thead class="thead-light">
                                     <tr>
                                         <th>Id</th>
@@ -291,7 +292,7 @@
                                                             CommandName="SelectDelete"
                                                             CommandArgument='<%# Eval("UserId") %>'
                                                             CausesValidation="false">
-															<i class="ti ti-trash me-2"></i> Delete
+															<i class="ti ti-trash me-2"></i>
 														</asp:LinkButton>
                                                     </div>
                                                 </td>
@@ -324,6 +325,13 @@
                 </div>
 
                 <div class="modal-body pb-0">
+
+
+                    <asp:Label ID="lblAddMessage" runat="server"
+                        Visible="false"
+                        CssClass="alert alert-danger d-block mb-3">
+    </asp:Label>
+
                     <div class="row">
 
                         <div class="col-md-12">
@@ -356,8 +364,11 @@
                             <div class="mb-3">
                                 <label class="form-label">Email *</label>
                                 <asp:TextBox ID="txtEmail" runat="server"
-                                    CssClass="form-control" TextMode="Email"
-                                    MaxLength="255" />
+                                    CssClass="form-control"
+                                    TextMode="Email"
+                                    MaxLength="255"
+                                    autocomplete="new-password" />
+
                             </div>
                         </div>
 
@@ -746,5 +757,48 @@
         </div>
     </div>
     <!-- /Delete Modal -->
+
+  <script>
+window.addEventListener('load', function () {
+
+    var searchBox = document.querySelector(
+        '#tblEmployees_wrapper .dt-search input[type="search"]'
+    );
+
+    // Fallback selector for DataTables search
+    if (!searchBox) {
+        searchBox = document.querySelector(
+            '#tblEmployees_wrapper .dataTables_filter input'
+        );
+    }
+
+    if (searchBox instanceof HTMLInputElement) {
+
+        // Prevent Chrome autofill
+        searchBox.setAttribute('autocomplete', 'off');
+        searchBox.setAttribute('name', 'employeeListTableSearch');
+        searchBox.setAttribute('autocorrect', 'off');
+        searchBox.setAttribute('spellcheck', 'false');
+
+        // Prevent automatic filling before user interaction
+        searchBox.setAttribute('readonly', 'readonly');
+
+        // Allow the user to search normally
+        searchBox.addEventListener('focus', function () {
+            this.removeAttribute('readonly');
+        });
+
+        // Remove any email already inserted
+        if (searchBox.value !== '') {
+            searchBox.value = '';
+
+            searchBox.dispatchEvent(
+                new Event('input', { bubbles: true })
+            );
+        }
+    }
+
+});
+</script>
 
 </asp:Content>

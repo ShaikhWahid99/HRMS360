@@ -171,6 +171,24 @@ namespace HRMS.Controller.Admin
                 : "alert alert-danger d-block";
         }
 
+        // Show message inside Add Employee modal
+        private void ShowAddMessage(string message, bool success)
+        {
+            lblAddMessage.Visible = true;
+            lblAddMessage.Text = message;
+
+            lblAddMessage.CssClass = success
+                ? "alert alert-success d-block mb-3"
+                : "alert alert-danger d-block mb-3";
+
+            ClientScript.RegisterStartupScript(
+                GetType(),
+                "ShowAddEmployeeModal",
+                "var modal = new bootstrap.Modal(document.getElementById('add_employee')); modal.show();",
+                true
+            );
+        }
+
         // Status filter
         protected void ddlStatusFilter_SelectedIndexChanged(
             object sender, EventArgs e)
@@ -209,13 +227,13 @@ namespace HRMS.Controller.Admin
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtAbout.Text))
             {
-                ShowMessage("Please fill all required fields.", false);
+                ShowAddMessage("Please fill all required fields.", false);
                 return;
             }
 
             if (txtPassword.Text != txtConfirmPassword.Text)
             {
-                ShowMessage("Passwords do not match.", false);
+                ShowAddMessage("Passwords do not match.", false);
                 return;
             }
 
@@ -224,13 +242,13 @@ namespace HRMS.Controller.Admin
                 ddlAddDesignation.SelectedValue == "" ||
                 ddlAddGender.SelectedValue == "")
             {
-                ShowMessage("Please select all required dropdown values.", false);
+                ShowAddMessage("Please select all required dropdown values.", false);
                 return;
             }
 
             if (service.EmailExists(txtEmail.Text.Trim(), 0))
             {
-                ShowMessage("This email address already exists.", false);
+                ShowAddMessage("This email address already exists.", false);
                 return;
             }
 
@@ -247,13 +265,13 @@ namespace HRMS.Controller.Admin
                     extension != ".jpeg" &&
                     extension != ".png")
                 {
-                    ShowMessage("Only JPG, JPEG and PNG images are allowed.", false);
+                    ShowAddMessage("Only JPG, JPEG and PNG images are allowed.", false);
                     return;
                 }
 
                 if (fuProfileImage.PostedFile.ContentLength > 4 * 1024 * 1024)
                 {
-                    ShowMessage("Image size must be below 4 MB.", false);
+                    ShowAddMessage("Image size must be below 4 MB.", false);
                     return;
                 }
 
@@ -287,15 +305,37 @@ namespace HRMS.Controller.Admin
             u.DepartmentId = Convert.ToInt32(ddlAddDepartment.SelectedValue);
             u.DesignationId = Convert.ToInt32(ddlAddDesignation.SelectedValue);
 
-            string[] formats = { "dd/MM/yyyy", "dd-MM-yyyy" };
             DateTime joiningDate;
-            DateTime birthDate;
-            if (!DateTime.TryParseExact(txtJoiningDate.Text.Trim(), formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out joiningDate) ||
-                !DateTime.TryParseExact(txtBirthDate.Text.Trim(), formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out birthDate))
-            {
-                ShowMessage("Please enter valid joining and birth dates.", false);
-                return;
-            }
+DateTime birthDate;
+
+if (!DateTime.TryParseExact(
+        txtJoiningDate.Text.Trim(),
+        "yyyy-MM-dd",
+        CultureInfo.InvariantCulture,
+        DateTimeStyles.None,
+        out joiningDate) ||
+    !DateTime.TryParseExact(
+        txtBirthDate.Text.Trim(),
+        "yyyy-MM-dd",
+        CultureInfo.InvariantCulture,
+        DateTimeStyles.None,
+        out birthDate))
+{
+    ShowAddMessage("Please enter valid joining and birth dates.", false);
+    return;
+}
+
+if (birthDate.Date >= DateTime.Today)
+{
+    ShowAddMessage("Birth date must be earlier than today.", false);
+    return;
+}
+
+if (joiningDate.Date > DateTime.Today)
+{
+    ShowAddMessage("Joining date cannot be in the future.", false);
+    return;
+}
             u.DateOfJoining = joiningDate;
             u.DateOfBirth = birthDate;
 
@@ -325,12 +365,12 @@ namespace HRMS.Controller.Admin
             }
             catch (SqlException ex)
             {
-                ShowMessage("Database error while adding employee: " +
+                ShowAddMessage("Database error while adding employee: " +
                     ex.Message, false);
             }
             catch (Exception ex)
             {
-                ShowMessage("Error while adding employee: " +
+                ShowAddMessage("Error while adding employee: " +
                     ex.Message, false);
             }
         }

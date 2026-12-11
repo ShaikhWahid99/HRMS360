@@ -211,10 +211,10 @@
                                     </a>
                                 </div>
                                 <div class="dropdown">
-                                    <button class="btn btn-icon btn-sm rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                 <button class="btn btn-icon btn-sm rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         <i class="ti ti-dots-vertical"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end p-3">
+                                      <%-- <ul class="dropdown-menu dropdown-menu-end p-3">
                                         <li>
                                             <a class="dropdown-item rounded-1" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit_employee">
                                                 <i class="ti ti-edit me-1"></i>Edit
@@ -223,7 +223,7 @@
                                         <li>
                                             <a class="dropdown-item rounded-1 delete-employee" href="javascript:void(0);" data-id='<%# Eval("UserId") %>' data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash me-1"></i>Delete</a>
                                         </li>
-                                    </ul>
+                                    </ul>--%>
                                 </div>
                             </div>
                             <div class="text-center mb-3">
@@ -251,7 +251,6 @@
 			</div>
 
 		<!-- Add Employee -->
-	<asp:Label ID="lblAddMessage" runat="server" Visible="false" CssClass="alert alert-danger d-block mb-3"></asp:Label>
 <div class="modal fade" id="add_employee">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
@@ -272,9 +271,10 @@
                 <div class="tab-content" id="myTabContent">
                     <div class="tab-pane fade show active" id="basic-info" role="tabpanel" aria-labelledby="info-tab" tabindex="0">
                         <div class="modal-body pb-0">
-                            <div class="row">
 
-                                <!-- Profile image -->
+                            <asp:Label ID="lblAddMessage" runat="server" Visible="false" CssClass="alert alert-danger d-block mb-3"></asp:Label>
+
+                            <!-- Profile image -->
                                 <div class="col-md-12">
                                     <div class="d-flex align-items-center flex-wrap row-gap-3 bg-light w-100 rounded p-3 mb-4">
                                         <div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-2 flex-shrink-0 text-dark frames">
@@ -436,7 +436,7 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
-                           <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
+                           <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-primary" UseSubmitBehavior="false" OnClick="btnSave_Click" />
                         </div>
                     </div>
                 </div>
@@ -447,7 +447,7 @@
 <!-- /Add Employee -->
 
 		<!-- Edit Employee -->
-		<div class="modal fade" id="edit_employee">
+		<%--<div class="modal fade" id="edit_employee">
 			<div class="modal-dialog modal-dialog-centered modal-lg">
 				<div class="modal-content">
 					<div class="modal-header">
@@ -501,7 +501,7 @@
 											<div class="col-md-6">
 												<div class="mb-3">
 													<label class="form-label">Last Name</label>
-													<input type="email" class="form-control" value="Lewis">
+													<input type="text" class="form-control" value="Lewis">
 												</div>									
 											</div>
 											<div class="col-md-6">
@@ -604,11 +604,11 @@
 					</div>
 				</div>
 			</div>
-		</div>
+		</div>--%>
 		<!-- /Edit Employee -->
 
 		<!-- Add Employee Success -->
-		<div class="modal fade" id="success_modal" role="dialog">
+		<%--<div class="modal fade" id="success_modal" role="dialog">
 			<div class="modal-dialog modal-dialog-centered modal-sm">
 				<div class="modal-content">
 					<div class="modal-body">
@@ -631,11 +631,11 @@
 					</div>
 				</div>
 			</div>
-		</div>
+		</div>--%>
 		<!-- /Add Client Success -->
 
     <!-- Delete Modal -->
-    <div class="modal fade" id="delete_modal">
+   <%-- <div class="modal fade" id="delete_modal">
         <div class="modal-dialog modal-dialog-centered modal-sm">
             <div class="modal-content">
                 <div class="modal-body text-center">
@@ -652,7 +652,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>--%>
     <!-- /Delete Modal -->
 
 

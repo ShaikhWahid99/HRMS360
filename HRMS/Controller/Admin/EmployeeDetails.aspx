@@ -9,7 +9,7 @@
 				<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
 					<div class="my-auto mb-2">
 						<h6 class="fw-medium d-inline-flex align-items-center mb-3 mb-sm-0"><a href="EmployeeDetails.aspx">
-							<i class="ti ti-arrow-left me-2"></i>Employee Details</a>
+							Employee Details</a>
 						</h6>
 					</div>
 					<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
@@ -23,106 +23,104 @@
 				</div>
 				<!-- /Breadcrumb -->
 
+	<asp:Label ID="lblMessage" runat="server" Visible="false"></asp:Label>
+
 				<div class="row">
 					<div class="col-xl-4 theiaStickySidebar">
 						<div class="card card-bg-1">
 							<div class="card-body p-0">
 								<span class="avatar avatar-xl avatar-rounded border border-2 border-white m-auto d-flex mb-2">
-									<img src="<%= ResolveUrl("~/Controller/assets/img/users/user-13.jpg") %>" class="w-auto h-auto" alt="Img">
-								</span>
-								<div class="text-center px-3 pb-3 border-bottom">
-									<div class="mb-3">
-										<h5 class="d-flex align-items-center justify-content-center mb-1">Stephan Peralt<i class="ti ti-discount-check-filled text-success ms-1"></i></h5>
-                                        <span class="badge badge-soft-dark fw-medium me-2">
-                                            <i class="ti ti-point-filled me-1"></i>Software Developer
-                                        </span>
-										<span class="badge badge-soft-secondary fw-medium">10+ years of Experience</span>
-									</div>
-									<div>
-										<div class="d-flex align-items-center justify-content-between mb-2">
-											<span class="d-inline-flex align-items-center">
-												<i class="ti ti-id me-2"></i>
-												Client ID
-											</span>
-											<p class="text-dark">CLT-0024</p>
-										</div>
-										<div class="d-flex align-items-center justify-content-between mb-2">
-											<span class="d-inline-flex align-items-center">
-												<i class="ti ti-star me-2"></i>
-												Team
-											</span>
-											<p class="text-dark">UI/UX Design</p>
-										</div>
-										<div class="d-flex align-items-center justify-content-between mb-2">
-											<span class="d-inline-flex align-items-center">
-												<i class="ti ti-calendar-check me-2"></i>
-												Date Of Join
-											</span>
-											<p class="text-dark">1st Jan 2023</p>
-										</div>
-										<div class="d-flex align-items-center justify-content-between">
-											<span class="d-inline-flex align-items-center">
-												<i class="ti ti-calendar-check me-2"></i>
-												Report Office
-											</span>
-                                            <div class="d-flex align-items-center">
-												<span class="avatar avatar-sm avatar-rounded me-2">
-													<img src="assets/img/profiles/avatar-12.jpg" alt="Img">
-												</span>
-												<p class="text-gray-9 mb-0">Doglas Martini</p>
-											</div>
-										</div>
-										<div class="row gx-2 mt-3">
-											<div class="col-6">
-												<div>
-													<a href="#" class="btn btn-dark w-100" data-bs-toggle="modal" data-bs-target="#edit_employee"><i class="ti ti-edit me-1"></i>Edit Info</a>
-												</div>
-											</div>
-										
-										</div>
-									</div>
-								</div>
-								<div class="p-3 border-bottom">
-									<div class="d-flex align-items-center justify-content-between mb-2">
-										<h6>Basic information</h6>
-										<a href="javascript:void(0);" class="btn btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#edit_employee"><i class="ti ti-edit"></i></a>
-									</div>
-									<div class="d-flex align-items-center justify-content-between mb-2">
-										<span class="d-inline-flex align-items-center">
-											<i class="ti ti-phone me-2"></i>
-											Phone
-										</span>
-										<p class="text-dark">(163) 2459 315</p>
-									</div>
-									<div class="d-flex align-items-center justify-content-between mb-2">
-										<span class="d-inline-flex align-items-center">
-											<i class="ti ti-mail-check me-2"></i>
-											Email
-										</span>
-										<a href="javascript:void(0);" class="text-info d-inline-flex align-items-center">perralt12@example.com<i class="ti ti-copy text-dark ms-2"></i></a>
-									</div>
-									<div class="d-flex align-items-center justify-content-between mb-2">
-										<span class="d-inline-flex align-items-center">
-											<i class="ti ti-gender-male me-2"></i>
-											Gender
-										</span>
-										<p class="text-dark text-end">Male</p>
-									</div>
-									<div class="d-flex align-items-center justify-content-between mb-2">
-										<span class="d-inline-flex align-items-center">
-											<i class="ti ti-cake me-2"></i>
-											Birdthday
-										</span>
-										<p class="text-dark text-end">24th July 2000</p>
-									</div>
-									<div class="d-flex align-items-center justify-content-between">
-										<span class="d-inline-flex align-items-center">
-											<i class="ti ti-map-pin-check me-2"></i>
-											Address
-										</span>
-										<p class="text-dark text-end">1861 Bayonne Ave, <br> Manchester, NJ, 08759</p>
-									</div>
-								</div>
+                                    <asp:Image ID="imgProfile" runat="server" CssClass="w-auto h-auto" AlternateText="Profile" />
+                                </span>
+                                <div class="text-center px-3 pb-3 border-bottom">
+    <div class="mb-3">
+        <h5 class="d-flex align-items-center justify-content-center mb-1">
+            <asp:Label ID="lblName" runat="server"></asp:Label>
+            <i class="ti ti-discount-check-filled text-success ms-1"></i>
+        </h5>
+        <span class="badge badge-soft-dark fw-medium me-2">
+            <i class="ti ti-point-filled me-1"></i><asp:Label ID="lblDesignation" runat="server"></asp:Label>
+        </span>
+    </div>
+    <div>
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="d-inline-flex align-items-center">
+                <i class="ti ti-id me-2"></i>
+                Employee ID
+            </span>
+            <p class="text-dark"><asp:Label ID="lblEmpId" runat="server"></asp:Label></p>
+        </div>
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="d-inline-flex align-items-center">
+                <i class="ti ti-star me-2"></i>
+                Department
+            </span>
+            <p class="text-dark"><asp:Label ID="lblDepartment" runat="server"></asp:Label></p>
+        </div>
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="d-inline-flex align-items-center">
+                <i class="ti ti-calendar-check me-2"></i>
+                Date Of Join
+            </span>
+            <p class="text-dark"><asp:Label ID="lblJoinDate" runat="server"></asp:Label></p>
+        </div>
+        <div class="d-flex align-items-center justify-content-between">
+            <span class="d-inline-flex align-items-center">
+                <i class="ti ti-user-check me-2"></i>
+                Reporting Manager
+            </span>
+            <p class="text-gray-9 mb-0"><asp:Label ID="lblReportingManager" runat="server"></asp:Label></p>
+        </div>
+        <div class="row gx-2 mt-3">
+            <div class="col-6">
+                <div>
+                    <a href="#" class="btn btn-dark w-100" data-bs-toggle="modal" data-bs-target="#edit_employee"><i class="ti ti-edit me-1"></i>Edit Info</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+							<div class="p-3 border-bottom">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <h6>Basic information</h6>
+        <a href="javascript:void(0);" class="btn btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#edit_employee"><i class="ti ti-edit"></i></a>
+    </div>
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="d-inline-flex align-items-center">
+            <i class="ti ti-phone me-2"></i>
+            Phone
+        </span>
+        <p class="text-dark"><asp:Label ID="lblPhone" runat="server"></asp:Label></p>
+    </div>
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="d-inline-flex align-items-center">
+            <i class="ti ti-mail-check me-2"></i>
+            Email
+        </span>
+        <asp:Label ID="lblEmail" runat="server" CssClass="text-info"></asp:Label>
+    </div>
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="d-inline-flex align-items-center">
+            <i class="ti ti-gender-male me-2"></i>
+            Gender
+        </span>
+        <p class="text-dark text-end"><asp:Label ID="lblGender" runat="server"></asp:Label></p>
+    </div>
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="d-inline-flex align-items-center">
+            <i class="ti ti-cake me-2"></i>
+            Birthday
+        </span>
+        <p class="text-dark text-end"><asp:Label ID="lblBirthday" runat="server"></asp:Label></p>
+    </div>
+    <div class="d-flex align-items-center justify-content-between">
+        <span class="d-inline-flex align-items-center">
+            <i class="ti ti-map-pin-check me-2"></i>
+            Address
+        </span>
+        <p class="text-dark text-end"><asp:Label ID="lblAddress" runat="server"></asp:Label></p>
+    </div>
+</div>
 								
 							</div>
 						</div>
@@ -139,6 +137,7 @@
 												<div class="accordion-button">
 													<div class="d-flex align-items-center flex-fill">
 														<h5>About Employee</h5>
+
 														<a href="#" class="btn btn-sm btn-icon ms-auto" data-bs-toggle="modal" data-bs-target="#edit_employee"><i class="ti ti-edit"></i></a>
 														<a href="#" class="d-flex align-items-center collapsed collapse-arrow" data-bs-toggle="collapse" data-bs-target="#primaryBorderOne" aria-expanded="false" aria-controls="primaryBorderOne">
 															<i class="ti ti-chevron-down fs-18"></i>
@@ -148,8 +147,8 @@
                                             </div>
 											<div id="primaryBorderOne" class="accordion-collapse collapse show border-top" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
 												<div class="accordion-body mt-2">
-														As an award winning designer, I deliver exceptional quality work and bring value to your brand! With 10 years of experience and 350+ projects completed worldwide with satisfied customers, I developed the 360° brand approach, which helped me to create numerous brands that are relevant, meaningful and loved.
-                                                </div>
+    <asp:Label ID="lblAbout" runat="server"></asp:Label>
+</div>
                                             </div>
                                         </div>
 										<div class="accordion-item">
@@ -157,7 +156,8 @@
                                                 <div class="accordion-button">
                                                     <div class="d-flex align-items-center flex-fill">
                                                         <h5>Bank Information</h5>
-                                                        <a href="#" class="btn btn-sm btn-icon ms-auto" data-bs-toggle="modal" data-bs-target="#edit_bank"><i class="ti ti-edit"></i></a>
+                                                        <a href="#" class="btn btn-icon btn-sm ms-auto" data-bs-toggle="modal" data-bs-target="#add_bank"><i class="ti ti-plus"></i></a>
+                                                        <a href="#" class="btn btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#edit_bank"><i class="ti ti-edit"></i></a>
 														<a href="#" class="d-flex align-items-center collapsed collapse-arrow"  data-bs-toggle="collapse" data-bs-target="#primaryBorderTwo" aria-expanded="false" aria-controls="primaryBorderTwo">
 															<i class="ti ti-chevron-down fs-18"></i>
 														</a>
@@ -165,33 +165,30 @@
                                                 </div>
                                             </div>
 											<div id="primaryBorderTwo" class="accordion-collapse collapse border-top" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
-												<div class="accordion-body">
-                                                    <div class="row">
-                                                        <div class="col-md-3">
-                                                            <span class="d-inline-flex align-items-center">
-                                                                Bank Name
-                                                            </span>
-                                                            <h6 class="d-flex align-items-center fw-medium mt-1">Swiz Intenational Bank</h6>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <span class="d-inline-flex align-items-center">
-                                                                Bank account no
-                                                            </span>
-                                                            <h6 class="d-flex align-items-center fw-medium mt-1">159843014641</h6>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <span class="d-inline-flex align-items-center">
-                                                                IFSC Code
-                                                            </span>
-                                                            <h6 class="d-flex align-items-center fw-medium mt-1">ICI24504</h6>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <span class="d-inline-flex align-items-center">
-                                                                Branch
-                                                            </span>
-                                                            <h6 class="d-flex align-items-center fw-medium mt-1">Alabama USA</h6>
-                                                        </div>
-                                                    </div>
+                                                <div class="accordion-body">
+                                                    <asp:Label ID="lblBankEmpty" runat="server" Text="No bank details added yet." Visible="false"></asp:Label>
+                                                    <asp:Repeater ID="rptBank" runat="server">
+                                                        <ItemTemplate>
+                                                            <div class="row mb-3">
+                                                                <div class="col-md-3">
+                                                                    <span class="d-inline-flex align-items-center">Bank Name</span>
+                                                                    <h6 class="d-flex align-items-center fw-medium mt-1"><%#: Eval("BankName") %></h6>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <span class="d-inline-flex align-items-center">Bank account no</span>
+                                                                    <h6 class="d-flex align-items-center fw-medium mt-1"><%#: Eval("AccountNumber") %></h6>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <span class="d-inline-flex align-items-center">IFSC Code</span>
+                                                                    <h6 class="d-flex align-items-center fw-medium mt-1"><%#: Eval("IFSCCode") %></h6>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <span class="d-inline-flex align-items-center">Branch</span>
+                                                                    <h6 class="d-flex align-items-center fw-medium mt-1"><%#: Eval("BranchName") %></h6>
+                                                                </div>
+                                                            </div>
+                                                        </ItemTemplate>
+                                                    </asp:Repeater>
                                                 </div>
 											</div>
 										</div>
@@ -201,7 +198,9 @@
 													<div class="d-flex align-items-center justify-content-between flex-fill">
 														<h5>Family Information</h5>														
 														<div class="d-flex">
-															<a href="#" class="btn btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#edit_familyinformation"><i class="ti ti-edit"></i></a>
+                                                            <a href="#" class="btn btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#add_family"><i class="ti ti-plus"></i></a>
+
+															<a href="#" class="btn btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#edit_family"><i class="ti ti-edit"></i></a>
 															<a href="#" class="d-flex align-items-center collapsed collapse-arrow" data-bs-toggle="collapse" data-bs-target="#primaryBorderThree" aria-expanded="false" aria-controls="primaryBorderThree">
 																<i class="ti ti-chevron-down fs-18"></i>
 															</a>
@@ -210,33 +209,30 @@
 												</div>                                       
                                             </div>
 											<div id="primaryBorderThree" class="accordion-collapse collapse border-top" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
-												<div class="accordion-body">
-													<div class="row">
-                                                        <div class="col-md-3">
-                                                            <span class="d-inline-flex align-items-center">
-                                                                Name
-                                                            </span>
-                                                            <h6 class="d-flex align-items-center fw-medium mt-1">Hendry Peralt</h6>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <span class="d-inline-flex align-items-center">
-                                                                Relationship
-                                                            </span>
-                                                            <h6 class="d-flex align-items-center fw-medium mt-1">Brother</h6>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <span class="d-inline-flex align-items-center">
-                                                                Date of birth
-                                                            </span>
-                                                            <h6 class="d-flex align-items-center fw-medium mt-1">25 May 2014</h6>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <span class="d-inline-flex align-items-center">
-                                                                Phone
-                                                            </span>
-                                                            <h6 class="d-flex align-items-center fw-medium mt-1">+1 265 6956 961</h6>
-                                                        </div>
-                                                    </div>
+                                                <div class="accordion-body">
+                                                    <asp:Label ID="lblFamilyEmpty" runat="server" Text="No family members added yet." Visible="false"></asp:Label>
+                                                    <asp:Repeater ID="rptFamily" runat="server">
+                                                        <ItemTemplate>
+                                                            <div class="row mb-3">
+                                                                <div class="col-md-3">
+                                                                    <span class="d-inline-flex align-items-center">Name</span>
+                                                                    <h6 class="d-flex align-items-center fw-medium mt-1"><%#: Eval("Name") %></h6>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <span class="d-inline-flex align-items-center">Relationship</span>
+                                                                    <h6 class="d-flex align-items-center fw-medium mt-1"><%#: Eval("Relation") %></h6>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <span class="d-inline-flex align-items-center">Date of birth</span>
+                                                                    <h6 class="d-flex align-items-center fw-medium mt-1"><%# Convert.ToDateTime(Eval("DateOfBirth")).ToString("d MMM yyyy") %></h6>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <span class="d-inline-flex align-items-center">Phone</span>
+                                                                    <h6 class="d-flex align-items-center fw-medium mt-1"><%#: Eval("phone") %></h6>
+                                                                </div>
+                                                            </div>
+                                                        </ItemTemplate>
+                                                    </asp:Repeater>
                                                 </div>
 											</div>
 										</div>
@@ -249,6 +245,8 @@
 																<div class="d-flex align-items-center justify-content-between flex-fill">
 																	<h5>Education Details</h5>														
 																	<div class="d-flex">
+                                                                        <a href="#" class="btn btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#add_education"><i class="ti ti-plus"></i></a>
+
 																		<a href="#" class="btn btn-icon btn-sm"  data-bs-toggle="modal" data-bs-target="#edit_education"><i class="ti ti-edit"></i></a>
 																		<a href="#" class="d-flex align-items-center collapsed collapse-arrow" data-bs-toggle="collapse" data-bs-target="#primaryBorderFour" aria-expanded="false" aria-controls="primaryBorderFour">
 																			<i class="ti ti-chevron-down fs-18"></i>
@@ -258,43 +256,26 @@
 															</div>                                       
 														</div>
 														<div id="primaryBorderFour" class="accordion-collapse collapse border-top" aria-labelledby="headingFour" data-bs-parent="#accordionExample">
-															<div class="accordion-body">
-																<div>
-																	<div class="mb-3">
-																		<div class="d-flex align-items-center justify-content-between">
-																			<div>
-																				<span class="d-inline-flex align-items-center fw-normal">
-																					Oxford University
-																				</span>
-																				<h6 class="d-flex align-items-center mt-1">Computer Science</h6>
-																			</div>
-																			<p class="text-dark">2020 - 2022</p>
-																		</div>
-																	</div>
-																	<div class="mb-3">
-																		<div class="d-flex align-items-center justify-content-between">
-																			<div>
-																				<span class="d-inline-flex align-items-center fw-normal">
-																					Cambridge University
-																				</span>
-																				<h6 class="d-flex align-items-center mt-1">Computer Network & Systems</h6>
-																			</div>
-																			<p class="text-dark">2016- 2019</p>
-																		</div>
-																	</div>
-																	<div>
-																		<div class="d-flex align-items-center justify-content-between">
-																			<div>
-																				<span class="d-inline-flex align-items-center fw-normal">
-																					Oxford School
-																				</span>
-																				<h6 class="d-flex align-items-center mt-1">Grade X</h6>
-																			</div>
-																			<p class="text-dark">2012 - 2016</p>
-																		</div>
-																	</div>
-																</div>
-															</div>
+                                                            <div class="accordion-body">
+                                                                <asp:Label ID="lblEducationEmpty" runat="server" Text="No education added yet." Visible="false"></asp:Label>
+                                                                <asp:Repeater ID="rptEducation" runat="server">
+                                                                    <ItemTemplate>
+                                                                        <div class="mb-3">
+                                                                            <div class="d-flex align-items-center justify-content-between">
+                                                                                <div>
+                                                                                    <span class="d-inline-flex align-items-center fw-normal"><%#: Eval("UniversityName") %></span>
+                                                                                    <h6 class="d-flex align-items-center mt-1"><%#: Eval("EducationType") %></h6>
+                                                                                </div>
+                                                                                <p class="text-dark">
+                                                                                    <%# Eval("startdate") == null ? "-" : Convert.ToDateTime(Eval("startdate")).ToString("yyyy") %>
+                        -
+                        <%# Eval("enddate") == null ? "-" : Convert.ToDateTime(Eval("enddate")).ToString("yyyy") %>
+                                                                                </p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </ItemTemplate>
+                                                                </asp:Repeater>
+                                                            </div>
 														</div>
 													</div>
 												</div>
@@ -307,6 +288,8 @@
 																<div class="d-flex align-items-center justify-content-between flex-fill">
 																	<h5>Experience</h5>														
 																	<div class="d-flex">
+                                                                        <a href="#" class="btn btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#add_experience"><i class="ti ti-plus"></i></a>
+
 																		<a href="#" class="btn btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#edit_experience"><i class="ti ti-edit"></i></a>
 																		<a href="#" class="d-flex align-items-center collapsed collapse-arrow" data-bs-toggle="collapse" data-bs-target="#primaryBorderFive" aria-expanded="false" aria-controls="primaryBorderFive">
 																			<i class="ti ti-chevron-down fs-18"></i>
@@ -316,43 +299,26 @@
 															</div>                                       
 														</div>
 														<div id="primaryBorderFive" class="accordion-collapse collapse border-top" aria-labelledby="headingFive" data-bs-parent="#accordionExample">
-															<div class="accordion-body">
-																<div>
-																	<div class="mb-3">
-																		<div class="d-flex align-items-center justify-content-between">
-																			<div>
-																				<h6 class="d-inline-flex align-items-center fw-medium">
-																					Google
-																				</h6>
-																				<span class="d-flex align-items-center badge bg-secondary-transparent mt-1"><i class="ti ti-point-filled me-1"></i>UI/UX Developer</span>
-																			</div>
-																			<p class="text-dark">Jan 2013 - Present</p>
-																		</div>
-																	</div>
-																	<div class="mb-3">
-																		<div class="d-flex align-items-center justify-content-between">
-																			<div>
-																				<h6 class="d-inline-flex align-items-center fw-medium">
-																					Salesforce
-																				</h6>
-																				<span class="d-flex align-items-center badge bg-secondary-transparent mt-1"><i class="ti ti-point-filled me-1"></i>Web Developer</span>
-																			</div>
-																			<p class="text-dark">Dec 2012- Jan 2015</p>
-																		</div>
-																	</div>
-																	<div>
-																		<div class="d-flex align-items-center justify-content-between">
-																			<div>
-																				<h6 class="d-inline-flex align-items-center fw-medium">
-																					HubSpot
-																				</h6>
-																				<span class="d-flex align-items-center badge bg-secondary-transparent mt-1"><i class="ti ti-point-filled me-1"></i>Software Developer</span>
-																			</div>
-																			<p class="text-dark">Dec 2011- Jan 2012</p>
-																		</div>
-																	</div>
-																</div>
-															</div>
+                                                            <div class="accordion-body">
+                                                                <asp:Label ID="lblExperienceEmpty" runat="server" Text="No experience added yet." Visible="false"></asp:Label>
+                                                                <asp:Repeater ID="rptExperience" runat="server">
+                                                                    <ItemTemplate>
+                                                                        <div class="mb-3">
+                                                                            <div class="d-flex align-items-center justify-content-between">
+                                                                                <div>
+                                                                                    <h6 class="d-inline-flex align-items-center fw-medium"><%#: Eval("CompanyName") %></h6>
+                                                                                    <span class="d-flex align-items-center badge bg-secondary-transparent mt-1"><i class="ti ti-point-filled me-1"></i><%#: Eval("DesignationName") %></span>
+                                                                                </div>
+                                                                                <p class="text-dark">
+                                                                                    <%# Convert.ToDateTime(Eval("FromDate")).ToString("MMM yyyy") %>
+                        -
+                        <%# Convert.ToDateTime(Eval("ToDate")).ToString("MMM yyyy") %>
+                                                                                </p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </ItemTemplate>
+                                                                </asp:Repeater>
+                                                            </div>
 														</div>
 													</div>
 												</div>
@@ -373,166 +339,102 @@
 	
 
 		<!-- Edit Employee -->
-		<div class="modal fade" id="edit_employee">
-			<div class="modal-dialog modal-dialog-centered modal-lg">
-				<div class="modal-content">
-					<div class="modal-header">
-						<div class="d-flex align-items-center">
-							<h4 class="modal-title me-2">Edit Employee</h4><span>Employee  ID : EMP -0024</span>
-						</div>
-						<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
-							<i class="ti ti-x"></i>
-						</button>
-					</div>
-					<div>
-						<div class="contact-grids-tab">
-							<ul class="nav nav-underline" id="myTab2" role="tablist">
-								<li class="nav-item" role="presentation">
-									<button class="nav-link active" id="info-tab3" data-bs-toggle="tab" data-bs-target="#basic-info3" type="button" role="tab" aria-selected="true">Basic Information</button>
-								</li>
-								
-							</ul>
-						</div>
-						<div class="tab-content" id="myTabContent2">
-							<div class="tab-pane fade show active" id="basic-info3" role="tabpanel" aria-labelledby="info-tab3" tabindex="0">
-									<div class="modal-body pb-0 ">	
-										<div class="row">
-											<div class="col-md-12">
-												<div class="d-flex align-items-center flex-wrap row-gap-3 bg-light w-100 rounded p-3 mb-4">                                                
-													<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-2 flex-shrink-0 text-dark frames">
-														<img src="assets/img/users/user-13.jpg" alt="img" class="rounded-circle">
-													</div>                                              
-													<div class="profile-upload">
-														<div class="mb-2">
-															<h6 class="mb-1">Upload Profile Image</h6>
-															<p class="fs-12">Image should be below 4 mb</p>
-														</div>
-														<div class="profile-uploader d-flex align-items-center">
-															<div class="drag-upload-btn btn btn-sm btn-primary me-2">
-																Upload
-																<input type="file" class="form-control image-sign" multiple="">
-															</div>
-															<a href="javascript:void(0);" class="btn btn-light btn-sm">Cancel</a>
-														</div>
-														
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">First Name <span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="Anthony">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Last Name</label>
-													<input type="email" class="form-control" value="Lewis">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Employee ID <span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="Emp-001">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Joining Date <span class="text-danger"> *</span></label>
-													<div class="input-icon-end position-relative">
-														<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy" value="17-10-2022">
-														<span class="input-icon-addon">
-															<i class="ti ti-calendar text-gray-7"></i>
-														</span>
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Username <span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="Anthony">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Email <span class="text-danger"> *</span></label>
-													<input type="email" class="form-control" value="anthony@example.com	">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3 ">
-													<label class="form-label">Password <span class="text-danger"> *</span></label>
-													<div class="pass-group">
-														<input type="password" class="pass-input form-control">
-														<span class="ti toggle-password ti-eye-off"></span>
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3 ">
-													<label class="form-label">Confirm Password <span class="text-danger"> *</span></label>
-													<div class="pass-group">
-														<input type="password" class="pass-inputs form-control">
-														<span class="ti toggle-passwords ti-eye-off"></span>
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Phone Number <span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="(123) 4567 890">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Company<span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="Abac Company">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Department</label>
-													<select class="select">
-														<option>Select</option>
-														<option>All Department</option>
-														<option selected>Finance</option>
-														<option>Developer</option>
-														<option>Executive</option>
-													</select>
-												</div>		
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Designation</label>
-													<select class="select">
-														<option>Select</option>
-														<option selected>Finance</option>
-														<option>Developer</option>
-														<option>Executive</option>
-													</select>
-												</div>		
-											</div>
-											<div class="col-md-12">
-												<div class="mb-3">
-													<label class="form-label">About <span class="text-danger"> *</span></label>
-													<textarea class="form-control" rows="3">As an award winning designer, I deliver exceptional quality work and bring value to your brand! With 10 years of experience and 350+ projects completed worldwide with satisfied customers, I developed the 360° brand approach, which helped me to create numerous brands that are relevant, meaningful and loved.
-													</textarea>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="modal-footer">
-										<button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
-										<button type="submit" class="btn btn-primary">Save </button>
-									</div>
-							</div>
-							
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!-- /Edit Employee -->
+<div class="modal fade" id="edit_employee">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="d-flex align-items-center">
+                    <h4 class="modal-title me-2">Edit Employee</h4>
+                    <span><asp:Label ID="lblEmpIdModal" runat="server"></asp:Label></span>
+                </div>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+           
+            <div class="modal-body pb-0">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">First Name <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtFirstName" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Last Name</label>
+                            <asp:TextBox ID="txtLastName" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Email <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Joining Date <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtJoinDate" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Date of Birth <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtBirthDate" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Gender</label>
+                            <asp:DropDownList ID="ddlGender" runat="server" CssClass="select">
+                                <asp:ListItem Value="">Select</asp:ListItem>
+                                <asp:ListItem Value="Male">Male</asp:ListItem>
+                                <asp:ListItem Value="Female">Female</asp:ListItem>
+                                <asp:ListItem Value="Other">Other</asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Department</label>
+                            <asp:DropDownList ID="ddlDepartment" runat="server" CssClass="select"></asp:DropDownList>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Designation</label>
+                            <asp:DropDownList ID="ddlDesignation" runat="server" CssClass="select"></asp:DropDownList>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <asp:TextBox ID="txtAddress" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">About</label>
+                            <asp:TextBox ID="txtAbout" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
+                <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Edit Employee -->
 
 		<!-- Edit Personal -->
 		<div class="modal fade" id="edit_personal">
@@ -687,234 +589,406 @@
 		</div>
 		<!-- /Edit Emergency Contact -->
 
-		<!-- Edit Bank -->
-		<div class="modal fade" id="edit_bank">
-			<div class="modal-dialog modal-dialog-centered modal-lg">
-				<div class="modal-content">
-					<div class="modal-header">
-						<h4 class="modal-title">Bank Details</h4>
-						<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
-							<i class="ti ti-x"></i>
-						</button>
-					</div>
-					<div >
-						<div class="modal-body pb-0">
-							<div class="row">
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Bank Details <span class="text-danger"> *</span></label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Bank account No </label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">IFSC Code</label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Branch Address</label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-							</div>
-						</div>
-						<div class="modal-footer">
-							<button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
-							<button type="submit" class="btn btn-primary">Save</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!-- /Edit Bank -->
+    <!-- Add Bank -->
+    <div class="modal fade" id="add_bank">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Add Bank Details</h4>
+                    <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ti ti-x"></i>
+                    </button>
+                </div>
+                <div class="modal-body pb-0">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Bank Name <span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtBankName" runat="server" CssClass="form-control"></asp:TextBox>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Bank account No <span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtAccountNo" runat="server" CssClass="form-control"></asp:TextBox>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">IFSC Code <span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtIfsc" runat="server" CssClass="form-control"></asp:TextBox>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Branch <span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtBranch" runat="server" CssClass="form-control"></asp:TextBox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+                    <asp:Button ID="btnSaveBank" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnSaveBank_Click" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Add Bank -->
 		 
-		<!-- Add Family -->
-		<div class="modal fade" id="edit_familyinformation">
-			<div class="modal-dialog modal-dialog-centered modal-lg">
-				<div class="modal-content">
-					<div class="modal-header">
-						<h4 class="modal-title">Family Information</h4>
-						<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
-							<i class="ti ti-x"></i>
-						</button>
-					</div>
-					<div >
-						<div class="modal-body pb-0">
-							<div class="row">
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Name <span class="text-danger"> *</span></label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Relationship </label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Phone </label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Passport Expiry Date <span class="text-danger"> *</span></label>
-										<div class="input-icon-end position-relative">
-											<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
-											<span class="input-icon-addon">
-												<i class="ti ti-calendar text-gray-7"></i>
-											</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="modal-footer">
-							<button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
-							<button type="submit" class="btn btn-primary">Save</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!-- /Add Family -->
+	<!-- Add Family -->
+<div class="modal fade" id="add_family">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Family Member</h4>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+            <div class="modal-body pb-0">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Name <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtFamName" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Relationship <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtFamRelation" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Phone <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtFamPhone" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Date of Birth <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtFamDob" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+                <asp:Button ID="btnSaveFamily" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnSaveFamily_Click" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Add Family -->
 
-		<!-- Add Education -->
-		<div class="modal fade" id="edit_education">
-			<div class="modal-dialog modal-dialog-centered modal-lg">
-				<div class="modal-content">
-					<div class="modal-header">
-						<h4 class="modal-title">Education Information</h4>
-						<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
-							<i class="ti ti-x"></i>
-						</button>
-					</div>
-					<div >
-						<div class="modal-body pb-0">
-							<div class="row">
-								<div class="col-md-6">
-									<div class="mb-3">
-										<label class="form-label">Institution Name <span class="text-danger"> *</span></label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-6">
-									<div class="mb-3">
-										<label class="form-label">Course <span class="text-danger"> *</span></label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-6">
-									<div class="mb-3">
-										<label class="form-label">Start Date <span class="text-danger"> *</span></label>
-										<div class="input-icon-end position-relative">
-											<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
-											<span class="input-icon-addon">
-												<i class="ti ti-calendar text-gray-7"></i>
-											</span>
-										</div>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<div class="mb-3">
-										<label class="form-label">End Date <span class="text-danger"> *</span></label>
-										<div class="input-icon-end position-relative">
-											<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
-											<span class="input-icon-addon">
-												<i class="ti ti-calendar text-gray-7"></i>
-											</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="modal-footer">
-							<button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
-							<button type="submit" class="btn btn-primary">Save</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!-- /Add Education -->
+
+	<!-- Add Education -->
+<div class="modal fade" id="add_education">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Education</h4>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+            <div class="modal-body pb-0">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Institution Name <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtInstitution" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Course <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtCourse" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Start Date</label>
+                            <asp:TextBox ID="txtEduStart" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">End Date</label>
+                            <asp:TextBox ID="txtEduEnd" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+                <asp:Button ID="btnSaveEducation" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnSaveEducation_Click" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Add Education -->
 
 		<!-- Add Experience -->
-		<div class="modal fade" id="edit_experience">
-			<div class="modal-dialog modal-dialog-centered modal-lg">
-				<div class="modal-content">
-					<div class="modal-header">
-						<h4 class="modal-title">Company Information</h4>
-						<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
-							<i class="ti ti-x"></i>
-						</button>
-					</div>
-					<div >
-						<div class="modal-body pb-0">
-							<div class="row">
-								<div class="col-md-6">
-									<div class="mb-3">
-										<label class="form-label">Previous Company Name <span class="text-danger"> *</span></label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-6">
-									<div class="mb-3">
-										<label class="form-label">Designation <span class="text-danger"> *</span></label>
-										<input type="text" class="form-control">
-									</div>									
-								</div>
-								<div class="col-md-6">
-									<div class="mb-3">
-										<label class="form-label">Start Date <span class="text-danger"> *</span></label>
-										<div class="input-icon-end position-relative">
-											<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
-											<span class="input-icon-addon">
-												<i class="ti ti-calendar text-gray-7"></i>
-											</span>
-										</div>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<div class="mb-3">
-										<label class="form-label">End Date <span class="text-danger"> *</span></label>
-										<div class="input-icon-end position-relative">
-											<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
-											<span class="input-icon-addon">
-												<i class="ti ti-calendar text-gray-7"></i>
-											</span>
-										</div>
-									</div>
-								</div>
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-check-label d-flex align-items-center mt-0">
-											<input class="form-check-input mt-0 me-2" type="checkbox" checked="">
-											<span class="text-dark">Check if you working present</span>
-										</label>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="modal-footer">
-							<button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
-							<button type="submit" class="btn btn-primary">Save</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!-- /Add Experience -->
+<div class="modal fade" id="add_experience">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Experience</h4>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+            <div class="modal-body pb-0">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Previous Company Name <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtExpCompany" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Designation <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtExpDesignation" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Start Date <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtExpFrom" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">End Date <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtExpTo" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+                <asp:Button ID="btnSaveExperience" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnSaveExperience_Click" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Add Experience -->
+
+<!-- Edit Bank -->
+<div class="modal fade" id="edit_bank">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Bank Details</h4>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+            <div class="modal-body pb-0">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Bank Id</label>
+                            <asp:TextBox ID="txtEditBankId" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Bank Name <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditBankName" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Bank account No <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditAccountNo" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">IFSC Code <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditIfsc" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Branch <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditBranch" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+                <asp:Button ID="btnUpdateBank" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnUpdateBank_Click" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Edit Bank -->
+
+<!-- Edit Family -->
+<div class="modal fade" id="edit_family">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Family Member</h4>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+            <div class="modal-body pb-0">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Family Id</label>
+                            <asp:TextBox ID="txtEditFamId" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Name <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditFamName" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Relationship <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditFamRelation" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Phone <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditFamPhone" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Date of Birth <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditFamDob" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+                <asp:Button ID="btnUpdateFamily" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnUpdateFamily_Click" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Edit Family -->
+
+<!-- Edit Education -->
+<div class="modal fade" id="edit_education">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Education</h4>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+            <div class="modal-body pb-0">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Education Id</label>
+                            <asp:TextBox ID="txtEditEduId" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Institution Name <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditInstitution" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Course <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditCourse" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Start Date</label>
+                            <asp:TextBox ID="txtEditEduStart" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">End Date</label>
+                            <asp:TextBox ID="txtEditEduEnd" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+                <asp:Button ID="btnUpdateEducation" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnUpdateEducation_Click" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Edit Education -->
+
+<!-- Edit Experience -->
+<div class="modal fade" id="edit_experience">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Experience</h4>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+            <div class="modal-body pb-0">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Experience Id</label>
+                            <asp:TextBox ID="txtEditExpId" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Previous Company Name <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditExpCompany" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Designation <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditExpDesignation" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Start Date <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditExpFrom" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">End Date <span class="text-danger"> *</span></label>
+                            <asp:TextBox ID="txtEditExpTo" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+                <asp:Button ID="btnUpdateExperience" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnUpdateExperience_Click" />
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Edit Experience -->
 
 		<!-- Add Employee Success -->
 		<div class="modal fade" id="success_modal" role="dialog">

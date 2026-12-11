@@ -1035,13 +1035,13 @@
                                                     </div>
                                                 </div>
                                                 <div class="card-body">
-                                                    <a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
+                                                    <a href="EmployeeDetails.aspx" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
                                                         <i class="ti ti-user-circle me-1"></i>My Profile
                                                     </a>
 
-                                                    <a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
+                                                    <%--<a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
                                                         <i class="ti ti-question-mark me-1"></i>Knowledge Base
-                                                    </a>
+                                                    </a>--%>
                                                 </div>
                                                 <div class="dropdown-item d-inline-flex align-items-center p-0 py-2">
                                                     <asp:LinkButton ID="btnLogoutHeader" runat="server" CssClass="btn text-danger w-100 text-start" OnClick="btnLogout_Click" CausesValidation="false">
@@ -1162,8 +1162,8 @@
                                         <span class="menu-arrow"></span>
                                     </a>
                                     <ul>
-                                        <li><a href="javascript:void(0);">Admin Dashboard</a></li>
-                                        <li><a href="javascript:void(0);">Organisation List</a></li>
+                                        <li><a href="AdminDash.aspx">Admin Dashboard</a></li>
+                                        <%--<li><a href="javascript:void(0);">Organisation List</a></li>--%>
                                     </ul>
                                 </li>
                                 <li class="submenu">
@@ -1355,7 +1355,7 @@
                                         <span class="menu-arrow"></span>
                                     </a>
                                     <ul>
-                                        <li><a href="javascript:void(0);">Knowledge Base</a></li>
+                                        <li><%--<a href="javascript:void(0);">Knowledge Base</a>--%></li>
                                         <li><a href="javascript:void(0);">Activities</a></li>
                                     </ul>
                                 </li>

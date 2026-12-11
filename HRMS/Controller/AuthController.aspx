@@ -36,6 +36,32 @@
     <!-- Main CSS -->
     <link rel="stylesheet" href="assets/css/style.css" />
 
+
+    <style>
+    /* Sign In Button */
+    .btn-primary {
+        background-color: #0d6efd !important;
+        border-color: #0d6efd !important;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-primary:active {
+        background-color: #0b5ed7 !important;
+        border-color: #0a58ca !important;
+    }
+
+    /* Forgot Password & Create Account Links */
+    .link-danger,
+    .hover-a {
+        color: #0d6efd !important;
+    }
+    .link-danger:hover,
+    .hover-a:hover {
+        color: #0a58ca !important;
+    }
+</style>
+
+
 </head>
 
 <body class="bg-white">
@@ -57,7 +83,7 @@
                         <!-- Left Side Background -->
                         <div class="col-lg-5">
 
-                            <div class="login-background position-relative d-lg-flex align-items-center justify-content-center d-none flex-wrap vh-100">
+                            <%--<div class="login-background position-relative d-lg-flex align-items-center justify-content-center d-none flex-wrap vh-100">
 
                                 <div class="bg-overlay-img">
                                     <img src="assets/img/bg/bg-01.png" class="bg-1" alt="Img" />
@@ -88,7 +114,7 @@
 
                                     </div>
                                 </div>
-                            </div>
+                            </div>--%>
                         </div>
 
                         <!-- Right Side Login Form -->
@@ -102,7 +128,7 @@
 
                                         <!-- Logo -->
                                         <div class="mx-auto mb-5 text-center">
-                                            <img src="assets/img/logo.svg" class="img-fluid" alt="Logo" />
+                                            <img src="assets/img/MasstechLogo.png" class="img-fluid" alt="Logo" style="height: 60px"/>
                                         </div>
 
                                         <div>
@@ -218,7 +244,7 @@
                                                 <div class="d-flex align-items-center justify-content-center flex-wrap">
 
                                                     <!-- Facebook -->
-                                                    <div class="text-center me-2 flex-fill">
+                                                   <%-- <div class="text-center me-2 flex-fill">
 
                                                         <asp:LinkButton
                                                             ID="btnFacebookLogin"
@@ -232,7 +258,7 @@
 
                                                         </asp:LinkButton>
 
-                                                    </div>
+                                                    </div>--%>
 
                                                     <!-- Google -->
                                                     <div class="text-center me-2 flex-fill">
@@ -253,18 +279,15 @@
                                                     </div>
 
                                                     <!-- Apple -->
-                                                    <div class="text-center flex-fill">
+<%--                                                    <div class="text-center flex-fill">
 
                                                         <a href="javascript:void(0);"
-                                                           class="bg-dark br-10 p-2 btn btn-dark d-flex align-items-center justify-content-center">
-
+                                                           class="bg-dark br-10 p-2 btn btn-dark d-flex align-items-center justify-content-center
                                                             <img class="img-fluid m-1"
                                                                  src="assets/img/icons/apple-logo.svg"
                                                                  alt="Apple" />
-
                                                         </a>
-
-                                                    </div>
+                                                    </div>--%>
 
                                                 </div>
                                             </div>
@@ -274,7 +297,7 @@
                                         <!-- Copyright -->
                                         <div class="mt-5 pb-4 text-center">
                                             <p class="mb-0 text-gray-9">
-                                                Copyright &copy; 2024 - Smarthr
+                                                Copyright &copy; 2024 - HRMS
                                             </p>
                                         </div>
 

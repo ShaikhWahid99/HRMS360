@@ -84,7 +84,7 @@ namespace HRMS.Controller.Admin
 
 
 
-        private string SaveTrainerImage(FileUpload upload)
+        private string SaveTrainerImage(System.Web.UI.WebControls.FileUpload upload)
         {
             string folderPath = Server.MapPath("~/Uploads/Trainers/");
 

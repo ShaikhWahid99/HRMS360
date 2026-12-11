@@ -157,6 +157,7 @@ namespace HRMS.Controller.Admin
                 service.AddEmployee(u);
                 Response.Redirect("EmployeeGrid.aspx?msg=added", false);
                 Context.ApplicationInstance.CompleteRequest();
+                Context.ApplicationInstance.CompleteRequest();
             }
             catch (SqlException ex)
             {
@@ -165,39 +166,38 @@ namespace HRMS.Controller.Admin
         }
 
         // ---------- Delete employee ----------
-        protected void btnDelete_Click(object sender, EventArgs e)
-        {
-            if (hfDeleteId.Value == "")
-            {
-                ShowMessage("Invalid employee selected.", false);
-                return;
-            }
+        //protected void btnDelete_Click(object sender, EventArgs e)
+        //{
+        //    if (hfDeleteId.Value == "")
+        //    {
+        //        ShowMessage("Invalid employee selected.", false);
+        //        return;
+        //    }
 
-            try
-            {
-                service.DeleteEmployee(Convert.ToInt32(hfDeleteId.Value));
-                BindEmployees();
-                ShowMessage("Employee deleted successfully.", true);
-            }
-            catch (SqlException ex)
-            {
-                if (ex.Number == 547)
-                {
-                    ShowMessage("This employee is referenced by other records (attendance, leave, etc.), so it cannot be deleted. Mark the employee Inactive instead.", false);
-                }
-                else
-                {
-                    ShowMessage("Unable to delete employee.", false);
-                }
-            }
-        }
+        //    try
+        //    {
+        //        service.DeleteEmployee(Convert.ToInt32(hfDeleteId.Value));
+        //        BindEmployees();
+        //        ShowMessage("Employee deleted successfully.", true);
+        //    }
+        //    catch (SqlException ex)
+        //    {
+        //        if (ex.Number == 547)
+        //        {
+        //            ShowMessage("This employee is referenced by other records (attendance, leave, etc.), so it cannot be deleted. Mark the employee Inactive instead.", false);
+        //        }
+        //        else
+        //        {
+        //            ShowMessage("Unable to delete employee.", false);
+        //        }
+        //    }
+        //}
 
         private void ShowAddError(string message)
         {
             lblAddMessage.Text = message;
             lblAddMessage.Visible = true;
 
-            // open the Add modal again so the message is visible
             ClientScript.RegisterStartupScript(GetType(), "ReopenAddModal",
                 "window.addEventListener('load', function () { new bootstrap.Modal(document.getElementById('add_employee')).show(); });",
                 true);
