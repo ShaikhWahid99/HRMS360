@@ -46,10 +46,10 @@
 
                         <div class="header-left">
                             <a href="#" class="logo">
-                                <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="pic">
+                                <img src="<%= ResolveUrl("~/Controller/assets/img/logo.svg") %>" alt="pic">
                             </a>
                             <a href="#" class="dark-logo">
-                                <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
+                                <img src="<%= ResolveUrl("~/Controller/assets/img/logo.svg") %>" alt="Logo">
                             </a>
                         </div>
 
@@ -1079,13 +1079,13 @@
                     <!-- Logo -->
                     <div class="sidebar-logo">
                         <a href="javascript:void(0);" class="logo logo-normal">
-                            <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Pic">
+                            <img src="<%= ResolveUrl("~/Controller/assets/img/logo.svg") %>" alt="Pic">
                         </a>
                         <a href="javascript:void(0);" class="logo-small">
-                            <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
+                            <img src="<%= ResolveUrl("~/Controller/assets/img/logo.svg") %>" alt="Logo">
                         </a>
                         <a href="javascript:void(0);" class="dark-logo">
-                            <img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
+                            <img src="<%= ResolveUrl("~/Controller/assets/img/logo.svg") %>" alt="Logo">
                         </a>
                     </div>
                     <!-- /Logo -->
@@ -1163,7 +1163,7 @@
                                     </a>
                                     <ul>
                                         <li><a href="AdminDash.aspx">Admin Dashboard</a></li>
-                                        <%--<li><a href="javascript:void(0);">Organisation List</a></li>--%>
+                                        <li><a href="OrganisationList.aspx">Organisation List</a></li>
                                     </ul>
                                 </li>
                                 <li class="submenu">

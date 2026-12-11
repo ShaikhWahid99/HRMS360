@@ -101,6 +101,7 @@
     <Content Include="Controller\Admin\EmpList.aspx" />
     <Content Include="Controller\Admin\EmployeeDetails.aspx" />
     <Content Include="Controller\Admin\EmployeeGrid.aspx" />
+    <Content Include="Controller\Admin\OrganisationList.aspx" />
     <Content Include="Controller\Admin\Role.aspx" />
     <Content Include="Controller\Admin\DepartmentLeaveDetailsA.aspx" />
     <Content Include="Controller\Admin\EarningTypeA.aspx" />
@@ -2068,6 +2069,7 @@
     <Content Include="Controller\Employee\EmployeeDash.aspx" />
     <Content Include="Controller\Manager\ManagerDash.aspx" />
     <Content Include="Controller\Admin\TaskList.aspx" />
+    <Content Include="Controller\Manager\ManagerProfile.aspx" />
     <Content Include="Employeeimages\employee_1.jpg" />
     <Content Include="Employeeimages\employee_2.jpg" />
     <Content Include="Employeeimages\employee_3.jpg" />
@@ -2220,6 +2222,13 @@
     </Compile>
     <Compile Include="Controller\Admin\EmployeeGrid.aspx.designer.cs">
       <DependentUpon>EmployeeGrid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\OrganisationList.aspx.cs">
+      <DependentUpon>OrganisationList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\OrganisationList.aspx.designer.cs">
+      <DependentUpon>OrganisationList.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Admin\Role.aspx.cs">
       <DependentUpon>Role.aspx</DependentUpon>
@@ -2508,6 +2517,13 @@
     <Compile Include="Controller\Admin\TaskList.aspx.designer.cs">
       <DependentUpon>TaskList.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Manager\ManagerProfile.aspx.cs">
+      <DependentUpon>ManagerProfile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Manager\ManagerProfile.aspx.designer.cs">
+      <DependentUpon>ManagerProfile.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\User.Master.cs">
       <DependentUpon>User.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2541,6 +2557,7 @@
     <Compile Include="Interface\IDesignationService.cs" />
     <Compile Include="Interface\IEmployeeDetailService.cs" />
     <Compile Include="Interface\IEmployeeService.cs" />
+    <Compile Include="Interface\IOrganizationService.cs" />
     <Compile Include="Interface\IProjectService.cs" />
     <Compile Include="Interface\IRoleService.cs" />
     <Compile Include="Interface\ITaskBoardService.cs" />
@@ -2611,6 +2628,7 @@
     <Compile Include="Services\DesignationService.cs" />
     <Compile Include="Services\EmployeeDetailService.cs" />
     <Compile Include="Services\EmployeeService.cs" />
+    <Compile Include="Services\OrganizationService.cs" />
     <Compile Include="Services\ProjectService.cs" />
     <Compile Include="Services\RoleService.cs" />
     <Compile Include="Services\TaskBoardService.cs" />

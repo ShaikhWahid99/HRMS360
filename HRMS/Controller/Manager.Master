@@ -6,7 +6,7 @@
 <head runat="server">
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>	    <asp:ContentPlaceHolder ID="head" runat="server">	Our Admin
+	<title>	    <asp:ContentPlaceHolder ID="head" runat="server">	Our Manager
 </asp:ContentPlaceHolder></title>
 
 	<!-- Template CSS -->
@@ -1031,19 +1031,19 @@
 										<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="img">
 									</span>
 									<div>
-										<h5 class="mb-0">Admin</h5>
+										<h5 class="mb-0">Manager</h5>
 										<p class="fs-12 fw-medium mb-0"></p>
 									</div>
 								</div>
 							</div>
 							<div class="card-body">
-								<a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
+								<a href="ManagerProfile.aspx" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
 									<i class="ti ti-user-circle me-1"></i>My Profile
 								</a>
 								
-								<a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
+								<%--<a href="javascript:void(0);" class="dropdown-item d-inline-flex align-items-center p-0 py-2">
 									<i class="ti ti-question-mark me-1"></i>Knowledge Base
-								</a>
+								</a>--%>
 							</div>
 							<%--<div class="dropdown-item d-inline-flex align-items-center p-0 py-2">
 								<button type="button" class="btn btn text-danger">
@@ -1273,26 +1273,35 @@
 	<!-- JavaScript: jQuery must load before Bootstrap and template plugins. -->
 
 	<!-- JavaScript: load jQuery once, then Bootstrap, plugins, and template scripts. -->
-	<script src="<%= ResolveUrl("~/Controller/assets/js/jquery-3.7.1.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/bootstrap.bundle.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/theme-script.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/feather.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/jquery.slimscroll.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/apexchart/apexcharts.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/apexchart/chart-data.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/chartjs/chart.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/chartjs/chart-data.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/moment.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/bootstrap-datetimepicker.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/daterangepicker/daterangepicker.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/summernote/summernote-lite.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/select2/js/select2.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/plugins/simonwep/pickr/pickr.es5.min.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/todo.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/theme-colorpicker.js") %>"></script>
-	<script src="<%= ResolveUrl("~/Controller/assets/js/script.js") %>"></script>
-	<script src="https://cdn.datatables.net/2.2.1/js/dataTables.min.js"></script>
+	 <!-- 1. Core Library (Must be first) -->
+         <script src="<%= ResolveUrl("~/Controller/assets/js/jquery-3.7.1.min.js") %>"></script>
+
+         <!-- 2. Bootstrap & Theme Core -->
+         <script src="<%= ResolveUrl("~/Controller/assets/js/bootstrap.bundle.min.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/js/theme-script.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/js/feather.min.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/js/jquery.slimscroll.min.js") %>"></script>
+
+         <!-- 3. Third-Party Plugins (Require jQuery) -->
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/theia-sticky-sidebar/ResizeSensor.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/theia-sticky-sidebar/theia-sticky-sidebar.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/apexchart/apexcharts.min.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/apexchart/chart-data.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/chartjs/chart.min.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/chartjs/chart-data.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/js/moment.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/js/bootstrap-datetimepicker.min.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/daterangepicker/daterangepicker.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/summernote/summernote-lite.min.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/select2/js/select2.min.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/plugins/simonwep/pickr/pickr.es5.min.js") %>"></script>
+         <script src="https://cdn.datatables.net/2.2.1/js/dataTables.min.js"></script>
+
+         <!-- 4. Custom Template Scripts (Must be last, loaded once) -->
+         <script src="<%= ResolveUrl("~/Controller/assets/js/todo.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/js/theme-colorpicker.js") %>"></script>
+         <script src="<%= ResolveUrl("~/Controller/assets/js/script.js") %>"></script>
 
  </form>
 </body>

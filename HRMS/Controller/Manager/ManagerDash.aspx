@@ -1089,7 +1089,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-xl-4 d-flex">
+					<%--<div class="col-xl-4 d-flex">
 						<div class="card flex-fill">
 							<div class="card-header">
 								<div class="d-flex align-items-center justify-content-between flex-wrap">
@@ -1230,7 +1230,7 @@
 								</div>
 							</div>
 						</div>
-					</div>
+					</div>--%>
 				</div>
 
 			<div class="footer d-sm-flex align-items-center justify-content-between border-top bg-white p-3">
