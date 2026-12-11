@@ -3,16 +3,17 @@ using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using HRMS.Interface;
 
 namespace HRMS.Services
 {
-    public class Events
+    public class Events :IEvents
     {
         SqlConnection con = new SqlConnection(
             ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString
         );
 
-        // Get All Events
+      
         public DataTable GetAllEvents()
         {
             SqlCommand cmd = new SqlCommand("sp_GetAllEvents", con);
@@ -26,7 +27,7 @@ namespace HRMS.Services
             return dt;
         }
 
-        // Add Event
+       
         public int AddEvent(string title, DateTime date)
         {
             SqlCommand cmd = new SqlCommand("sp_AddEvent", con);

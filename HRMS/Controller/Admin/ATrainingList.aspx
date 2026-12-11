@@ -3,7 +3,7 @@
     MasterPageFile="~/Controller/Admin.Master"
     AutoEventWireup="true"
     CodeBehind="ATrainingList.aspx.cs"
-    Inherits="HRMS.Controller.ATrainingList" %>
+    Inherits="HRMS.Controller.Admin.ATrainingList" %>
 <asp:Content ID="Content1"
     ContentPlaceHolderID="head"
     runat="server">
@@ -52,7 +52,7 @@
         }
 
         .btn-orange {
-            background: #f36b21;
+            background: #df5b16;
             color: white;
             padding: 11px 18px;
             border: none;
@@ -62,7 +62,7 @@
         }
 
         .btn-orange:hover {
-            background: #df5b16;
+            background: #e8e8e8;
             color: white;
         }
 
@@ -82,13 +82,29 @@
             font-weight: bold;
         }
 
-        .edit-link {
+/*        .edit-link {
             color: #1684c7;
         }
 
         .delete-link {
             color: #dc3545;
-        }
+        }*/
+
+
+       .action-icon {
+    color: #202c2c;
+    margin-right: 12px;
+    font-size: 18px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.action-icon:hover {
+    color: #f36b21;
+}
 
         .search-box {
             width: 210px;
@@ -220,18 +236,26 @@
 
                                 <ItemTemplate>
 
-                                    <a class="action-link edit-link"
+                                   <%-- <a class="action-link edit-link"
                                        href='AddTraining.aspx?id=<%# Eval("TrainingId") %>'>
                                         Edit
-                                    </a>
+                                    </a>--%>
+                                    <asp:HyperLink ID="lnkEdit"
+                                        runat="server"
+                                        NavigateUrl='<%# "EditeTraining.aspx?id=" + Eval("TrainingId") %>'
+                                        CssClass="action-icon">
 
+    <i class="ti ti-edit"></i>
+
+                                    </asp:HyperLink>
                                     <asp:LinkButton ID="btnDelete"
                                         runat="server"
                                         Text="Delete"
-                                        CssClass="action-link delete-link"
+                                        CssClass="action-icon"
                                         CommandName="DeleteTraining"
                                         CommandArgument='<%# Eval("TrainingId") %>'
                                         OnClientClick="return confirm('Are you sure you want to delete this training?');">
+                                         <i class="ti ti-trash"></i>
                                     </asp:LinkButton>
 
                                 </ItemTemplate>

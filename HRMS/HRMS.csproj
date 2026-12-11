@@ -96,10 +96,13 @@
     <Content Include="Controller\Admin\AddLeaveTypeA.aspx" />
     <Content Include="Controller\Admin\AddPromotion.aspx" />
     <Content Include="Controller\Admin\AddResignation.aspx" />
+    <Content Include="Controller\Admin\ADocumentList.aspx" />
     <Content Include="Controller\Admin\Department.aspx" />
     <Content Include="Controller\Admin\Designation.aspx" />
+    <Content Include="Controller\Admin\EditeTraining.aspx" />
     <Content Include="Controller\Admin\EmpList.aspx" />
     <Content Include="Controller\Admin\EmployeeDetails.aspx" />
+    <Content Include="Controller\Admin\EmployeeDocNameList.aspx" />
     <Content Include="Controller\Admin\EmployeeGrid.aspx" />
     <Content Include="Controller\Admin\Role.aspx" />
     <Content Include="Controller\Admin\DepartmentLeaveDetailsA.aspx" />
@@ -124,8 +127,9 @@
     <Content Include="Controller\Admin\EditEmployeeDocName.aspx" />
     <Content Include="Controller\Admin\EditeTrainer.aspx" />
     <Content Include="Controller\Admin\EditeTrainerType.aspx" />
-    <Content Include="Controller\Admin\EmployeeDocNameList.aspx" />
     <Content Include="Controller\Employee\EMEvent.aspx" />
+    <Content Include="Controller\Employee\EmployeeFileList.aspx" />
+    <Content Include="Controller\Employee\EmployeeFileUpload.aspx" />
     <Content Include="Controller\Manager\AdminTimesheetM.aspx" />
     <Content Include="Controller\Employee\ApplyLeave.aspx" />
     <Content Include="Controller\Admin\AdminEventList.aspx" />
@@ -2120,7 +2124,7 @@
     </Compile>
     <Compile Include="Controller\Admin\AddLeaveTypeA.aspx.designer.cs">
       <DependentUpon>AddLeaveTypeA.aspx</DependentUpon>
-      </Compile>
+    </Compile>
     <Compile Include="Controller\Admin\AddAdminDocName.aspx.cs">
       <DependentUpon>AddAdminDocName.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2184,6 +2188,13 @@
     <Compile Include="Controller\Admin\AdminDash.aspx.designer.cs">
       <DependentUpon>AdminDash.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Admin\ADocumentList.aspx.cs">
+      <DependentUpon>ADocumentList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\ADocumentList.aspx.designer.cs">
+      <DependentUpon>ADocumentList.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Admin\Department.aspx.cs">
       <DependentUpon>Department.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2198,6 +2209,13 @@
     <Compile Include="Controller\Admin\Designation.aspx.designer.cs">
       <DependentUpon>Designation.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Admin\EditeTraining.aspx.cs">
+      <DependentUpon>EditeTraining.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\EditeTraining.aspx.designer.cs">
+      <DependentUpon>EditeTraining.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Admin\EmpList.aspx.cs">
       <DependentUpon>EmpList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2211,6 +2229,13 @@
     </Compile>
     <Compile Include="Controller\Admin\EmployeeDetails.aspx.designer.cs">
       <DependentUpon>EmployeeDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Admin\EmployeeDocNameList.aspx.cs">
+      <DependentUpon>EmployeeDocNameList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Admin\EmployeeDocNameList.aspx.designer.cs">
+      <DependentUpon>EmployeeDocNameList.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Admin\EmployeeGrid.aspx.cs">
       <DependentUpon>EmployeeGrid.aspx</DependentUpon>
@@ -2295,14 +2320,14 @@
     </Compile>
     <Compile Include="Controller\Admin\TaskForm.aspx.designer.cs">
       <DependentUpon>TaskForm.aspx</DependentUpon>
-      </Compile>
+    </Compile>
     <Compile Include="Controller\Admin\Termination.aspx.cs">
       <DependentUpon>Termination.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\Admin\Termination.aspx.designer.cs">
       <DependentUpon>Termination.aspx</DependentUpon>
-       </Compile>
+    </Compile>
     <Compile Include="Controller\Admin\AFileUpload.aspx.cs">
       <DependentUpon>AFileUpload.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2338,19 +2363,26 @@
     <Compile Include="Controller\Admin\EditeTrainerType.aspx.designer.cs">
       <DependentUpon>EditeTrainerType.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Controller\Admin\EmployeeDocNameList.aspx.cs">
-      <DependentUpon>EmployeeDocNameList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Controller\Admin\EmployeeDocNameList.aspx.designer.cs">
-      <DependentUpon>EmployeeDocNameList.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Controller\Employee\EMEvent.aspx.cs">
       <DependentUpon>EMEvent.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\Employee\EMEvent.aspx.designer.cs">
       <DependentUpon>EMEvent.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeFileList.aspx.cs">
+      <DependentUpon>EmployeeFileList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeFileList.aspx.designer.cs">
+      <DependentUpon>EmployeeFileList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeFileUpload.aspx.cs">
+      <DependentUpon>EmployeeFileUpload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Employee\EmployeeFileUpload.aspx.designer.cs">
+      <DependentUpon>EmployeeFileUpload.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\Manager\AdminTimesheetM.aspx.cs">
       <DependentUpon>AdminTimesheetM.aspx</DependentUpon>
@@ -2527,14 +2559,23 @@
     <Compile Include="Controller\Employee\ViewMyLeaveRequest.aspx.designer.cs">
       <DependentUpon>ViewMyLeaveRequest.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Interface\IAdminDocNameService.cs" />
+    <Compile Include="Interface\IAEventService.cs" />
+    <Compile Include="Interface\IATrainerService.cs" />
     <Compile Include="Interface\IAuthService.cs" />
     <Compile Include="Interface\IDepartmentService.cs" />
     <Compile Include="Interface\IDesignationService.cs" />
+    <Compile Include="Interface\IEFileUploadService.cs" />
+    <Compile Include="Interface\IEmployeeDocNameService.cs" />
     <Compile Include="Interface\IEmployeeService.cs" />
+    <Compile Include="Interface\IEvents.cs" />
+    <Compile Include="Interface\IFileUploadService.cs" />
     <Compile Include="Interface\IProjectService.cs" />
     <Compile Include="Interface\IRoleService.cs" />
     <Compile Include="Interface\ITaskBoardService.cs" />
     <Compile Include="Interface\ITaskService.cs" />
+    <Compile Include="Interface\ITrainingService.cs" />
+    <Compile Include="Interface\ITrainingTypeService.cs" />
     <Compile Include="Models\Activitys.cs" />
     <Compile Include="Models\AddAdminDocName.cs" />
     <Compile Include="Models\AddEmployeeDocName.cs" />
@@ -2552,6 +2593,7 @@
     <Compile Include="Models\Earning.cs" />
     <Compile Include="Models\EarningType.cs" />
     <Compile Include="Models\EducationDetails.cs" />
+    <Compile Include="Models\EFileUpload.cs" />
     <Compile Include="Models\EmployeeBankDetails.cs" />
     <Compile Include="Models\EmployeeDeductions.cs" />
     <Compile Include="Models\EmployeeEarnings.cs" />
@@ -2559,12 +2601,9 @@
     <Compile Include="Models\EmployeePerformance.cs" />
     <Compile Include="Models\EmployeeSalaries.cs" />
     <Compile Include="Models\EventModel.cs" />
-    <Compile Include="Models\EventType.cs" />
-    <Compile Include="Models\FileUpload.cs" />
     <Compile Include="Models\FileUploadViewModel.cs" />
     <Compile Include="Models\EmployeeDocName.cs" />
     <Compile Include="Models\EventModel.cs" />
-    <Compile Include="Models\EventType.cs" />
     <Compile Include="Models\FileUploadModel.cs" />
     <Compile Include="Models\LeaveBalance.cs" />
     <Compile Include="Models\LeaveRequest.cs" />
@@ -2581,7 +2620,6 @@
     <Compile Include="Models\TaskBoards.cs" />
     <Compile Include="Models\Tasks.cs" />
     <Compile Include="Models\Timesheet.cs" />
-    <Compile Include="Models\Trainer.cs" />
     <Compile Include="Models\Trainers.cs" />
     <Compile Include="Models\Training.cs" />
     <Compile Include="Models\TrainingType.cs" />
@@ -2594,6 +2632,7 @@
     <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\DepartmentService.cs" />
     <Compile Include="Services\DesignationService.cs" />
+    <Compile Include="Services\EFileUploadService.cs" />
     <Compile Include="Services\EmployeeService.cs" />
     <Compile Include="Services\ProjectService.cs" />
     <Compile Include="Services\RoleService.cs" />

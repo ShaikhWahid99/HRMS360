@@ -3,10 +3,11 @@ using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using HRMS.Interface;
 
 namespace HRMS.Services
 {
-    public class AEventService
+    public class AEventService: IAEventService
     {
         string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
         SqlConnection conn = new SqlConnection(

@@ -5,10 +5,11 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using HRMS.Interface;
 
 namespace HRMS.Services
 {
-    public class ATrainerService
+    public class ATrainerService: IATrainerService
     {
         private readonly string cs =
             ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;

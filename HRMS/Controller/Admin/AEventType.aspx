@@ -68,8 +68,8 @@
 
         
         .event-color {
-            width: 38px;
-            height: 38px;
+            width: 30px;
+            height: 30px;
             padding: 0;
             border: none;
             cursor: pointer;
@@ -126,8 +126,8 @@
       
 
         .color-box {
-            width: 38px !important;
-            height: 38px !important;
+            width: 28px !important;
+            height: 28px !important;
             display: inline-block;
             border-radius: 6px;
             vertical-align: middle;

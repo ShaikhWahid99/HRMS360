@@ -79,13 +79,20 @@
             font-weight: bold;
         }
 
-        .edit-link {
-            color: #1684c7;
-        }
+             .action-icon {
+    color: #202c2c;
+    margin-right: 12px;
+    font-size: 18px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
 
-        .delete-link {
-            color: #dc3545;
-        }
+.action-icon:hover {
+    color: #f36b21;
+}
 
         .table-responsive {
             overflow-x: auto;
@@ -166,21 +173,23 @@
 
                                     <asp:LinkButton ID="btnEdit"
                                         runat="server"
-                                        Text="✎"
+                                       
                                         ToolTip="Edit"
-                                        CssClass="action-link edit-link"
+                                        CssClass="action-icon"
                                         CommandName="EditDocument"
                                         CommandArgument='<%# Eval("Id") %>'>
+                                         <i class="ti ti-edit"></i>
                                     </asp:LinkButton>
 
                                     <asp:LinkButton ID="btnDelete"
                                         runat="server"
                                         Text="♜"
                                         ToolTip="Delete"
-                                        CssClass="action-link delete-link"
+                                        CssClass="action-icon"
                                         CommandName="DeleteDocument"
                                         CommandArgument='<%# Eval("Id") %>'
                                         OnClientClick="return confirm('Are you sure you want to delete this document?');">
+                                         <i class="ti ti-trash"></i>
                                     </asp:LinkButton>
 
                                 </ItemTemplate>

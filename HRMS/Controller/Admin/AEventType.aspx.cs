@@ -11,8 +11,7 @@ namespace HRMS.Controller
     {
         AEventService service = new AEventService();
 
-        // PAGE LOAD
-
+       
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -21,8 +20,7 @@ namespace HRMS.Controller
             }
         }
 
-        // FETCH EVENT TYPES
-
+       
         private void LoadEventTypes()
         {
             DataTable dt = service.GetEventTypes();
@@ -57,7 +55,7 @@ namespace HRMS.Controller
             }
         }
 
-        // DELETE EVENT TYPE
+       
 
         protected void gvEventTypes_RowDeleting(
             object sender, GridViewDeleteEventArgs e)

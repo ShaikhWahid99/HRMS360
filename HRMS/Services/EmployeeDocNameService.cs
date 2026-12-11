@@ -4,10 +4,11 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Configuration;
 using HRMS.Models;
+using HRMS.Interface;
 
 namespace HRMS.Services
 {
-    public class EmployeeDocNameService
+    public class EmployeeDocNameService: IEmployeeDocNameService
     {
         string cs = ConfigurationManager.ConnectionStrings["DBconn"].ConnectionString;
 

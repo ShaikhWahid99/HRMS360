@@ -3,8 +3,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
+   
 
     <style>
 
@@ -18,7 +17,7 @@
         .calendar-card {
             background: white;
             border-radius: 10px;
-            padding: 20px;
+            padding: 18px;
             box-shadow: 0 2px 10px rgba(0,0,0,.05);
         }
 
@@ -72,7 +71,7 @@
             color: white;
         }
 
-        /* Calendar Table */
+     
 
         .calendar-table {
             width: 100%;
@@ -147,7 +146,7 @@
             border: 1px solid #ddd;
             border-left: 5px solid #c90000;
             border-radius: 7px;
-            padding: 18px;
+            padding:18px;
             margin-bottom: 18px;
             box-shadow: 0 2px 5px rgba(0,0,0,.08);
         }

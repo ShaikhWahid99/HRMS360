@@ -5,7 +5,7 @@
     Inherits="HRMS.Controller.AdminEventList" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-
+     
 <style>
     .event-page {
         padding: 25px;
@@ -142,9 +142,19 @@
         color: #26364a;
     }
 
-    .delete-btn {
-        color: #26364a;
-    }
+   .delete-btn {
+    color: #202c2c;
+    font-size: 18px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    color: #f36b21;
+}
 
     /* Footer */
 
@@ -414,28 +424,28 @@
 
                                 <asp:LinkButton ID="btnEdit"
                                     runat="server"
-                                    CssClass="action-btn edit-btn"
+                                    CssClass="action-btn"
                                     CommandName="EditEvent"
                                     CommandArgument='<%# Eval("Id") %>'
                                     CausesValidation="false"
                                     ToolTip="Edit">
 
-                                    <i class="fa fa-pencil"></i>
+                                  <i class="ti ti-edit"></i>
 
                                 </asp:LinkButton>
 
                                 <asp:LinkButton ID="btnDelete"
-                                    runat="server"
-                                    CssClass="action-btn delete-btn"
-                                    CommandName="DeleteEvent"
-                                    CommandArgument='<%# Eval("Id") %>'
-                                    CausesValidation="false"
-                                    ToolTip="Delete"
-                                    OnClientClick="return confirm('Are you sure you want to delete this event?');">
+    runat="server"
+    CommandName="DeleteEvent"
+    CommandArgument='<%# Eval("Id") %>'
+    CssClass="delete-btn"
+    ToolTip="Delete"
+    CausesValidation="false"
+    OnClientClick="return confirm('Are you sure you want to delete this event?');">
 
-                                    <i class="fa fa-trash"></i>
+    <i class="ti ti-trash"></i>
 
-                                </asp:LinkButton>
+</asp:LinkButton>
 
                             </ItemTemplate>
 

@@ -38,11 +38,20 @@
             color: white;
         }
 
-        .action-icon {
-            text-decoration: none;
-            margin-right: 12px;
-            font-size: 17px;
-        }
+              .action-icon {
+    color: #202c2c;
+    margin-right: 12px;
+    font-size: 18px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.action-icon:hover {
+    color: #f36b21;
+}
 
         .trainer-photo {
             width: 35px;
@@ -220,7 +229,7 @@
                                     <asp:HyperLink ID="lnkEdit"
                                         runat="server"
                                         NavigateUrl='<%# "EditeTrainer.aspx?id=" + Eval("TrainerId") %>'
-                                        CssClass="action-icon text-primary">
+                                        CssClass="action-icon">
 
                                         <i class="ti ti-edit"></i>
 
@@ -232,7 +241,7 @@
                                         runat="server"
                                         CommandName="DeleteTrainer"
                                         CommandArgument='<%# Eval("TrainerId") %>'
-                                        CssClass="action-icon text-danger"
+                                        CssClass="action-icon"
                                         CausesValidation="false"
                                         OnClientClick="return confirm('Are you sure you want to delete this trainer?');">
 
