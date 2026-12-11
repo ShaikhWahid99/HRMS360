@@ -1347,7 +1347,7 @@
 
                                 <li><a href="<%= ResolveUrl("~/Controller/Admin/promotion.aspx") %>"><span><i class="ti ti-speakerphone"></i>Promotion</span></a></li>
                                 <li><a href="<%= ResolveUrl("~/Controller/Admin/resignation.aspx") %>"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
-                                <li><a href="javascript:void(0);"><span><i class="ti ti-circle-x"></i>Termination</span></a></li>
+                                <li><a href="<%= ResolveUrl("~/Controller/Admin/Termination.aspx") %>"><i class="ti ti-user-x"></i><span>Termination</span></a></li>
 
                                 <li class="submenu">
                                     <a href="javascript:void(0);">
@@ -1361,23 +1361,29 @@
                                 </li>
 
 
-
                                 <li class="submenu">
                                     <a href="javascript:void(0);">
-                                        <span><i class="ti ti-cash"></i>Tickets</span>
+                                        <i class="ti ti-ticket"></i>
+                                        <span>Tickets</span>
                                         <span class="menu-arrow"></span>
                                     </a>
+
                                     <ul>
-                                        <li><a href="javascript:void(0);">Tickets</a></li>
-                                        <li><a href="javascript:void(0);">Ticket Details</a></li>
+                                        <li>
+                                            <a href="<%= ResolveUrl("~/Controller/Admin/AdminTickets.aspx") %>">Tickets
+            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="<%= ResolveUrl("~/Controller/Admin/AdminTicketsDetails.aspx") %>">Ticket Details
+            </a>
+                                        </li>
                                     </ul>
                                 </li>
-
-
-                                <li >
-                                    <asp:LinkButton ID="btnLogoutSidebar" runat="server" CssClass="btn text-danger w-100 text-start" OnClick="btnLogout_Click" CausesValidation="false">
-						 <i class="ti ti-power"></i> Logout
-                                    </asp:LinkButton>
+                                <li class="submenu">
+                                    <button type="submit" name="logoutAction" value="sidebar" formnovalidate class="btn text-danger w-100 text-start">
+                                        <i class="ti ti-power"></i>Logout
+                                    </button>
                                 </li>
 
                             </ul>
