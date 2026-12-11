@@ -47,6 +47,7 @@
         }
 
         .project-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+
         .project-table th {
             background: #f5f6fa;
             color: #555;
@@ -100,6 +101,35 @@
 
         .team-checkbox-list input { margin-right: 5px; }
 
+        /* Project team employee pictures */
+        .project-team {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-width: 150px;
+        }
+
+        .project-team-member {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .project-team-member img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+        }
+
+        .project-team-member span {
+            font-size: 12px;
+            color: #555;
+        }
+
         @media(max-width:768px) {
             .projects-page { padding: 12px; }
             .project-toolbar { align-items: stretch; }
@@ -133,19 +163,36 @@
             <button type="button" class="view-btn" onclick="showGridView()">
                 <i class="fa fa-th-large"></i>
             </button>
+            
+<div class="dropdown">
+    <button type="button" class="btn btn-orange dropdown-toggle"
+        data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="fa fa-download me-1"></i> Export
+    </button>
 
-            <div class="dropdown">
-                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
-                    data-bs-toggle="dropdown">
-                    <i class="fa fa-download me-1"></i> Export
-                </button>
-                <ul class="dropdown-menu">
-                    <li>
-                        <button type="button" class="dropdown-item"
-                            onclick="window.print()">Print</button>
-                    </li>
-                </ul>
-            </div>
+    <ul class="dropdown-menu">
+        <li>
+            <asp:LinkButton ID="btnExportPDF" runat="server"
+                CssClass="dropdown-item"
+                OnClick="btnExportPDF_Click"
+                CausesValidation="false">
+                <i class="fa fa-file-pdf me-2 text-danger"></i>
+                Export PDF
+            </asp:LinkButton>
+        </li>
+
+        <li>
+            <asp:LinkButton ID="btnExportExcel" runat="server"
+                CssClass="dropdown-item"
+                OnClick="btnExportExcel_Click"
+                CausesValidation="false">
+                <i class="fa fa-file-excel me-2 text-success"></i>
+                Export Excel
+            </asp:LinkButton>
+        </li>
+    </ul>
+</div>
+
 
             <asp:Button ID="btnAddProject" runat="server"
                 Text="+ Add Project"
@@ -212,7 +259,25 @@
                     <asp:BoundField DataField="ProjectID" HeaderText="Project ID" />
                     <asp:BoundField DataField="ProjectName" HeaderText="Project Name" />
                     <asp:BoundField DataField="Leader" HeaderText="Leader" />
-                    <asp:BoundField DataField="Team" HeaderText="Team" />
+
+                   <%-- Team members with employee photos --%>
+                    <asp:TemplateField HeaderText="Team">
+                        <ItemTemplate>
+                            <div class="project-team">
+                                <asp:Repeater ID="rptTeamMembers" runat="server"
+                                    DataSource='<%# Eval("TeamMembers") %>'>
+                                    <ItemTemplate>
+                                        <div class="project-team-member">
+                                            <img src='<%# ResolveUrl(Convert.ToString(Eval("ProfilePicture"))) %>'
+                                                alt="Employee" />
+                                            <span><%# Eval("FullName") %></span>
+                                        </div>
+                                    </ItemTemplate>
+                                </asp:Repeater>
+                            </div>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+
                     <asp:BoundField DataField="Deadline" HeaderText="Deadline"
                         DataFormatString="{0:dd-MM-yyyy}" />
 
@@ -266,7 +331,21 @@
                                     <p class="text-muted small"><%# Eval("Description") %></p>
                                     <p><strong>Project ID:</strong> <%# Eval("ProjectID") %></p>
                                     <p><strong>Leader:</strong> <%# Eval("Leader") %></p>
-                                    <p><strong>Team:</strong> <%# Eval("Team") %></p>
+
+                                    <p><strong>Team:</strong></p>
+                                    <div class="project-team mb-3">
+                                        <asp:Repeater ID="rptGridTeamMembers" runat="server"
+                                            DataSource='<%# Eval("TeamMembers") %>'>
+                                            <ItemTemplate>
+                                                <div class="project-team-member">
+                                                    <img src='<%# ResolveUrl(Convert.ToString(Eval("ProfilePicture"))) %>'
+                                                        alt="Employee" />
+                                                    <span><%# Eval("FullName") %></span>
+                                                </div>
+                                            </ItemTemplate>
+                                        </asp:Repeater>
+                                    </div>
+
                                     <p><strong>Deadline:</strong> <%# Eval("Deadline", "{0:dd-MM-yyyy}") %></p>
                                     <p><strong>Priority:</strong> <%# Eval("Priority") %></p>
                                     <p><strong>Status:</strong> <%# Eval("Status") %></p>

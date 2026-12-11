@@ -46,6 +46,41 @@ namespace HRMS.Services
             return members;
         }
 
+        // Get employee names and profile pictures
+        private List<ProjectTeamMember> GetTeamMembersWithPictures()
+        {
+            List<ProjectTeamMember> members = new List<ProjectTeamMember>();
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            using (SqlCommand cmd = new SqlCommand(
+                @"SELECT UserId,
+                         FirstName + ' ' + LastName AS FullName,
+                         ProfilePicture
+                  FROM [User]
+                  ORDER BY FirstName", con))
+            {
+                con.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    ProjectTeamMember member = new ProjectTeamMember();
+
+                    member.UserId = Convert.ToInt32(dr["UserId"]);
+                    member.FullName = dr["FullName"].ToString();
+
+                    member.ProfilePicture = dr["ProfilePicture"] == DBNull.Value
+                        ? ""
+                        : dr["ProfilePicture"].ToString();
+
+                    members.Add(member);
+                }
+            }
+
+            return members;
+        }
+
         public List<Projects> GetProjects()
         {
             List<Projects> projects = new List<Projects>();
@@ -78,6 +113,36 @@ namespace HRMS.Services
                     project.TotalTasks = Convert.ToInt32(dr["TotalTasks"]);
 
                     projects.Add(project);
+                }
+            }
+
+            // Load employee pictures once
+            List<ProjectTeamMember> allMembers = GetTeamMembersWithPictures();
+
+            // Assign selected members to each project
+            foreach (Projects project in projects)
+            {
+                project.TeamMembers = new List<ProjectTeamMember>();
+
+                string[] selectedNames = (project.Team ?? "").Split(',');
+
+                foreach (string name in selectedNames)
+                {
+                    string selectedName = name.Trim();
+
+                    if (selectedName == "")
+                        continue;
+
+                    foreach (ProjectTeamMember member in allMembers)
+                    {
+                        if (member.FullName.Equals(
+                            selectedName,
+                            StringComparison.OrdinalIgnoreCase))
+                        {
+                            project.TeamMembers.Add(member);
+                            break;
+                        }
+                    }
                 }
             }
 
@@ -143,4 +208,5 @@ namespace HRMS.Services
         }
     }
 }
+
 

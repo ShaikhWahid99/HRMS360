@@ -1,4 +1,6 @@
-﻿using System;
+﻿
+using System;
+using System.Collections.Generic;
 
 namespace HRMS.Models
 {
@@ -14,5 +16,7 @@ namespace HRMS.Models
         public string Status { get; set; }
         public int CompletedTasks { get; set; }
         public int TotalTasks { get; set; }
+
+        public List<ProjectTeamMember> TeamMembers { get; set; }
     }
 }
