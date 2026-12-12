@@ -362,5 +362,7 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 
-HRMS/Content/uploads/*
-!HRMS/Content/uploads/.gitkeep
+# Employee profile images
+!HRMS/Content/uploads/
+!HRMS/Content/uploads/*
+
