@@ -3,6 +3,10 @@ using System.Data.SqlClient;
 using System.Web.UI.WebControls;
 using HRMS.Interface;
 using HRMS.Services;
+
+using System.Text;
+using System.IO;
+
 using DesignationModel = HRMS.Models.Designation;
 
 namespace HRMS.Controller.Admin
@@ -166,6 +170,182 @@ namespace HRMS.Controller.Admin
                 {
                     ShowMessage("Unable to delete designation.", false);
                 }
+            }
+        }
+
+
+        // Export designations as CSV
+        protected void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            var list = service.GetDesignations();
+
+            StringBuilder csv = new StringBuilder();
+
+            csv.AppendLine(
+                "Designation ID,Designation Name,Department Name,No Of Employees,Status,Created By,Modified By"
+            );
+
+            foreach (var d in list)
+            {
+                csv.AppendLine(
+                    CsvValue(d.DesignationId.ToString()) + "," +
+                    CsvValue(d.Name) + "," +
+                    CsvValue(d.DepartmentName) + "," +
+                    CsvValue(d.NoOfEmployee.ToString()) + "," +
+                    CsvValue(d.status) + "," +
+                    CsvValue(d.CreatedBy) + "," +
+                    CsvValue(d.ModifiedBy)
+                );
+            }
+
+            Response.Clear();
+            Response.ClearHeaders();
+
+            Response.Buffer = true;
+            Response.ContentType = "text/csv";
+            Response.ContentEncoding = Encoding.UTF8;
+            Response.Charset = "utf-8";
+
+            Response.AddHeader(
+                "Content-Disposition",
+                "attachment;filename=Designations.csv"
+            );
+
+            Response.Write("\uFEFF");
+            Response.Write(csv.ToString());
+
+            Response.Flush();
+
+            // Stop ASP.NET from rendering the remaining page HTML.
+            Response.End();
+        }
+
+        // Format CSV values
+        private string CsvValue(string value)
+        {
+            if (value == null)
+            {
+                value = "";
+            }
+
+            return "\"" + value.Replace("\"", "\"\"") + "\"";
+        }
+
+
+        // Export designations as PDF
+        protected void btnExportPDF_Click(object sender, EventArgs e)
+        {
+            var list = service.GetDesignations();
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                iTextSharp.text.Document document =
+                    new iTextSharp.text.Document(
+                        iTextSharp.text.PageSize.A4.Rotate(),
+                        20, 20, 20, 20
+                    );
+
+                iTextSharp.text.pdf.PdfWriter.GetInstance(
+                    document, ms
+                );
+
+                document.Open();
+
+                // Heading
+                iTextSharp.text.Paragraph heading =
+                    new iTextSharp.text.Paragraph(
+                        "Designation List",
+                        iTextSharp.text.FontFactory.GetFont(
+                            iTextSharp.text.FontFactory.HELVETICA_BOLD,
+                            18
+                        )
+                    );
+
+                heading.Alignment =
+                    iTextSharp.text.Element.ALIGN_CENTER;
+
+                document.Add(heading);
+
+                document.Add(
+                    new iTextSharp.text.Paragraph(
+                        "Generated on: " +
+                        DateTime.Now.ToString("dd-MM-yyyy")
+                    )
+                );
+
+                document.Add(
+                    new iTextSharp.text.Paragraph(" ")
+                );
+
+                // Create PDF table
+                iTextSharp.text.pdf.PdfPTable table =
+                    new iTextSharp.text.pdf.PdfPTable(7);
+
+                table.WidthPercentage = 100;
+
+                string[] headers =
+                {
+            "ID",
+            "Designation",
+            "Department",
+            "Employees",
+            "Status",
+            "Created By",
+            "Modified By"
+        };
+
+                // Add headings
+                foreach (string header in headers)
+                {
+                    iTextSharp.text.pdf.PdfPCell cell =
+                        new iTextSharp.text.pdf.PdfPCell(
+                            new iTextSharp.text.Phrase(
+                                header,
+                                iTextSharp.text.FontFactory.GetFont(
+                                    iTextSharp.text.FontFactory.HELVETICA_BOLD,
+                                    9
+                                )
+                            )
+                        );
+
+                    cell.BackgroundColor =
+                        iTextSharp.text.BaseColor.LIGHT_GRAY;
+
+                    cell.Padding = 5;
+
+                    table.AddCell(cell);
+                }
+
+                // Add designation records
+                foreach (var d in list)
+                {
+                    table.AddCell(d.DesignationId.ToString());
+                    table.AddCell(d.Name ?? "-");
+                    table.AddCell(d.DepartmentName ?? "-");
+                    table.AddCell(d.NoOfEmployee.ToString());
+                    table.AddCell(d.status ?? "-");
+                    table.AddCell(d.CreatedBy ?? "-");
+                    table.AddCell(d.ModifiedBy ?? "-");
+                }
+
+                document.Add(table);
+
+                document.Close();
+
+                byte[] pdfBytes = ms.ToArray();
+
+                Response.Clear();
+
+                Response.ContentType = "application/pdf";
+
+                Response.AddHeader(
+                    "Content-Disposition",
+                    "attachment;filename=Designations.pdf"
+                );
+
+                Response.BinaryWrite(pdfBytes);
+
+                Context.ApplicationInstance.CompleteRequest();
             }
         }
     }

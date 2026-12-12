@@ -199,13 +199,136 @@ namespace HRMS.Controller.Admin
             Response.AddHeader("Content-Disposition", "attachment; filename=Departments.csv");
             Response.Write(sb.ToString());
             Response.Flush();
-            Context.ApplicationInstance.CompleteRequest();
+            Response.End();
         }
 
         private static string Csv(string value)
         {
             if (value == null) return "";
             return "\"" + value.Replace("\"", "\"\"") + "\"";
+        }
+
+
+        // Export departments as PDF
+        protected void lbExportPDF_Click(object sender, EventArgs e)
+        {
+            var list = _service.GetDepartments(CurrentStatus, CurrentSort);
+
+            using (System.IO.MemoryStream ms = new System.IO.MemoryStream())
+            {
+                iTextSharp.text.Document document =
+                    new iTextSharp.text.Document(
+                        iTextSharp.text.PageSize.A4.Rotate(),
+                        20, 20, 20, 20
+                    );
+
+                iTextSharp.text.pdf.PdfWriter.GetInstance(document, ms);
+
+                document.Open();
+
+                // PDF heading
+                iTextSharp.text.Paragraph heading =
+                    new iTextSharp.text.Paragraph(
+                        "Department List",
+                        iTextSharp.text.FontFactory.GetFont(
+                            iTextSharp.text.FontFactory.HELVETICA_BOLD, 18
+                        )
+                    );
+
+                heading.Alignment =
+                    iTextSharp.text.Element.ALIGN_CENTER;
+
+                document.Add(heading);
+
+                document.Add(new iTextSharp.text.Paragraph(
+                    "Generated on: " + DateTime.Now.ToString("dd-MM-yyyy")
+                ));
+
+                document.Add(new iTextSharp.text.Paragraph(" "));
+
+                // Create table
+                iTextSharp.text.pdf.PdfPTable table =
+                    new iTextSharp.text.pdf.PdfPTable(8);
+
+                table.WidthPercentage = 100;
+
+                string[] headers =
+                {
+            "ID",
+            "Department",
+            "Employees",
+            "Status",
+            "Created At",
+            "Created By",
+            "Modified At",
+            "Modified By"
+        };
+
+                // Add headings
+                foreach (string header in headers)
+                {
+                    iTextSharp.text.pdf.PdfPCell cell =
+                        new iTextSharp.text.pdf.PdfPCell(
+                            new iTextSharp.text.Phrase(
+                                header,
+                                iTextSharp.text.FontFactory.GetFont(
+                                    iTextSharp.text.FontFactory.HELVETICA_BOLD, 9
+                                )
+                            )
+                        );
+
+                    cell.BackgroundColor =
+                        iTextSharp.text.BaseColor.LIGHT_GRAY;
+
+                    cell.Padding = 5;
+
+                    table.AddCell(cell);
+                }
+
+                // Add department records
+                foreach (var d in list)
+                {
+                    table.AddCell(d.DepartmentId.ToString());
+                    table.AddCell(d.Name ?? "-");
+                    table.AddCell(d.NoOfEmployee.ToString());
+                    table.AddCell(d.Status ?? "-");
+
+                    table.AddCell(
+                        d.CreatedAt.HasValue
+                        ? d.CreatedAt.Value.ToString("dd-MM-yyyy")
+                        : "-"
+                    );
+
+                    table.AddCell(d.CreatedBy ?? "-");
+
+                    table.AddCell(
+                        d.ModifiedAt.HasValue
+                        ? d.ModifiedAt.Value.ToString("dd-MM-yyyy")
+                        : "-"
+                    );
+
+                    table.AddCell(d.ModifiedBy ?? "-");
+                }
+
+                document.Add(table);
+
+                document.Close();
+
+                byte[] pdfBytes = ms.ToArray();
+
+                Response.Clear();
+
+                Response.ContentType = "application/pdf";
+
+                Response.AddHeader(
+                    "Content-Disposition",
+                    "attachment;filename=Departments.pdf"
+                );
+
+                Response.BinaryWrite(pdfBytes);
+
+                Context.ApplicationInstance.CompleteRequest();
+            }
         }
     }
 }

@@ -30,8 +30,15 @@
 								</a>
 								<ul class="dropdown-menu  dropdown-menu-end p-3">
 									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
-									</li>
+                                        <asp:LinkButton
+                                            ID="lbExportPDF"
+                                            runat="server"
+                                            CssClass="dropdown-item rounded-1"
+                                            OnClick="lbExportPDF_Click"
+                                            CausesValidation="false">
+                                        <i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+                                    </asp:LinkButton>
+                                    </li>
                                     <li>
                                         <asp:LinkButton ID="lbExportExcel" runat="server" CssClass="dropdown-item rounded-1" OnClick="lbExportExcel_Click">
         <i class="ti ti-file-type-xls me-1"></i>Export as Excel

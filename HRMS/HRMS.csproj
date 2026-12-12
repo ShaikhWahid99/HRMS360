@@ -43,6 +43,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.9\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
     <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
       <HintPath>..\packages\BouncyCastle.Cryptography.2.7.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
     </Reference>
@@ -61,8 +64,8 @@
     <Reference Include="ExcelNumberFormat, Version=1.1.0.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
       <HintPath>..\packages\ExcelNumberFormat.1.1.0\lib\net20\ExcelNumberFormat.dll</HintPath>
     </Reference>
-    <Reference Include="itextsharp, Version=5.5.13.7, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
-      <HintPath>..\packages\iTextSharp.5.5.13.7\lib\net461\itextsharp.dll</HintPath>
+    <Reference Include="itextsharp, Version=5.5.13.3, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.3\lib\itextsharp.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
@@ -133,6 +136,10 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\uploads\Krish Photo.jpeg" />
+    <Content Include="Content\uploads\profile pic.png" />
+    <Content Include="Content\uploads\user1.jpg" />
+    <Content Include="Content\uploads\user2.jpg" />
     <Content Include="Controller\Admin\AddEmployeeSalaryA.aspx" />
     <Content Include="Controller\Admin\AdminAttendanceListA.aspx" />
     <Content Include="Controller\Admin\AdminTimesheetA.aspx" />
@@ -2387,7 +2394,7 @@
     </Compile>
     <Compile Include="Controller\Admin\TaskForm.aspx.designer.cs">
       <DependentUpon>TaskForm.aspx</DependentUpon>
-       </Compile>
+    </Compile>
     <Compile Include="Controller\Admin\AdminTickets.aspx.cs">
       <DependentUpon>AdminTickets.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2457,7 +2464,7 @@
     </Compile>
     <Compile Include="Controller\Employee\UserProfle.aspx.designer.cs">
       <DependentUpon>UserProfle.aspx</DependentUpon>
-       </Compile>
+    </Compile>
     <Compile Include="Controller\Employee\EmployeeRaiseTickets.aspx.cs">
       <DependentUpon>EmployeeRaiseTickets.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2478,7 +2485,7 @@
     </Compile>
     <Compile Include="Controller\Employee\EmployeeTicketsDetail.aspx.designer.cs">
       <DependentUpon>EmployeeTicketsDetail.aspx</DependentUpon>
-       </Compile>
+    </Compile>
     <Compile Include="Controller\Employee\EmployeeFileList.aspx.cs">
       <DependentUpon>EmployeeFileList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2646,7 +2653,7 @@
     </Compile>
     <Compile Include="Controller\Manager\ManagerProfile.aspx.designer.cs">
       <DependentUpon>ManagerProfile.aspx</DependentUpon>
-      </Compile>
+    </Compile>
     <Compile Include="Controller\Manager\ProjectList.aspx.cs">
       <DependentUpon>ProjectList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2681,7 +2688,7 @@
     </Compile>
     <Compile Include="Controller\Manager\TaskForm.aspx.designer.cs">
       <DependentUpon>TaskForm.aspx</DependentUpon>
-       </Compile>
+    </Compile>
     <Compile Include="Controller\Manager\ManagerTickets.aspx.cs">
       <DependentUpon>ManagerTickets.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2772,10 +2779,8 @@
     <Compile Include="Models\EmployeePerformance.cs" />
     <Compile Include="Models\EmployeeSalaries.cs" />
     <Compile Include="Models\EventModel.cs" />
-    <Compile Include="Models\EventType.cs" />
     <Compile Include="Models\ExperienceDetail.cs" />
     <Compile Include="Models\FamilyDetail.cs" />
-    <Compile Include="Models\FileUpload.cs" />
     <Compile Include="Models\FileUploadViewModel.cs" />
     <Compile Include="Models\EmployeeDocName.cs" />
     <Compile Include="Models\EventModel.cs" />
@@ -12507,9 +12512,7 @@
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Content\uploads\" />
-  </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

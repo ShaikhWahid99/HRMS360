@@ -1,11 +1,16 @@
-﻿using System;
+﻿using HRMS.Interface;
+using HRMS.Services;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+using System;
 using System.Data.SqlClient;
 using System.Globalization;
 using System.IO;
+using System.Text;
+using System.Web.UI;
 using System.Web.UI.WebControls;
-using HRMS.Interface;
-using HRMS.Services;
 using UserModel = HRMS.Models.User;
+using WebListItem = System.Web.UI.WebControls.ListItem;
 
 namespace HRMS.Controller.Admin
 {
@@ -16,9 +21,16 @@ namespace HRMS.Controller.Admin
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
+
+                if (ScriptManager.GetCurrent(Page) != null)
+                {
+                    ScriptManager.GetCurrent(Page)
+                        .RegisterPostBackControl(btnExportExcel);
+                }
             {
                 LoadDropdowns();
                 BindEmployees();
+                BindCounts();
 
                 if (Request.QueryString["msg"] == "added")
                 {
@@ -33,25 +45,28 @@ namespace HRMS.Controller.Admin
             ddlRole.DataTextField = "RoleName";
             ddlRole.DataValueField = "RoleId";
             ddlRole.DataBind();
-            ddlRole.Items.Insert(0, new ListItem("-- Select Role --", ""));
+            ddlRole.Items.Insert(0, new WebListItem("-- Select Role --", "")
+);
 
             ddlDepartment.DataSource = service.GetDepartments();
             ddlDepartment.DataTextField = "Name";
             ddlDepartment.DataValueField = "DepartmentId";
             ddlDepartment.DataBind();
-            ddlDepartment.Items.Insert(0, new ListItem("-- Select Department --", ""));
+            ddlDepartment.Items.Insert(0, new WebListItem("-- Select Department --", "")
+);
 
             ddlDesignation.DataSource = service.GetDesignations();
             ddlDesignation.DataTextField = "Name";
             ddlDesignation.DataValueField = "DesignationId";
             ddlDesignation.DataBind();
-            ddlDesignation.Items.Insert(0, new ListItem("-- Select Designation --", ""));
+            ddlDesignation.Items.Insert(0, new WebListItem("-- Select Designation --", "")
+);
 
             ddlManager.DataSource = service.GetManagers();
             ddlManager.DataTextField = "FirstName";
             ddlManager.DataValueField = "UserId";
             ddlManager.DataBind();
-            ddlManager.Items.Insert(0, new ListItem("-- Select Manager --", ""));
+            ddlManager.Items.Insert(0, new WebListItem("-- Select Manager --", ""));
         }
 
         private void BindEmployees()
@@ -60,6 +75,21 @@ namespace HRMS.Controller.Admin
             rptEmployees.DataBind();
         }
 
+
+        private void BindCounts()
+        {
+            lblTotalEmployees.Text =
+                service.GetTotalEmployeeCount().ToString();
+
+            lblActiveEmployees.Text =
+                service.GetActiveEmployeeCount().ToString();
+
+            lblInactiveEmployees.Text =
+                service.GetInactiveEmployeeCount().ToString();
+
+            lblNewJoiners.Text =
+                service.GetNewJoinerCount().ToString();
+        }
         private void ShowMessage(string message, bool isSuccess)
         {
             lblMessage.Text = message;
@@ -193,6 +223,158 @@ namespace HRMS.Controller.Admin
         //    }
         //}
 
+
+        // Export employees as Excel-compatible CSV
+        protected void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            var employees = service.GetEmployees(null, null, 0, "", "");
+
+            StringBuilder csv = new StringBuilder();
+
+            csv.AppendLine("Employee ID,Name,Email,Phone,Designation,Joining Date,Status");
+
+            foreach (UserModel u in employees)
+            {
+                csv.AppendLine(
+                    CsvValue(u.UserId.ToString()) + "," +
+                    CsvValue(u.FirstName + " " + u.LastName) + "," +
+                    CsvValue(u.Email) + "," +
+                    CsvValue(u.PhoneNumber) + "," +
+                    CsvValue(u.DesignationName) + "," +
+                    CsvValue(u.DateOfJoining.ToString("dd-MM-yyyy")) + "," +
+                    CsvValue(u.Status)
+                );
+            }
+
+            Response.Clear();
+            Response.ClearHeaders();
+            Response.Buffer = true;
+
+            Response.ContentType = "text/csv";
+            Response.ContentEncoding = Encoding.UTF8;
+            Response.Charset = "utf-8";
+
+            Response.AddHeader(
+                "Content-Disposition",
+                "attachment;filename=Employees.csv"
+            );
+
+            Response.Write("\uFEFF");
+            Response.Write(csv.ToString());
+
+            Response.Flush();
+            Response.End();
+        }
+
+        // Handle commas and quotation marks in CSV
+        private string CsvValue(string value)
+        {
+            if (value == null)
+            {
+                value = "";
+            }
+
+            return "\"" + value.Replace("\"", "\"\"") + "\"";
+        }
+
+
+        // Export employees as PDF
+        protected void btnExportPDF_Click(object sender, EventArgs e)
+        {
+            var employees = service.GetEmployees(null, null, 0, "", "");
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                Document document = new Document(
+                    PageSize.A4.Rotate(),
+                    20, 20, 20, 20
+                );
+
+                PdfWriter.GetInstance(document, ms);
+
+                document.Open();
+
+                // PDF heading
+                Paragraph heading = new Paragraph(
+                    "Employee List",
+                    FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 18)
+                );
+
+                heading.Alignment = Element.ALIGN_CENTER;
+                document.Add(heading);
+
+                document.Add(new Paragraph(
+                    "Generated on: " + DateTime.Now.ToString("dd-MM-yyyy")
+                ));
+
+                document.Add(new Paragraph(" "));
+
+                // Create table with seven columns
+                PdfPTable table = new PdfPTable(7);
+                table.WidthPercentage = 100;
+
+                string[] headers =
+                {
+            "Employee ID",
+            "Name",
+            "Email",
+            "Phone",
+            "Designation",
+            "Joining Date",
+            "Status"
+        };
+
+                // Add table headings
+                foreach (string header in headers)
+                {
+                    PdfPCell cell = new PdfPCell(
+                        new Phrase(
+                            header,
+                            FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 10)
+                        )
+                    );
+
+                    cell.BackgroundColor = BaseColor.LIGHT_GRAY;
+                    cell.Padding = 5;
+
+                    table.AddCell(cell);
+                }
+
+                // Add employee records
+                foreach (UserModel u in employees)
+                {
+                    table.AddCell(u.UserId.ToString());
+                    table.AddCell(u.FirstName + " " + u.LastName);
+                    table.AddCell(u.Email ?? "");
+                    table.AddCell(u.PhoneNumber ?? "");
+                    table.AddCell(u.DesignationName ?? "");
+                    table.AddCell(u.DateOfJoining.ToString("dd-MM-yyyy"));
+                    table.AddCell(u.Status ?? "");
+                }
+
+                document.Add(table);
+
+                document.Close();
+
+                byte[] pdfBytes = ms.ToArray();
+
+                Response.Clear();
+                Response.ClearHeaders();
+
+                Response.Buffer = true;
+                Response.ContentType = "application/pdf";
+
+                Response.AddHeader(
+                    "Content-Disposition",
+                    "attachment;filename=Employees.pdf"
+                );
+
+                Response.BinaryWrite(pdfBytes);
+
+                Response.Flush();
+                Response.End();
+            }
+        }
         private void ShowAddError(string message)
         {
             lblAddMessage.Text = message;

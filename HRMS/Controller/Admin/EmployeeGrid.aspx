@@ -32,14 +32,31 @@
 								<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
 									<i class="ti ti-file-export me-1"></i>Export
 								</a>
-								<ul class="dropdown-menu  dropdown-menu-end p-3">
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
-									</li>
-								</ul>
+                                <ul class="dropdown-menu dropdown-menu-end p-3">
+                                    <li>
+                                        <asp:LinkButton
+                                            ID="btnExportPDF"
+                                            runat="server"
+                                            CssClass="dropdown-item rounded-1"
+                                            OnClick="btnExportPDF_Click"
+                                            CausesValidation="false">
+            <i class="ti ti-file-type-pdf me-1"></i>
+            Export as PDF
+        </asp:LinkButton>
+                                    </li>
+
+                                    <li>
+                                        <asp:LinkButton
+                                            ID="btnExportExcel"
+                                            runat="server"
+                                            CssClass="dropdown-item rounded-1"
+                                            OnClick="btnExportExcel_Click"
+                                            CausesValidation="false">
+            <i class="ti ti-file-type-xls me-1"></i>
+            Export as Excel
+        </asp:LinkButton>
+                                    </li>
+                                </ul>
 							</div>
 						</div>
 						<div class="mb-2">
@@ -68,14 +85,15 @@
 									</div>
 									<div class="ms-2 overflow-hidden">
 										<p class="fs-12 fw-medium mb-1 text-truncate">Total Employee</p>
-										<h4>1007</h4>
+										<h4><asp:Label ID="lblTotalEmployees" runat="server" Text="0"></asp:Label></h4>
+										<%--<h4>1007</h4>--%>
 									</div>
 								</div>
 								<div>                                    
-									<span class="badge badge-soft-purple badge-sm fw-normal">
+									<%--<span class="badge badge-soft-purple badge-sm fw-normal">
 										<i class="ti ti-arrow-wave-right-down"></i>
 										+19.01%
-									</span>
+									</span>--%>
                                 </div>
 							</div>
 						</div>
@@ -92,14 +110,15 @@
 									</div>
 									<div class="ms-2 overflow-hidden">
 										<p class="fs-12 fw-medium mb-1 text-truncate">Active</p>
-										<h4>1007</h4>
+										<h4><asp:Label ID="lblActiveEmployees" runat="server" Text="0"></asp:Label></h4>
+										<%--<h4>1007</h4>--%>
 									</div>
 								</div>
 								<div>                                    
-									<span class="badge badge-soft-primary badge-sm fw-normal">
+									<%--<span class="badge badge-soft-primary badge-sm fw-normal">
 										<i class="ti ti-arrow-wave-right-down"></i>
 										+19.01%
-									</span>
+									</span>--%>
                                 </div>
 							</div>
 						</div>
@@ -116,14 +135,15 @@
 									</div>
 									<div class="ms-2 overflow-hidden">
 										<p class="fs-12 fw-medium mb-1 text-truncate">InActive</p>
-										<h4>1007</h4>
+										<h4><asp:Label ID="lblInactiveEmployees" runat="server" Text="0"></asp:Label></h4>
+										<%--<h4>1007</h4>--%>
 									</div>
 								</div>
 								<div>                                    
-									<span class="badge badge-soft-dark badge-sm fw-normal">
+									<%--<span class="badge badge-soft-dark badge-sm fw-normal">
 										<i class="ti ti-arrow-wave-right-down"></i>
 										+19.01%
-									</span>
+									</span>--%>
                                 </div>
 							</div>
 						</div>
@@ -140,14 +160,15 @@
 									</div>
 									<div class="ms-2 overflow-hidden">
 										<p class="fs-12 fw-medium mb-1 text-truncate">New Joiners</p>
-										<h4>67</h4>
+										<h4><asp:Label ID="lblNewJoiners" runat="server" Text="0"></asp:Label></h4>
+										<%--<h4>67</h4>--%>
 									</div>
 								</div>
 								<div>                                    
-									<span class="badge badge-soft-secondary badge-sm fw-normal">
+									<%--<span class="badge badge-soft-secondary badge-sm fw-normal">
 										<i class="ti ti-arrow-wave-right-down"></i>
 										+19.01%
-									</span>
+									</span>--%>
                                 </div>
 							</div>
 						</div>

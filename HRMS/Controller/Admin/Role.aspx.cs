@@ -189,10 +189,13 @@ namespace HRMS.Controller.Admin
                     CsvValue(r.ModifiedBy)
                 );
             }
-
             Response.Clear();
+            Response.ClearHeaders();
+
+            Response.Buffer = true;
             Response.ContentType = "text/csv";
             Response.ContentEncoding = Encoding.UTF8;
+            Response.Charset = "utf-8";
 
             Response.AddHeader(
                 "Content-Disposition",
@@ -202,7 +205,8 @@ namespace HRMS.Controller.Admin
             Response.Write("\uFEFF");
             Response.Write(csv.ToString());
 
-            Context.ApplicationInstance.CompleteRequest();
+            Response.Flush();
+            Response.End();
         }
 
         private string CsvValue(string value)
