@@ -2120,7 +2120,7 @@
     </Compile>
     <Compile Include="Controller\Admin\AddLeaveTypeA.aspx.designer.cs">
       <DependentUpon>AddLeaveTypeA.aspx</DependentUpon>
-      </Compile>
+    </Compile>
     <Compile Include="Controller\Admin\AddAdminDocName.aspx.cs">
       <DependentUpon>AddAdminDocName.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2295,14 +2295,14 @@
     </Compile>
     <Compile Include="Controller\Admin\TaskForm.aspx.designer.cs">
       <DependentUpon>TaskForm.aspx</DependentUpon>
-      </Compile>
+    </Compile>
     <Compile Include="Controller\Admin\Termination.aspx.cs">
       <DependentUpon>Termination.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\Admin\Termination.aspx.designer.cs">
       <DependentUpon>Termination.aspx</DependentUpon>
-       </Compile>
+    </Compile>
     <Compile Include="Controller\Admin\AFileUpload.aspx.cs">
       <DependentUpon>AFileUpload.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2527,10 +2527,21 @@
     <Compile Include="Controller\Employee\ViewMyLeaveRequest.aspx.designer.cs">
       <DependentUpon>ViewMyLeaveRequest.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Interface\IAdminAllocateLeaveService.cs" />
+    <Compile Include="Interface\IAdminAttendanceService.cs" />
+    <Compile Include="Interface\IAdminDepartmentLeaveService.cs" />
+    <Compile Include="Interface\IAdminEmployeeSalaryListService.cs" />
+    <Compile Include="Interface\IAdminEmployeeSalaryService.cs" />
+    <Compile Include="Interface\IAdminGeneratePayslipService.cs" />
+    <Compile Include="Interface\IAdminLeaveSettingService.cs" />
+    <Compile Include="Interface\IAdminLeaveTypeService.cs" />
+    <Compile Include="Interface\IAdminTimesheetService.cs" />
+    <Compile Include="Interface\IAdminTransactionHistoryService.cs" />
     <Compile Include="Interface\IAuthService.cs" />
     <Compile Include="Interface\IDepartmentService.cs" />
     <Compile Include="Interface\IDesignationService.cs" />
     <Compile Include="Interface\IEmployeeService.cs" />
+    <Compile Include="Interface\IMasterPayrollService.cs" />
     <Compile Include="Interface\IProjectService.cs" />
     <Compile Include="Interface\IRoleService.cs" />
     <Compile Include="Interface\ITaskBoardService.cs" />
@@ -2539,8 +2550,18 @@
     <Compile Include="Models\AddAdminDocName.cs" />
     <Compile Include="Models\AddEmployeeDocName.cs" />
     <Compile Include="Models\AddTrainingViewModel.cs" />
+    <Compile Include="Models\AdminAllocateLeaveModel.cs" />
+    <Compile Include="Models\AdminAttendanceModel.cs" />
+    <Compile Include="Models\AdminDepartmentLeaveModel.cs" />
     <Compile Include="Models\AdminDocName.cs" />
     <Compile Include="Models\AdminDocuments.cs" />
+    <Compile Include="Models\AdminEmployeeSalaryListModel.cs" />
+    <Compile Include="Models\AdminEmployeeSalaryModel.cs" />
+    <Compile Include="Models\AdminGeneratePayslipModel.cs" />
+    <Compile Include="Models\AdminLeaveSettingModel.cs" />
+    <Compile Include="Models\AdminLeaveTypeModel.cs" />
+    <Compile Include="Models\AdminTimesheetModel.cs" />
+    <Compile Include="Models\AdminTransactionHistoryModel.cs" />
     <Compile Include="Models\Attendance.cs" />
     <Compile Include="Models\Category.cs" />
     <Compile Include="Models\Chat.cs" />
@@ -2571,8 +2592,8 @@
     <Compile Include="Models\LoginDTO.cs" />
     <Compile Include="Models\MasterIndicators.cs" />
     <Compile Include="Models\MasterLeaveType.cs" />
+    <Compile Include="Models\MasterPayrollModel.cs" />
     <Compile Include="Models\Organization.cs" />
-    <Compile Include="Models\Payslips.cs" />
     <Compile Include="Models\PerformanceAppraisal.cs" />
     <Compile Include="Models\PerformanceIndicator.cs" />
     <Compile Include="Models\PerformanceReview.cs" />
@@ -2588,13 +2609,24 @@
     <Compile Include="Models\TrainingUser.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AdminAllocateLeaveService.cs" />
+    <Compile Include="Services\AdminAttendanceService.cs" />
+    <Compile Include="Services\AdminDepartmentLeaveService.cs" />
     <Compile Include="Services\AdminDocNameService.cs" />
+    <Compile Include="Services\AdminEmployeeSalaryListService.cs" />
+    <Compile Include="Services\AdminEmployeeSalaryService.cs" />
+    <Compile Include="Services\AdminGeneratePayslipService.cs" />
+    <Compile Include="Services\AdminLeaveSettingService.cs" />
+    <Compile Include="Services\AdminLeaveTypeService.cs" />
+    <Compile Include="Services\AdminTimesheetService.cs" />
+    <Compile Include="Services\AdminTransactionHistoryService.cs" />
     <Compile Include="Services\AEventService.cs" />
     <Compile Include="Services\ATrainersService.cs" />
     <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\DepartmentService.cs" />
     <Compile Include="Services\DesignationService.cs" />
     <Compile Include="Services\EmployeeService.cs" />
+    <Compile Include="Services\MasterPayrollService.cs" />
     <Compile Include="Services\ProjectService.cs" />
     <Compile Include="Services\RoleService.cs" />
     <Compile Include="Services\TaskBoardService.cs" />

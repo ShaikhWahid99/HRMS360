@@ -2,40 +2,40 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
       <script>
-        function calculateSalary() {
+        // function calculateSalary() {
 
-            var totalSalary = parseFloat(
-                document.getElementById('<%= txtTotalSalary.ClientID %>').value
-            ) || 0;
+        //     var totalSalary = parseFloat(
+        //         document.getElementById('<%= txtTotalSalary.ClientID %>').value
+        //     ) || 0;
 
-            var totalEarnings = 0;
-            var totalDeductions = 0;
+        //     var totalEarnings = 0;
+        //     var totalDeductions = 0;
 
-            document.querySelectorAll(".earning-amount").forEach(function (input) {
+        //     document.querySelectorAll(".earning-amount").forEach(function (input) {
 
-                var percentage = parseFloat(input.getAttribute("data-percentage")) || 0;
+        //         var percentage = parseFloat(input.getAttribute("data-percentage")) || 0;
 
-                var amount = totalSalary * percentage / 100;
+        //         var amount = totalSalary * percentage / 100;
 
-                input.value = amount.toFixed(2);
+        //         input.value = amount.toFixed(2);
 
-                totalEarnings += amount;
-            });
+        //         totalEarnings += amount;
+        //     });
 
-            document.querySelectorAll(".deduction-amount").forEach(function (input) {
+        //     document.querySelectorAll(".deduction-amount").forEach(function (input) {
 
-                var percentage = parseFloat(input.getAttribute("data-percentage")) || 0;
+        //         var percentage = parseFloat(input.getAttribute("data-percentage")) || 0;
 
-                var amount = totalSalary * percentage / 100;
+        //         var amount = totalSalary * percentage / 100;
 
-                input.value = amount.toFixed(2);
+        //         input.value = amount.toFixed(2);
 
-                totalDeductions += amount;
-            });
+        //         totalDeductions += amount;
+        //     });
 
-            document.getElementById('<%= txtNetSalary.ClientID %>').value =
-                (totalSalary + totalEarnings - totalDeductions).toFixed(2);
-        }
+        //     document.getElementById('<%= txtNetSalary.ClientID %>').value =
+        //         (totalSalary + totalEarnings - totalDeductions).toFixed(2);
+        // }
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">

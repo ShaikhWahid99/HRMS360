@@ -12,6 +12,7 @@ namespace HRMS.Controller.Admin
 {
     public partial class AddEmployeeSalaryA : System.Web.UI.Page
     {
+        
         string conStr = ConfigurationManager
            .ConnectionStrings["DBConn"].ConnectionString;
 
@@ -169,5 +170,8 @@ namespace HRMS.Controller.Admin
             // Insert salary and its earning/deduction details
             // according to your actual database tables.
         }
+        
+
+       
     }
 }

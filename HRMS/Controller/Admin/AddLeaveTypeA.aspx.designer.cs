@@ -15,15 +15,6 @@ namespace HRMS.Controller.Admin
     {
 
         /// <summary>
-        /// btnShowForm control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnShowForm;
-
-        /// <summary>
         /// pnlMessage control.
         /// </summary>
         /// <remarks>
@@ -42,15 +33,6 @@ namespace HRMS.Controller.Admin
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
-        /// pnlAddLeave control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlAddLeave;
-
-        /// <summary>
         /// txtLeaveType control.
         /// </summary>
         /// <remarks>
@@ -58,15 +40,6 @@ namespace HRMS.Controller.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtLeaveType;
-
-        /// <summary>
-        /// rfvLeaveType control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvLeaveType;
 
         /// <summary>
         /// btnSubmit control.
@@ -78,15 +51,6 @@ namespace HRMS.Controller.Admin
         protected global::System.Web.UI.WebControls.Button btnSubmit;
 
         /// <summary>
-        /// btnCancel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnCancel;
-
-        /// <summary>
         /// rptLeaveTypes control.
         /// </summary>
         /// <remarks>
@@ -94,14 +58,5 @@ namespace HRMS.Controller.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater rptLeaveTypes;
-
-        /// <summary>
-        /// lblNoRecords control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblNoRecords;
     }
 }
