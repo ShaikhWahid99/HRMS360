@@ -1,17 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+﻿
+using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace HRMS.Controller
 {
     public partial class Termination : System.Web.UI.Page
     {
+        string cs = ConfigurationManager
+            .ConnectionStrings["DBConn"].ConnectionString;
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -21,29 +22,34 @@ namespace HRMS.Controller
             }
         }
 
+        // ADD TERMINATION
         protected void btnAddTermination_Click(object sender, EventArgs e)
         {
-            string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
-
             using (SqlConnection con = new SqlConnection(cs))
             {
-                SqlCommand cmd = new SqlCommand("SP_AddTermination", con);
+                SqlCommand cmd = new SqlCommand(
+                    "SP_AddTermination", con);
 
                 cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.AddWithValue("@UserID",
+                cmd.Parameters.AddWithValue(
+                    "@UserID",
                     Convert.ToInt32(ddlEmployee.SelectedValue));
 
-                cmd.Parameters.AddWithValue("@TerminationType",
+                cmd.Parameters.AddWithValue(
+                    "@TerminationType",
                     ddlTerminationType.SelectedValue);
 
-                cmd.Parameters.AddWithValue("@NoticeDate",
+                cmd.Parameters.AddWithValue(
+                    "@NoticeDate",
                     Convert.ToDateTime(txtNoticeDate.Text));
 
-                cmd.Parameters.AddWithValue("@ResignDate",
+                cmd.Parameters.AddWithValue(
+                    "@ResignDate",
                     Convert.ToDateTime(txtResignDate.Text));
 
-                cmd.Parameters.AddWithValue("@Reason",
+                cmd.Parameters.AddWithValue(
+                    "@Reason",
                     txtReason.Text);
 
                 con.Open();
@@ -51,28 +57,30 @@ namespace HRMS.Controller
                 cmd.ExecuteNonQuery();
             }
 
-            // Refresh the termination table
             LoadTerminations();
 
-            // Show success message
             ClientScript.RegisterStartupScript(
                 this.GetType(),
                 "AddSuccess",
                 "alert('Termination added successfully!');",
                 true);
         }
+
+
+        // LOAD EMPLOYEES
         private void LoadEmployees()
         {
-            string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
-
             using (SqlConnection con = new SqlConnection(cs))
             {
-                SqlCommand cmd = new SqlCommand("SP_GetEmployees", con);
+                SqlCommand cmd = new SqlCommand(
+                    "SP_GetEmployees", con);
+
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
 
                 DataTable dt = new DataTable();
+
                 da.Fill(dt);
 
                 ddlEmployee.Items.Clear();
@@ -87,70 +95,88 @@ namespace HRMS.Controller
                 ddlEditEmployee.DataValueField = "UserId";
                 ddlEditEmployee.DataBind();
 
-                ddlEditEmployee.Items.Insert(0,
+                ddlEditEmployee.Items.Insert(
+                    0,
                     new ListItem("Select Employee", ""));
 
-                ddlEmployee.Items.Insert(0, new ListItem("Select Employee", ""));
+                ddlEmployee.Items.Insert(
+                    0,
+                    new ListItem("Select Employee", ""));
             }
         }
 
+
+        // LOAD TERMINATIONS
         private void LoadTerminations()
         {
-            string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
-
             using (SqlConnection con = new SqlConnection(cs))
             {
-                SqlCommand cmd = new SqlCommand("SP_GetTerminations", con);
+                SqlCommand cmd = new SqlCommand(
+                    "SP_GetTerminations", con);
+
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
 
                 DataTable dt = new DataTable();
+
                 da.Fill(dt);
 
                 rptTerminations.DataSource = dt;
+
                 rptTerminations.DataBind();
             }
         }
 
+
+        // PROFILE PICTURE
         protected string GetProfilePicture(object imagePath)
         {
             if (imagePath == null ||
                 imagePath == DBNull.Value ||
                 string.IsNullOrWhiteSpace(imagePath.ToString()))
             {
-                return ResolveUrl("~/Content/uploads/default.png");
+                return ResolveUrl(
+                    "~/Content/uploads/default.png");
             }
 
-            return ResolveUrl("~/" + imagePath.ToString());
+            return ResolveUrl(
+                "~/" + imagePath.ToString());
         }
 
+
+        // UPDATE TERMINATION
         protected void btnUpdateTermination_Click(object sender, EventArgs e)
         {
-            string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
-
             using (SqlConnection con = new SqlConnection(cs))
             {
-                SqlCommand cmd = new SqlCommand("SP_UpdateTermination", con);
+                SqlCommand cmd = new SqlCommand(
+                    "SP_UpdateTermination", con);
 
                 cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.AddWithValue("@TerminationId",
+                cmd.Parameters.AddWithValue(
+                    "@TerminationId",
                     Convert.ToInt32(hfTerminationId.Value));
 
-                cmd.Parameters.AddWithValue("@UserID",
+                cmd.Parameters.AddWithValue(
+                    "@UserID",
                     Convert.ToInt32(ddlEditEmployee.SelectedValue));
 
-                cmd.Parameters.AddWithValue("@TerminationType",
+                cmd.Parameters.AddWithValue(
+                    "@TerminationType",
                     ddlEditTerminationType.SelectedValue);
 
-                cmd.Parameters.AddWithValue("@NoticeDate",
+                cmd.Parameters.AddWithValue(
+                    "@NoticeDate",
                     Convert.ToDateTime(txtEditNoticeDate.Text));
 
-                cmd.Parameters.AddWithValue("@ResignDate",
+                cmd.Parameters.AddWithValue(
+                    "@ResignDate",
                     Convert.ToDateTime(txtEditResignDate.Text));
 
-                cmd.Parameters.AddWithValue("@Reason",
+                cmd.Parameters.AddWithValue(
+                    "@Reason",
                     txtEditReason.Text);
 
                 con.Open();
@@ -158,35 +184,38 @@ namespace HRMS.Controller
                 cmd.ExecuteNonQuery();
             }
 
-            // Refresh termination table
             LoadTerminations();
 
-            // Show success message and close modal
             ClientScript.RegisterStartupScript(
                 this.GetType(),
                 "UpdateSuccess",
                 "alert('Termination updated successfully!');" +
-                "var modal = bootstrap.Modal.getInstance(document.getElementById('editTerminationModal'));" +
+                "var modal = bootstrap.Modal.getInstance(" +
+                "document.getElementById('editTerminationModal'));" +
                 "if(modal){ modal.hide(); }",
                 true);
         }
 
-        protected void rptTerminations_ItemCommand(object source, RepeaterCommandEventArgs e)
+
+        // EDIT AND DELETE EVENTS
+        protected void rptTerminations_ItemCommand(
+            object source,
+            RepeaterCommandEventArgs e)
         {
             // EDIT TERMINATION
             if (e.CommandName == "EditTermination")
             {
                 int id = Convert.ToInt32(e.CommandArgument);
 
-                string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
-
                 using (SqlConnection con = new SqlConnection(cs))
                 {
-                    SqlCommand cmd = new SqlCommand("SP_GetTerminationById", con);
+                    SqlCommand cmd = new SqlCommand(
+                        "SP_GetTerminationById", con);
 
                     cmd.CommandType = CommandType.StoredProcedure;
 
-                    cmd.Parameters.AddWithValue("@TerminationId", id);
+                    cmd.Parameters.AddWithValue(
+                        "@TerminationId", id);
 
                     con.Open();
 
@@ -194,19 +223,25 @@ namespace HRMS.Controller
 
                     if (dr.Read())
                     {
-                        hfTerminationId.Value = dr["TerminationId"].ToString();
+                        hfTerminationId.Value =
+                            dr["TerminationId"].ToString();
 
-                        ddlEditEmployee.SelectedValue = dr["UserID"].ToString();
+                        ddlEditEmployee.SelectedValue =
+                            dr["UserID"].ToString();
 
-                        ddlEditTerminationType.SelectedValue = dr["TerminationType"].ToString();
+                        ddlEditTerminationType.SelectedValue =
+                            dr["TerminationType"].ToString();
 
                         txtEditNoticeDate.Text =
-                            Convert.ToDateTime(dr["NoticeDate"]).ToString("yyyy-MM-dd");
+                            Convert.ToDateTime(dr["NoticeDate"])
+                            .ToString("yyyy-MM-dd");
 
                         txtEditResignDate.Text =
-                            Convert.ToDateTime(dr["ResignDate"]).ToString("yyyy-MM-dd");
+                            Convert.ToDateTime(dr["ResignDate"])
+                            .ToString("yyyy-MM-dd");
 
-                        txtEditReason.Text = dr["Reason"].ToString();
+                        txtEditReason.Text =
+                            dr["Reason"].ToString();
                     }
 
                     dr.Close();
@@ -215,24 +250,27 @@ namespace HRMS.Controller
                 ClientScript.RegisterStartupScript(
                     this.GetType(),
                     "ShowEditModal",
-                    "var modal = new bootstrap.Modal(document.getElementById('editTerminationModal')); modal.show();",
+                    "var modal = new bootstrap.Modal(" +
+                    "document.getElementById('editTerminationModal'));" +
+                    "modal.show();",
                     true);
             }
+
 
             // DELETE TERMINATION
             else if (e.CommandName == "DeleteTermination")
             {
                 int id = Convert.ToInt32(e.CommandArgument);
 
-                string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
-
                 using (SqlConnection con = new SqlConnection(cs))
                 {
-                    SqlCommand cmd = new SqlCommand("SP_DeleteTermination", con);
+                    SqlCommand cmd = new SqlCommand(
+                        "SP_DeleteTermination", con);
 
                     cmd.CommandType = CommandType.StoredProcedure;
 
-                    cmd.Parameters.AddWithValue("@TerminationId", id);
+                    cmd.Parameters.AddWithValue(
+                        "@TerminationId", id);
 
                     con.Open();
 

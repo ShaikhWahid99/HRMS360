@@ -67,32 +67,37 @@ namespace HRMS.Controller.Admin
 
         // Load category and employee dropdowns
 
+
         private void LoadDropdowns()
         {
             using (SqlConnection con = new SqlConnection(conString))
             {
-                // Load Categories
-                using (SqlCommand cmd = new SqlCommand("SP_GetUsers", con))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                // 1. Load Categories
+                SqlCommand categoryCmd = new SqlCommand(
+                    "SP_GetCategories", con);
 
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
+                categoryCmd.CommandType = CommandType.StoredProcedure;
 
-                    ddlAssignedTo.DataSource = dt;
-                    ddlAssignedTo.DataTextField = "FullName";
-                    ddlAssignedTo.DataValueField = "UserId";
-                    ddlAssignedTo.DataBind();
+                SqlDataAdapter categoryDa = new SqlDataAdapter(categoryCmd);
 
-                    ddlAssignedTo.Items.Insert(0, new ListItem("-- Select Employee --", ""));
-                }
+                DataTable categoryDt = new DataTable();
+
+                categoryDa.Fill(categoryDt);
+
+                ddlEventCategory.Items.Clear();
+
+                ddlEventCategory.DataSource = categoryDt;
+                ddlEventCategory.DataTextField = "CategoryName";
+                ddlEventCategory.DataValueField = "CategoryName";
+                ddlEventCategory.DataBind();
 
                 ddlEventCategory.Items.Insert(
-                    0, new System.Web.UI.WebControls.ListItem(
-                        "-- Select Category --", ""));
+                    0,
+                    new ListItem("-- Select Category --", "")
+                );
 
-                // Load Users
+
+                // 2. Load Employees
                 string userQuery = @"
             SELECT
                 UserId,
@@ -100,22 +105,27 @@ namespace HRMS.Controller.Admin
             FROM [User]
             ORDER BY FirstName";
 
-                using (SqlDataAdapter da = new SqlDataAdapter(userQuery, con))
-                {
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
+                SqlDataAdapter userDa = new SqlDataAdapter(
+                    userQuery, con);
 
-                    ddlAssignedTo.DataSource = dt;
-                    ddlAssignedTo.DataTextField = "FullName";
-                    ddlAssignedTo.DataValueField = "UserId";
-                    ddlAssignedTo.DataBind();
-                }
+                DataTable userDt = new DataTable();
+
+                userDa.Fill(userDt);
+
+                ddlAssignedTo.Items.Clear();
+
+                ddlAssignedTo.DataSource = userDt;
+                ddlAssignedTo.DataTextField = "FullName";
+                ddlAssignedTo.DataValueField = "UserId";
+                ddlAssignedTo.DataBind();
 
                 ddlAssignedTo.Items.Insert(
-                    0, new System.Web.UI.WebControls.ListItem(
-                        "-- Select User --", ""));
+                    0,
+                    new ListItem("-- Select User --", "")
+                );
             }
         }
+
 
 
         // Display all tickets
