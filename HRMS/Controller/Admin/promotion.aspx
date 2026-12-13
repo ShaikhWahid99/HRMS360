@@ -13,7 +13,7 @@
     ContentPlaceHolderID="ContentPlaceHolder1"
     runat="server">
 
-    <!-- Hidden Fields and Buttons -->
+    <!-- HIDDEN FIELDS AND BUTTONS -->
 
     <asp:HiddenField ID="hfSelectedPromotionId"
         runat="server"
@@ -38,7 +38,7 @@
         OnClick="btnDeletePromotion_Click" />
 
 
-    <!-- Main Container -->
+    <!-- MAIN CONTAINER -->
 
     <div class="container mt-4">
 
@@ -61,7 +61,8 @@
 
         <br />
 
-        <!-- Promotion List Card -->
+
+        <!-- PROMOTION LIST CARD -->
 
         <div class="card">
 
@@ -71,49 +72,110 @@
 
                 <div class="d-flex align-items-center flex-wrap row-gap-3">
 
-                    <div class="dropdown">
 
-                        <select id="sortBy" class="form-select">
-                            <option value="ascending">Sort By: Ascending</option>
-                            <option value="descending">Descending</option>
-                        </select>
+                    <!-- SORT BY DROPDOWN -->
 
-                    </div>
+                    <div class="dropdown me-2">
 
-                    <div class="dropdown">
-
-                        <a href="javascript:void(0);"
-                            class="dropdown-toggle btn btn-white d-inline-flex align-items-center fs-12"
+                        <a href="#"
+                            class="dropdown-toggle btn btn-white fs-12"
                             data-bs-toggle="dropdown">
 
-                            <p class="fs-12 d-inline-flex me-1">
-                                Filter By Date:
-                            </p>
+                            <span class="fs-12 me-1">
+                                Sort By:
+                            </span>
 
-                            All Records
+                            <span id="sortLabel">
+                                Descending
+                            </span>
 
                         </a>
 
                         <ul class="dropdown-menu dropdown-menu-end p-3">
 
                             <li>
-                                <a href="javascript:void(0);" class="dropdown-item" data-filter="today">Today</a>
+                                <a href="#"
+                                    class="dropdown-item"
+                                    data-sort="asc">
+
+                                    Ascending
+
+                                </a>
                             </li>
 
                             <li>
-                                <a href="javascript:void(0);" class="dropdown-item" data-filter="tomorrow">Tomorrow</a>
+                                <a href="#"
+                                    class="dropdown-item"
+                                    data-sort="desc">
+
+                                    Descending
+
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- FILTER BY DATE DROPDOWN -->
+
+                    <div class="dropdown">
+
+                        <a href="#"
+                            class="dropdown-toggle btn btn-white fs-12"
+                            data-bs-toggle="dropdown">
+
+                            <span class="fs-12 me-1">
+                                Filter By Date:
+                            </span>
+
+                            <span id="dateFilterLabel">
+                                All Records
+                            </span>
+
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end p-3">
+
+                            <li>
+                                <a href="#"
+                                    class="dropdown-item"
+                                    data-filter="today">
+                                    Today
+                                </a>
                             </li>
 
                             <li>
-                                <a href="javascript:void(0);" class="dropdown-item" data-filter="last7days">Last 7 Days</a>
+                                <a href="#"
+                                    class="dropdown-item"
+                                    data-filter="tomorrow">
+                                    Tomorrow
+                                </a>
                             </li>
 
                             <li>
-                                <a href="javascript:void(0);" class="dropdown-item" data-filter="lastmonth">Last Month</a>
+                                <a href="#"
+                                    class="dropdown-item"
+                                    data-filter="last7days">
+                                    Last 7 Days
+                                </a>
                             </li>
 
                             <li>
-                                <a href="javascript:void(0);" class="dropdown-item" data-filter="all">All Records</a>
+                                <a href="#"
+                                    class="dropdown-item"
+                                    data-filter="lastmonth">
+                                    Last Month
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#"
+                                    class="dropdown-item"
+                                    data-filter="all">
+                                    All Records
+                                </a>
                             </li>
 
                         </ul>
@@ -125,20 +187,29 @@
             </div>
 
 
-            <!-- Promotion Table -->
+            <!-- PROMOTION TABLE -->
 
             <div class="table-responsive">
 
-                <table id="promotionTable" class="table table-bordered">
+                <table id="promotionTable"
+                    class="table table-bordered">
 
                     <thead>
+
                         <tr>
+
                             <th>Employee Name</th>
+
                             <th>Designation From</th>
+
                             <th>Designation To</th>
+
                             <th>Promotion Date</th>
+
                             <th>Action</th>
+
                         </tr>
+
                     </thead>
 
                     <tbody id="table">
@@ -153,7 +224,7 @@
     </div>
 
 
-    <!-- Add Promotion Modal -->
+    <!-- ADD PROMOTION MODAL -->
 
     <div class="modal fade"
         id="addPromotionModal"
@@ -181,7 +252,7 @@
     </div>
 
 
-    <!-- Edit Promotion Modal -->
+    <!-- EDIT PROMOTION MODAL -->
 
     <div class="modal fade"
         id="editPromotionModal"
@@ -195,8 +266,11 @@
 
                 <div class="modal-header">
 
-                    <h5 class="modal-title" id="editPromotionModalLabel">
+                    <h5 class="modal-title"
+                        id="editPromotionModalLabel">
+
                         Edit Promotion
+
                     </h5>
 
                     <button type="button"
@@ -213,11 +287,13 @@
                         runat="server" />
 
 
-                    <!-- Employee -->
+                    <!-- EMPLOYEE -->
 
                     <div class="mb-3">
 
-                        <label class="form-label">Employee</label>
+                        <label class="form-label">
+                            Employee
+                        </label>
 
                         <asp:DropDownList ID="ddlEditUser"
                             runat="server"
@@ -227,11 +303,13 @@
                     </div>
 
 
-                    <!-- Designation From -->
+                    <!-- DESIGNATION FROM -->
 
                     <div class="mb-3">
 
-                        <label class="form-label">Designation From</label>
+                        <label class="form-label">
+                            Designation From
+                        </label>
 
                         <asp:DropDownList ID="ddlEditDesignationFrom"
                             runat="server"
@@ -241,11 +319,13 @@
                     </div>
 
 
-                    <!-- Designation To -->
+                    <!-- DESIGNATION TO -->
 
                     <div class="mb-3">
 
-                        <label class="form-label">Designation To</label>
+                        <label class="form-label">
+                            Designation To
+                        </label>
 
                         <asp:DropDownList ID="ddlEditDesignationTo"
                             runat="server"
@@ -255,11 +335,13 @@
                     </div>
 
 
-                    <!-- Promotion Date -->
+                    <!-- PROMOTION DATE -->
 
                     <div class="mb-3">
 
-                        <label class="form-label">Promotion Date</label>
+                        <label class="form-label">
+                            Promotion Date
+                        </label>
 
                         <asp:TextBox ID="txtEditPromotionDate"
                             runat="server"
@@ -270,7 +352,7 @@
                     </div>
 
 
-                    <!-- Update Button -->
+                    <!-- UPDATE BUTTON -->
 
                     <asp:Button ID="btnUpdatePromotion"
                         runat="server"
@@ -287,72 +369,274 @@
     </div>
 
 
-    <!-- DataTable Script -->
+    <!-- DATATABLE, SORTING AND DATE FILTER -->
 
-    <script>
-window.addEventListener('load', function () {
+    <script type="text/javascript">
 
-    // @ts-ignore
-    var jq = window.jQuery;
+        window.addEventListener('load', function () {
 
-    if (jq && jq.fn && jq.fn.DataTable) {
+            var jq = window.jQuery;
 
-        if (!jq.fn.DataTable.isDataTable('#promotionTable')) {
+            // CHECK DATATABLES
+            if (!jq || !jq.fn || !jq.fn.DataTable) {
 
-            jq('#promotionTable').DataTable({
-                paging: true,
-                searching: true,
-                ordering: true,
-                lengthChange: true,
-                pageLength: 10,
+                console.error("DataTables is not loaded.");
 
-                language: {
-                    lengthMenu: "Show _MENU_ entries"
+                return;
+            }
+
+
+            // INITIALIZE DATATABLE
+
+            var table;
+
+            if (jq.fn.DataTable.isDataTable('#promotionTable')) {
+
+                table = jq('#promotionTable').DataTable();
+
+            }
+            else {
+
+                table = jq('#promotionTable').DataTable({
+
+                    paging: true,
+                    searching: true,
+                    ordering: true,
+                    lengthChange: true,
+                    pageLength: 10,
+
+                    order: [[3, 'desc']],
+
+                    language: {
+                        lengthMenu: "Show _MENU_ entries"
+                    }
+
+                });
+
+            }
+
+
+            // SORT BY ASCENDING / DESCENDING
+
+            document.addEventListener('click', function (e) {
+
+                var sortItem = e.target.closest('[data-sort]');
+
+                if (!sortItem) {
+                    return;
                 }
+
+                e.preventDefault();
+
+                var direction =
+                    sortItem.getAttribute('data-sort');
+
+                document.getElementById('sortLabel').textContent =
+                    sortItem.textContent.trim();
+
+                // Column 3 = Promotion Date
+                table.order([3, direction]).draw();
+
             });
 
-        }
-    }
 
-});
-</script>
+            // DATE FILTER
 
-
-    <!-- Edit and Delete Scripts -->
+            var selectedFilter = 'all';
 
 
-<script>
+            // CUSTOM DATE FILTER
 
-// @ts-ignore
+            jq.fn.dataTable.ext.search.push(
+
+                function (settings, data, dataIndex) {
+
+                    if (settings.nTable.id !== 'promotionTable') {
+                        return true;
+                    }
+
+                    if (selectedFilter === 'all') {
+                        return true;
+                    }
+
+                    // Promotion Date column
+                    // Format: yyyy-MM-dd
+
+                    var value = data[3];
+
+                    if (!value) {
+                        return false;
+                    }
+
+                    var parts = value.trim().split('-');
+
+                    if (parts.length !== 3) {
+                        return false;
+                    }
+
+                    var promotionDate = new Date(
+                        parseInt(parts[0], 10),
+                        parseInt(parts[1], 10) - 1,
+                        parseInt(parts[2], 10)
+                    );
+
+                    var today = new Date();
+
+                    today.setHours(0, 0, 0, 0);
+
+
+                    // TODAY
+
+                    if (selectedFilter === 'today') {
+
+                        return promotionDate.getTime() ===
+                            today.getTime();
+
+                    }
+
+
+                    // TOMORROW
+
+                    if (selectedFilter === 'tomorrow') {
+
+                        var tomorrow = new Date(today);
+
+                        tomorrow.setDate(
+                            today.getDate() + 1
+                        );
+
+                        return promotionDate.getTime() ===
+                            tomorrow.getTime();
+
+                    }
+
+
+                    // LAST 7 DAYS
+
+                    if (selectedFilter === 'last7days') {
+
+                        var last7Days = new Date(today);
+
+                        last7Days.setDate(
+                            today.getDate() - 6
+                        );
+
+                        return promotionDate >= last7Days &&
+                               promotionDate <= today;
+
+                    }
+
+
+                    // LAST MONTH
+
+                    if (selectedFilter === 'lastmonth') {
+
+                        var firstDayThisMonth = new Date(
+                            today.getFullYear(),
+                            today.getMonth(),
+                            1
+                        );
+
+                        var firstDayLastMonth = new Date(
+                            today.getFullYear(),
+                            today.getMonth() - 1,
+                            1
+                        );
+
+                        return promotionDate >= firstDayLastMonth &&
+                               promotionDate < firstDayThisMonth;
+
+                    }
+
+                    return true;
+
+                }
+
+            );
+
+
+            // FILTER BY DATE CLICK
+
+            document.addEventListener('click', function (e) {
+
+                var filterItem = e.target.closest('[data-filter]');
+
+                if (!filterItem) {
+                    return;
+                }
+
+                e.preventDefault();
+
+                selectedFilter =
+                    filterItem.getAttribute('data-filter');
+
+                document.getElementById('dateFilterLabel').textContent =
+                    filterItem.textContent.trim();
+
+                table.draw();
+
+            });
+
+        });
+
+    </script>
+
+
+    <!-- EDIT AND DELETE SCRIPTS -->
+
+    <script type="text/javascript">
+
+// EDIT PROMOTION
+
 function openEditPromotion(id) {
 
-    var hf = document.getElementById("hfSelectedPromotionId");
-    var btn = document.getElementById("btnLoadPromotion");
+    var hf = document.getElementById(
+        "hfSelectedPromotionId"
+    );
+
+    var btn = document.getElementById(
+        "btnLoadPromotion"
+    );
 
     if (hf && btn) {
-        // @ts-ignore
+
         hf.value = id;
+
         btn.click();
+
     }
+
 }
 
-// @ts-ignore
+
+// DELETE PROMOTION
+
 function deletePromotion(id) {
 
-    if (confirm("Are you sure you want to delete this promotion?")) {
+    if (confirm(
+        "Are you sure you want to delete this promotion?"
+    )) {
 
-        var hf = document.getElementById("hfDeletePromotionId");
-        var btn = document.getElementById("btnDeletePromotion");
+        var hf = document.getElementById(
+            "hfDeletePromotionId"
+        );
+
+        var btn = document.getElementById(
+            "btnDeletePromotion"
+        );
 
         if (hf && btn) {
-            // @ts-ignore
+
             hf.value = id;
+
             btn.click();
+
         }
+
     }
+
 }
 
 </script>
-
 
 </asp:Content>

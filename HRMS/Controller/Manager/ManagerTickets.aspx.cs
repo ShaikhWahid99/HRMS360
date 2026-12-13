@@ -20,7 +20,6 @@ namespace HRMS.Controller.Manager
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Load data only on the first page request
             if (!IsPostBack)
             {
                 LoadDashboard();
@@ -86,6 +85,10 @@ namespace HRMS.Controller.Manager
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
 
+                    // Pass logged-in manager ID
+                    cmd.Parameters.Add("@ManagerId", SqlDbType.Int).Value =
+                        managerId;
+
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
 
                     DataTable dt = new DataTable();
@@ -119,8 +122,9 @@ namespace HRMS.Controller.Manager
             using (SqlConnection con = new SqlConnection(conString))
             {
                 string query = @"
-                    SELECT UserId,
-                           FirstName + ' ' + LastName AS EmployeeName
+                    SELECT
+                        UserId,
+                        FirstName + ' ' + LastName AS EmployeeName
                     FROM [User]
                     WHERE RoleId = 10
                       AND Status = 'Active'
@@ -146,6 +150,60 @@ namespace HRMS.Controller.Manager
         }
 
         // =========================================
+        // COMMON ASSIGNMENT CONTROL METHOD
+        // =========================================
+
+        private void BindAssignmentControls(RepeaterItem item)
+        {
+            DataRowView row = item.DataItem as DataRowView;
+
+            int assignedTo = 0;
+
+            if (row != null &&
+                row.Row.Table.Columns.Contains("AssignedTo") &&
+                row["AssignedTo"] != DBNull.Value)
+            {
+                assignedTo = Convert.ToInt32(row["AssignedTo"]);
+            }
+
+            // Allow assignment when:
+            // 1. Ticket is not assigned to anyone.
+            // 2. Ticket is assigned directly to this manager by Admin.
+
+            bool canAssign =
+                assignedTo == 0 || assignedTo == managerId;
+
+            DropDownList ddl =
+                (DropDownList)item.FindControl("ddlAssignEmployee");
+
+            TextBox txtComment =
+                (TextBox)item.FindControl("txtAssignmentComment");
+
+            Button btn =
+                (Button)item.FindControl("btnAssignTicket");
+
+            if (ddl != null)
+            {
+                ddl.Visible = canAssign;
+
+                if (canAssign)
+                {
+                    BindEmployees(ddl);
+                }
+            }
+
+            if (txtComment != null)
+            {
+                txtComment.Visible = canAssign;
+            }
+
+            if (btn != null)
+            {
+                btn.Visible = canAssign;
+            }
+        }
+
+        // =========================================
         // CARD VIEW DROPDOWN
         // =========================================
 
@@ -155,33 +213,7 @@ namespace HRMS.Controller.Manager
             if (e.Item.ItemType == ListItemType.Item ||
                 e.Item.ItemType == ListItemType.AlternatingItem)
             {
-                DataRowView row = e.Item.DataItem as DataRowView;
-                bool isAssigned = false;
-
-                if (row != null && row.Row.Table.Columns.Contains("AssignedTo"))
-                {
-                    isAssigned = row["AssignedTo"] != DBNull.Value;
-                }
-
-                DropDownList ddl =
-                    (DropDownList)e.Item.FindControl("ddlAssignEmployee");
-                TextBox txtComment =
-                    (TextBox)e.Item.FindControl("txtAssignmentComment");
-                Button btn =
-                    (Button)e.Item.FindControl("btnAssignTicket");
-
-                if (ddl != null)
-                {
-                    ddl.Visible = !isAssigned;
-                    if (!isAssigned)
-                        BindEmployees(ddl);
-                }
-
-                if (txtComment != null)
-                    txtComment.Visible = !isAssigned;
-
-                if (btn != null)
-                    btn.Visible = !isAssigned;
+                BindAssignmentControls(e.Item);
             }
         }
 
@@ -195,33 +227,7 @@ namespace HRMS.Controller.Manager
             if (e.Item.ItemType == ListItemType.Item ||
                 e.Item.ItemType == ListItemType.AlternatingItem)
             {
-                DataRowView row = e.Item.DataItem as DataRowView;
-                bool isAssigned = false;
-
-                if (row != null && row.Row.Table.Columns.Contains("AssignedTo"))
-                {
-                    isAssigned = row["AssignedTo"] != DBNull.Value;
-                }
-
-                DropDownList ddl =
-                    (DropDownList)e.Item.FindControl("ddlAssignEmployee");
-                TextBox txtComment =
-                    (TextBox)e.Item.FindControl("txtAssignmentComment");
-                Button btn =
-                    (Button)e.Item.FindControl("btnAssignTicket");
-
-                if (ddl != null)
-                {
-                    ddl.Visible = !isAssigned;
-                    if (!isAssigned)
-                        BindEmployees(ddl);
-                }
-
-                if (txtComment != null)
-                    txtComment.Visible = !isAssigned;
-
-                if (btn != null)
-                    btn.Visible = !isAssigned;
+                BindAssignmentControls(e.Item);
             }
         }
 
@@ -252,6 +258,18 @@ namespace HRMS.Controller.Manager
                     this.GetType(),
                     "alert",
                     "alert('Please select an employee.');",
+                    true);
+
+                return;
+            }
+
+            if (hfTicketId == null ||
+                string.IsNullOrWhiteSpace(hfTicketId.Value))
+            {
+                ClientScript.RegisterStartupScript(
+                    this.GetType(),
+                    "ticketAlert",
+                    "alert('Ticket ID not found.');",
                     true);
 
                 return;
@@ -290,7 +308,8 @@ namespace HRMS.Controller.Manager
             if (message == "Ticket assigned successfully")
             {
                 // Save assignment comment if entered
-                if (!string.IsNullOrWhiteSpace(txtComment.Text))
+                if (txtComment != null &&
+                    !string.IsNullOrWhiteSpace(txtComment.Text))
                 {
                     using (SqlConnection con =
                         new SqlConnection(conString))
@@ -320,7 +339,7 @@ namespace HRMS.Controller.Manager
                     }
                 }
 
-                // Refresh after successful assignment
+                // Refresh ticket list and dashboard
                 LoadPendingTickets();
 
                 LoadDashboard();

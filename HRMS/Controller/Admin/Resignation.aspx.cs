@@ -10,7 +10,8 @@ namespace HRMS.Controller
 {
     public partial class Resignation : System.Web.UI.Page
     {
-        string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
+        string cs = ConfigurationManager
+            .ConnectionStrings["DBConn"].ConnectionString;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -21,200 +22,214 @@ namespace HRMS.Controller
             }
         }
 
-        // Display resignation records
+        // DISPLAY RESIGNATION RECORDS
         private void LoadResignations()
         {
             using (SqlConnection con = new SqlConnection(cs))
+            using (SqlCommand cmd = new SqlCommand(
+                "SP_GetResignations", con))
             {
-                using (SqlCommand cmd = new SqlCommand("SP_GetResignations", con))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandType = CommandType.StoredProcedure;
 
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
-                    DataTable dt = new DataTable();
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
 
-                    da.Fill(dt);
+                DataTable dt = new DataTable();
 
-                    rptResignations.DataSource = dt;
-                    rptResignations.DataBind();
-                }
+                da.Fill(dt);
+
+                rptResignations.DataSource = dt;
+                rptResignations.DataBind();
             }
         }
 
-        // Load employees into Edit dropdown
+        // LOAD EMPLOYEES INTO EDIT DROPDOWN
         private void LoadEmployees()
         {
             using (SqlConnection con = new SqlConnection(cs))
+            using (SqlCommand cmd = new SqlCommand(
+                "SP_GetEmployees", con))
             {
-                using (SqlCommand cmd = new SqlCommand("SP_GetEmployees", con))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandType = CommandType.StoredProcedure;
 
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
-                    DataTable dt = new DataTable();
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
 
-                    da.Fill(dt);
+                DataTable dt = new DataTable();
 
-                    ddlEditUser.DataSource = dt;
-                    ddlEditUser.DataTextField = "EmployeeName";
-                    ddlEditUser.DataValueField = "UserId";
-                    ddlEditUser.DataBind();
+                da.Fill(dt);
 
-                    ddlEditUser.Items.Insert(
-                        0,
-                        new ListItem("Select Employee", "")
-                    );
-                }
+                ddlEditUser.DataSource = dt;
+
+                ddlEditUser.DataTextField = "EmployeeName";
+
+                ddlEditUser.DataValueField = "UserId";
+
+                ddlEditUser.DataBind();
+
+                ddlEditUser.Items.Insert(
+                    0,
+                    new ListItem("Select Employee", "")
+                );
             }
         }
 
-        // Edit and Delete button events
+        // EDIT AND DELETE BUTTON EVENTS
         protected void rptResignations_ItemCommand(
             object source, RepeaterCommandEventArgs e)
         {
-            int resignationId = Convert.ToInt32(e.CommandArgument);
+            int resignationId =
+                Convert.ToInt32(e.CommandArgument);
 
             if (e.CommandName == "EditResignation")
             {
                 using (SqlConnection con = new SqlConnection(cs))
+                using (SqlCommand cmd = new SqlCommand(
+                    "SP_GetResignations", con))
                 {
-                    using (SqlCommand cmd = new SqlCommand("SP_GetResignations", con))
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+
+                    DataTable dt = new DataTable();
+
+                    da.Fill(dt);
+
+                    DataRow[] rows = dt.Select(
+                        "ResignationId = " + resignationId
+                    );
+
+                    if (rows.Length > 0)
                     {
-                        cmd.CommandType = CommandType.StoredProcedure;
+                        DataRow row = rows[0];
 
-                        SqlDataAdapter da = new SqlDataAdapter(cmd);
-                        DataTable dt = new DataTable();
+                        hfEditResignationId.Value =
+                            row["ResignationId"].ToString();
 
-                        da.Fill(dt);
+                        hfEditDepartmentId.Value =
+                            row["DepartmentId"].ToString();
 
-                        DataRow[] rows = dt.Select(
-                            "ResignationId = " + resignationId
+                        ddlEditUser.SelectedValue =
+                            row["UserID"].ToString();
+
+                        txtEditNoticeDate.Text =
+                            Convert.ToDateTime(row["NoticeDate"])
+                            .ToString("yyyy-MM-dd");
+
+                        txtEditResignDate.Text =
+                            Convert.ToDateTime(row["ResignDate"])
+                            .ToString("yyyy-MM-dd");
+
+                        txtEditReason.Text =
+                            row["Reason"].ToString();
+
+                        ScriptManager.RegisterStartupScript(
+                            this,
+                            this.GetType(),
+                            "OpenEditModal",
+                            "var modal = new bootstrap.Modal(" +
+                            "document.getElementById(" +
+                            "'editResignationModal'));" +
+                            "modal.show();",
+                            true
                         );
-
-                        if (rows.Length > 0)
-                        {
-                            DataRow row = rows[0];
-
-                            hfEditResignationId.Value =
-                                row["ResignationId"].ToString();
-
-                            hfEditDepartmentId.Value =
-                                row["DepartmentId"].ToString();
-
-                            ddlEditUser.SelectedValue =
-                                row["UserID"].ToString();
-
-                            txtEditNoticeDate.Text =
-                                Convert.ToDateTime(row["NoticeDate"])
-                                .ToString("yyyy-MM-dd");
-
-                            txtEditResignDate.Text =
-                                Convert.ToDateTime(row["ResignDate"])
-                                .ToString("yyyy-MM-dd");
-
-                            txtEditReason.Text =
-                                row["Reason"].ToString();
-
-                            ScriptManager.RegisterStartupScript(
-                                this,
-                                this.GetType(),
-                                "OpenEditModal",
-                                "var modal = new bootstrap.Modal(document.getElementById('editResignationModal')); modal.show();",
-                                true
-                            );
-                        }
                     }
                 }
             }
             else if (e.CommandName == "DeleteResignation")
             {
                 using (SqlConnection con = new SqlConnection(cs))
+                using (SqlCommand cmd = new SqlCommand(
+                    "SP_DeleteResignation", con))
                 {
-                    using (SqlCommand cmd = new SqlCommand("SP_DeleteResignation", con))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandType = CommandType.StoredProcedure;
 
-                        cmd.Parameters.AddWithValue(
-                            "@ResignationId",
-                            resignationId
-                        );
+                    cmd.Parameters.AddWithValue(
+                        "@ResignationId",
+                        resignationId
+                    );
 
-                        con.Open();
-                        cmd.ExecuteNonQuery();
-                    }
+                    con.Open();
+
+                    cmd.ExecuteNonQuery();
                 }
 
                 LoadResignations();
             }
         }
 
-        // Save edited resignation
+        // SAVE EDITED RESIGNATION
         protected void btnSaveResignationChanges_Click(
             object sender, EventArgs e)
         {
-
             if (string.IsNullOrEmpty(ddlEditUser.SelectedValue))
             {
                 ScriptManager.RegisterStartupScript(
-                    this, this.GetType(),
+                    this,
+                    this.GetType(),
                     "alert",
                     "alert('Please select an employee');",
                     true
                 );
+
                 return;
             }
+
             using (SqlConnection con = new SqlConnection(cs))
+            using (SqlCommand cmd = new SqlCommand(
+                "SP_UpdateResignation", con))
             {
-                using (SqlCommand cmd = new SqlCommand("SP_UpdateResignation", con))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandType = CommandType.StoredProcedure;
 
-                    cmd.Parameters.AddWithValue(
-                        "@ResignationId",
-                        Convert.ToInt32(hfEditResignationId.Value)
-                    );
+                cmd.Parameters.AddWithValue(
+                    "@ResignationId",
+                    Convert.ToInt32(hfEditResignationId.Value)
+                );
 
-                    cmd.Parameters.AddWithValue(
-                        "@UserID",
-                        Convert.ToInt32(ddlEditUser.SelectedValue)
-                    );
+                cmd.Parameters.AddWithValue(
+                    "@UserID",
+                    Convert.ToInt32(ddlEditUser.SelectedValue)
+                );
 
-                    cmd.Parameters.AddWithValue(
-                        "@DepartmentId",
-                        Convert.ToInt32(hfEditDepartmentId.Value)
-                    );
+                cmd.Parameters.AddWithValue(
+                    "@DepartmentId",
+                    Convert.ToInt32(hfEditDepartmentId.Value)
+                );
 
-                    cmd.Parameters.AddWithValue(
-                        "@NoticeDate",
-                        Convert.ToDateTime(txtEditNoticeDate.Text)
-                    );
+                cmd.Parameters.AddWithValue(
+                    "@NoticeDate",
+                    Convert.ToDateTime(txtEditNoticeDate.Text)
+                );
 
-                    cmd.Parameters.AddWithValue(
-                        "@ResignDate",
-                        Convert.ToDateTime(txtEditResignDate.Text)
-                    );
+                cmd.Parameters.AddWithValue(
+                    "@ResignDate",
+                    Convert.ToDateTime(txtEditResignDate.Text)
+                );
 
-                    cmd.Parameters.AddWithValue(
-                        "@Reason",
-                        txtEditReason.Text
-                    );
+                cmd.Parameters.AddWithValue(
+                    "@Reason",
+                    txtEditReason.Text
+                );
 
-                    con.Open();
-                    cmd.ExecuteNonQuery();
-                }
+                con.Open();
+
+                cmd.ExecuteNonQuery();
             }
 
             LoadResignations();
         }
+
+        // PROFILE PICTURE
         protected string GetProfilePicture(object imagePath)
         {
-            if (imagePath == null || imagePath == DBNull.Value ||
+            if (imagePath == null ||
+                imagePath == DBNull.Value ||
                 string.IsNullOrWhiteSpace(imagePath.ToString()))
             {
-                return ResolveUrl("~/Content/uploads/default.png");
+                return ResolveUrl(
+                    "~/Content/uploads/default.png");
             }
 
-            return ResolveUrl("~/" + imagePath.ToString());
+            return ResolveUrl(
+                "~/" + imagePath.ToString());
         }
     }
 }
