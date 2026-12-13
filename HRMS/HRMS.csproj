@@ -2731,12 +2731,14 @@
     <Compile Include="Controller\Employee\ViewMyLeaveRequest.aspx.designer.cs">
       <DependentUpon>ViewMyLeaveRequest.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Interface\IAdminDashService.cs" />
     <Compile Include="Interface\IAdminDocNameService.cs" />
     <Compile Include="Interface\IAEventService.cs" />
     <Compile Include="Interface\IATrainerService.cs" />
     <Compile Include="Interface\IAuthService.cs" />
     <Compile Include="Interface\IDepartmentService.cs" />
     <Compile Include="Interface\IDesignationService.cs" />
+    <Compile Include="Interface\IEmpDashService.cs" />
     <Compile Include="Interface\IEmployeeDetailService.cs" />
     <Compile Include="Interface\IEmployeeService.cs" />
     <Compile Include="Interface\IOrganizationService.cs" />
@@ -2762,6 +2764,7 @@
     <Compile Include="Models\BankDetail.cs" />
     <Compile Include="Models\Category.cs" />
     <Compile Include="Models\Chat.cs" />
+    <Compile Include="Models\DashboardModels.cs" />
     <Compile Include="Models\Deduction.cs" />
     <Compile Include="Models\DeductionType.cs" />
     <Compile Include="Models\Department.cs" />
@@ -2772,6 +2775,7 @@
     <Compile Include="Models\EducationDetail.cs" />
     <Compile Include="Models\EducationDetails.cs" />
     <Compile Include="Models\EFileUpload.cs" />
+    <Compile Include="Models\EmpDashData.cs" />
     <Compile Include="Models\EmployeeBankDetails.cs" />
     <Compile Include="Models\EmployeeDeductions.cs" />
     <Compile Include="Models\EmployeeEarnings.cs" />
@@ -2807,12 +2811,14 @@
     <Compile Include="Models\TrainingUser.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AdminDashService.cs" />
     <Compile Include="Services\AdminDocNameService.cs" />
     <Compile Include="Services\AEventService.cs" />
     <Compile Include="Services\ATrainersService.cs" />
     <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\DepartmentService.cs" />
     <Compile Include="Services\DesignationService.cs" />
+    <Compile Include="Services\EmpDashService.cs" />
     <Compile Include="Services\EmployeeDetailService.cs" />
     <Compile Include="Services\EFileUploadService.cs" />
     <Compile Include="Services\EmployeeService.cs" />

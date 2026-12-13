@@ -20,8 +20,7 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "SELECT BankDetailId, BankName, AccountNumber, IFSCCode, BranchName, UserId " +
-                         "FROM EmployeeBankDetails WHERE UserId = " + userId + " ORDER BY BankDetailId DESC";
+            string sql = "exec sp_GetBankList " + userId;
             SqlCommand cmd = new SqlCommand(sql, con);
             SqlDataReader reader = cmd.ExecuteReader();
 
@@ -48,12 +47,12 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "INSERT INTO EmployeeBankDetails (BankName, AccountNumber, IFSCCode, BranchName, UserId) VALUES ('" +
-                         bank.BankName.Replace("'", "''") + "', '" +
-                         bank.AccountNumber.Replace("'", "''") + "', '" +
-                         bank.IFSCCode.Replace("'", "''") + "', '" +
-                         bank.BranchName.Replace("'", "''") + "', " +
-                         bank.UserId + ")";
+            string sql = "exec sp_AddBank '" +
+                         bank.BankName.Replace("'", "''") + "','" +
+                         bank.AccountNumber.Replace("'", "''") + "','" +
+                         bank.IFSCCode.Replace("'", "''") + "','" +
+                         bank.BranchName.Replace("'", "''") + "'," +
+                         bank.UserId;
 
             SqlCommand cmd = new SqlCommand(sql, con);
             cmd.ExecuteNonQuery();
@@ -68,12 +67,13 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "UPDATE EmployeeBankDetails SET " +
-                         "BankName = '" + bank.BankName.Replace("'", "''") + "', " +
-                         "AccountNumber = '" + bank.AccountNumber.Replace("'", "''") + "', " +
-                         "IFSCCode = '" + bank.IFSCCode.Replace("'", "''") + "', " +
-                         "BranchName = '" + bank.BranchName.Replace("'", "''") + "' " +
-                         "WHERE BankDetailId = " + bank.BankDetailId + " AND UserId = " + bank.UserId;
+            string sql = "exec sp_UpdateBank " +
+                         bank.BankDetailId + "," +
+                         bank.UserId + ",'" +
+                         bank.BankName.Replace("'", "''") + "','" +
+                         bank.AccountNumber.Replace("'", "''") + "','" +
+                         bank.IFSCCode.Replace("'", "''") + "','" +
+                         bank.BranchName.Replace("'", "''") + "'";
 
             SqlCommand cmd = new SqlCommand(sql, con);
             cmd.ExecuteNonQuery();
@@ -91,8 +91,7 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "SELECT FamilyDetailId, Name, Relation, DateOfBirth, phone, UserId " +
-                         "FROM EmployeeFamilyDetails WHERE UserId = " + userId + " ORDER BY FamilyDetailId DESC";
+            string sql = "exec sp_GetFamily " + userId;
             SqlCommand cmd = new SqlCommand(sql, con);
             SqlDataReader reader = cmd.ExecuteReader();
 
@@ -119,12 +118,12 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "INSERT INTO EmployeeFamilyDetails (Name, Relation, DateOfBirth, phone, UserId) VALUES ('" +
-                         family.Name.Replace("'", "''") + "', '" +
-                         family.Relation.Replace("'", "''") + "', '" +
-                         family.DateOfBirth.ToString("yyyy-MM-dd") + "', '" +
-                         family.phone.Replace("'", "''") + "', " +
-                         family.UserId + ")";
+            string sql = "exec sp_AddFamily '" +
+                         family.Name.Replace("'", "''") + "','" +
+                         family.Relation.Replace("'", "''") + "','" +
+                         family.DateOfBirth.ToString("yyyy-MM-dd") + "','" +
+                         family.phone.Replace("'", "''") + "'," +
+                         family.UserId;
 
             SqlCommand cmd = new SqlCommand(sql, con);
             cmd.ExecuteNonQuery();
@@ -139,12 +138,13 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "UPDATE EmployeeFamilyDetails SET " +
-                         "Name = '" + family.Name.Replace("'", "''") + "', " +
-                         "Relation = '" + family.Relation.Replace("'", "''") + "', " +
-                         "DateOfBirth = '" + family.DateOfBirth.ToString("yyyy-MM-dd") + "', " +
-                         "phone = '" + family.phone.Replace("'", "''") + "' " +
-                         "WHERE FamilyDetailId = " + family.FamilyDetailId + " AND UserId = " + family.UserId;
+            string sql = "exec sp_UpdateFamily " +
+                         family.FamilyDetailId + "," +
+                         family.UserId + ",'" +
+                         family.Name.Replace("'", "''") + "','" +
+                         family.Relation.Replace("'", "''") + "','" +
+                         family.DateOfBirth.ToString("yyyy-MM-dd") + "','" +
+                         family.phone.Replace("'", "''") + "'";
 
             SqlCommand cmd = new SqlCommand(sql, con);
             cmd.ExecuteNonQuery();
@@ -162,8 +162,7 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "SELECT EducationDetailsId, EducationType, UniversityName, UserId, startdate, enddate " +
-                         "FROM EducationDetails WHERE UserId = " + userId + " ORDER BY EducationDetailsId DESC";
+            string sql = "exec sp_GetEducation " + userId;
             SqlCommand cmd = new SqlCommand(sql, con);
             SqlDataReader reader = cmd.ExecuteReader();
 
@@ -204,12 +203,12 @@ namespace HRMS.Services
             if (education.enddate.HasValue)
                 endValue = "'" + education.enddate.Value.ToString("yyyy-MM-dd") + "'";
 
-            string sql = "INSERT INTO EducationDetails (EducationType, UniversityName, UserId, startdate, enddate) VALUES ('" +
-                         education.EducationType.Replace("'", "''") + "', '" +
-                         education.UniversityName.Replace("'", "''") + "', " +
-                         education.UserId + ", " +
-                         startValue + ", " +
-                         endValue + ")";
+            string sql = "exec sp_AddEducation '" +
+                         education.EducationType.Replace("'", "''") + "','" +
+                         education.UniversityName.Replace("'", "''") + "'," +
+                         education.UserId + "," +
+                         startValue + "," +
+                         endValue;
 
             SqlCommand cmd = new SqlCommand(sql, con);
             cmd.ExecuteNonQuery();
@@ -233,12 +232,13 @@ namespace HRMS.Services
             if (education.enddate.HasValue)
                 endValue = "'" + education.enddate.Value.ToString("yyyy-MM-dd") + "'";
 
-            string sql = "UPDATE EducationDetails SET " +
-                         "EducationType = '" + education.EducationType.Replace("'", "''") + "', " +
-                         "UniversityName = '" + education.UniversityName.Replace("'", "''") + "', " +
-                         "startdate = " + startValue + ", " +
-                         "enddate = " + endValue + " " +
-                         "WHERE EducationDetailsId = " + education.EducationDetailsId + " AND UserId = " + education.UserId;
+            string sql = "exec sp_UpdateEducation " +
+                         education.EducationDetailsId + "," +
+                         education.UserId + ",'" +
+                         education.EducationType.Replace("'", "''") + "','" +
+                         education.UniversityName.Replace("'", "''") + "'," +
+                         startValue + "," +
+                         endValue;
 
             SqlCommand cmd = new SqlCommand(sql, con);
             cmd.ExecuteNonQuery();
@@ -256,8 +256,7 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "SELECT ExperienceId, DesignationName, FromDate, ToDate, UserId, CompanyName " +
-                         "FROM Experience WHERE UserId = " + userId + " ORDER BY ExperienceId DESC";
+            string sql = "exec sp_GetExperience " + userId;
             SqlCommand cmd = new SqlCommand(sql, con);
             SqlDataReader reader = cmd.ExecuteReader();
 
@@ -288,12 +287,12 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "INSERT INTO Experience (DesignationName, FromDate, ToDate, UserId, CompanyName) VALUES ('" +
-                         experience.DesignationName.Replace("'", "''") + "', '" +
-                         experience.FromDate.ToString("yyyy-MM-dd") + "', '" +
-                         experience.ToDate.ToString("yyyy-MM-dd") + "', " +
-                         experience.UserId + ", '" +
-                         experience.CompanyName.Replace("'", "''") + "')";
+            string sql = "exec sp_AddExperience '" +
+                         experience.DesignationName.Replace("'", "''") + "','" +
+                         experience.FromDate.ToString("yyyy-MM-dd") + "','" +
+                         experience.ToDate.ToString("yyyy-MM-dd") + "'," +
+                         experience.UserId + ",'" +
+                         experience.CompanyName.Replace("'", "''") + "'";
 
             SqlCommand cmd = new SqlCommand(sql, con);
             cmd.ExecuteNonQuery();
@@ -307,12 +306,13 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "UPDATE Experience SET " +
-                         "DesignationName = '" + experience.DesignationName.Replace("'", "''") + "', " +
-                         "CompanyName = '" + experience.CompanyName.Replace("'", "''") + "', " +
-                         "FromDate = '" + experience.FromDate.ToString("yyyy-MM-dd") + "', " +
-                         "ToDate = '" + experience.ToDate.ToString("yyyy-MM-dd") + "' " +
-                         "WHERE ExperienceId = " + experience.ExperienceId + " AND UserId = " + experience.UserId;
+            string sql = "exec sp_UpdateExperience " +
+                         experience.ExperienceId + "," +
+                         experience.UserId + ",'" +
+                         experience.DesignationName.Replace("'", "''") + "','" +
+                         experience.CompanyName.Replace("'", "''") + "','" +
+                         experience.FromDate.ToString("yyyy-MM-dd") + "','" +
+                         experience.ToDate.ToString("yyyy-MM-dd") + "'";
 
             SqlCommand cmd = new SqlCommand(sql, con);
             cmd.ExecuteNonQuery();

@@ -17,7 +17,7 @@ namespace HRMS.Services
         public List<Organization> GetAllOrganizations()
         {
             List<Organization> list = new List<Organization>();
-            string sql = "SELECT OrganizationId, OrganizationName, OrganizationDescription, OrganizationAddress, OrganizationPhone, OrganizationEmail, OrganizationLogo FROM Organization ORDER BY OrganizationId DESC";
+            string sql = "exec sp_GetAllOrganizations";
 
             SqlConnection con = new SqlConnection(GetConnectionString());
             con.Open();
@@ -45,7 +45,7 @@ namespace HRMS.Services
         public Organization GetOrganizationById(int id)
         {
             Organization org = null;
-            string sql = "SELECT OrganizationId, OrganizationName, OrganizationDescription, OrganizationAddress, OrganizationPhone, OrganizationEmail, OrganizationLogo FROM Organization WHERE OrganizationId = " + id;
+            string sql = "exec sp_GetOrganizationById " + id;
 
             SqlConnection con = new SqlConnection(GetConnectionString());
             con.Open();
@@ -78,8 +78,8 @@ namespace HRMS.Services
             string email = (org.OrganizationEmail ?? "").Replace("'", "''");
             string logo = (org.OrganizationLogo ?? "").Replace("'", "''");
 
-            string sql = "INSERT INTO Organization (OrganizationName, OrganizationDescription, OrganizationAddress, OrganizationPhone, OrganizationEmail, OrganizationLogo) " +
-                         "VALUES ('" + name + "', '" + desc + "', '" + addr + "', '" + phone + "', '" + email + "', '" + logo + "')";
+            string sql = "exec sp_AddOrganization '" + name + "','" + desc + "','" + addr + "','" +
+                         phone + "','" + email + "','" + logo + "'";
 
             SqlConnection con = new SqlConnection(GetConnectionString());
             con.Open();
@@ -99,14 +99,8 @@ namespace HRMS.Services
             string email = (org.OrganizationEmail ?? "").Replace("'", "''");
             string logo = (org.OrganizationLogo ?? "").Replace("'", "''");
 
-            string sql = "UPDATE Organization SET " +
-                         "OrganizationName = '" + name + "', " +
-                         "OrganizationDescription = '" + desc + "', " +
-                         "OrganizationAddress = '" + addr + "', " +
-                         "OrganizationPhone = '" + phone + "', " +
-                         "OrganizationEmail = '" + email + "', " +
-                         "OrganizationLogo = '" + logo + "' " +
-                         "WHERE OrganizationId = " + org.OrganizationId;
+            string sql = "exec sp_UpdateOrganization " + org.OrganizationId + ",'" + name + "','" +
+                         desc + "','" + addr + "','" + phone + "','" + email + "','" + logo + "'";
 
             SqlConnection con = new SqlConnection(GetConnectionString());
             con.Open();
@@ -119,7 +113,7 @@ namespace HRMS.Services
 
         public bool DeleteOrganization(int id)
         {
-            string sql = "DELETE FROM Organization WHERE OrganizationId = " + id;
+            string sql = "exec sp_DeleteOrganization " + id;
 
             SqlConnection con = new SqlConnection(GetConnectionString());
             con.Open();

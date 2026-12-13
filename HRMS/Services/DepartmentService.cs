@@ -15,24 +15,10 @@ namespace HRMS.Services
         {
             List<Department> departments = new List<Department>();
 
-            string sql = "SELECT DepartmentId, Name, NoOfEmployee, Status, CreatedAt, CreatedBy, ModifiedBy, ModifiedAt FROM Departments WHERE 1=1";
-
-            if (status == "Active" || status == "Inactive")
-                sql += " AND Status = '" + status + "'";
-
-            if (sortBy == "Last7Days")
-                sql += " AND CreatedAt >= DATEADD(DAY, -7, GETDATE())";
-            else if (sortBy == "LastMonth")
-                sql += " AND CreatedAt >= DATEADD(MONTH, -1, GETDATE())";
-
-            if (sortBy == "Ascending")
-                sql += " ORDER BY Name ASC";
-            else if (sortBy == "Descending")
-                sql += " ORDER BY Name DESC";
-            else if (sortBy == "RecentlyAdded")
-                sql += " ORDER BY CreatedAt DESC";
-            else
-                sql += " ORDER BY DepartmentId DESC";
+            // empty text means "no filter" / "default sort"
+            string safeStatus = (status ?? "").Replace("'", "''");
+            string safeSort = (sortBy ?? "").Replace("'", "''");
+            string sql = "exec sp_GetDepartments '" + safeStatus + "','" + safeSort + "'";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -60,7 +46,7 @@ namespace HRMS.Services
         public bool DepartmentExists(string name, int excludeId)
         {
             string safeName = name.Replace("'", "''");
-            string sql = "SELECT COUNT(*) FROM Departments WHERE Name = '" + safeName + "' AND DepartmentId <> " + excludeId;
+            string sql = "exec sp_DepartmentExists '" + safeName + "'," + excludeId;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -74,8 +60,9 @@ namespace HRMS.Services
         public int AddDepartment(Department department)
         {
             string safeName = department.Name.Replace("'", "''");
-            string sql = "INSERT INTO Departments (Name, Status, CreatedAt, CreatedBy) VALUES ('"
-                         + safeName + "', '" + department.Status + "', GETDATE(), '" + department.CreatedBy + "')";
+            string safeStatus = (department.Status ?? "").Replace("'", "''");
+            string safeCreatedBy = (department.CreatedBy ?? "").Replace("'", "''");
+            string sql = "exec sp_AddDepartment '" + safeName + "','" + safeStatus + "','" + safeCreatedBy + "'";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -89,8 +76,9 @@ namespace HRMS.Services
         public int UpdateDepartment(Department department)
         {
             string safeName = department.Name.Replace("'", "''");
-            string sql = "UPDATE Departments SET Name = '" + safeName + "', Status = '" + department.Status
-                         + "', ModifiedBy = '" + department.ModifiedBy + "', ModifiedAt = GETDATE() WHERE DepartmentId = " + department.DepartmentId;
+            string safeStatus = (department.Status ?? "").Replace("'", "''");
+            string safeModifiedBy = (department.ModifiedBy ?? "").Replace("'", "''");
+            string sql = "exec sp_UpdateDepartment " + department.DepartmentId + ",'" + safeName + "','" + safeStatus + "','" + safeModifiedBy + "'";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -103,7 +91,7 @@ namespace HRMS.Services
 
         public int DeleteDepartment(int departmentId)
         {
-            string sql = "DELETE FROM Departments WHERE DepartmentId = " + departmentId;
+            string sql = "exec sp_DeleteDepartment " + departmentId;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();

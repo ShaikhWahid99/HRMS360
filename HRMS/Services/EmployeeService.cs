@@ -21,80 +21,20 @@ namespace HRMS.Services
         {
             List<User> list = new List<User>();
 
-            string sql = @"SELECT
-                           U.UserId,
-                           U.FirstName,
-                           U.LastName,
-                           U.Email,
-                           U.PhoneNumber,
-                           U.RoleId,
-                           U.DepartmentId,
-                           U.DesignationtId,
-                           U.DateOfJoining,
-                           U.DateOfBirth,
-                           U.Gender,
-                           U.Address,
-                           U.AboutEmployee,
-                           U.ProfilePicture,
-                           U.ReportingManager,
-                           U.Status,
-                           U.CreatedAt,
-                           U.CreatedBy,
-                           U.ModifiedBy,
-                           U.ModifiedAt,
-                           R.RoleName,
-                           D.Name AS DepartmentName,
-                           DS.Name AS DesignationName
-                           FROM [User] U
-                           LEFT JOIN [Role] R ON U.RoleId = R.RoleId
-                           LEFT JOIN Departments D ON U.DepartmentId = D.DepartmentId
-                           LEFT JOIN Designations DS ON U.DesignationtId = DS.DesignationId
-                           WHERE 1=1 ";
-
+            // dates: NULL when empty, otherwise 'yyyy-MM-dd'
+            string startValue = "NULL";
             if (startDate.HasValue)
-            {
-                sql += " AND U.DateOfJoining >= '" +
-                    startDate.Value.ToString("yyyy-MM-dd") + "' ";
-            }
+                startValue = "'" + startDate.Value.ToString("yyyy-MM-dd") + "'";
 
+            string endValue = "NULL";
             if (endDate.HasValue)
-            {
-                sql += " AND U.DateOfJoining < '" +
-                    endDate.Value.AddDays(1).ToString("yyyy-MM-dd") + "' ";
-            }
+                endValue = "'" + endDate.Value.ToString("yyyy-MM-dd") + "'";
 
-            if (designationId > 0)
-            {
-                sql += " AND U.DesignationtId = " + designationId;
-            }
+            string safeStatus = (status ?? "").Replace("'", "''");
+            string safeSort = (sortBy ?? "").Replace("'", "''");
 
-            if (status == "Active" || status == "Inactive")
-            {
-                sql += " AND U.Status = '" + status + "' ";
-            }
-
-            if (sortBy == "Ascending")
-            {
-                sql += " ORDER BY U.FirstName ASC ";
-            }
-            else if (sortBy == "Descending")
-            {
-                sql += " ORDER BY U.FirstName DESC ";
-            }
-            else if (sortBy == "Last7Days")
-            {
-                sql += " AND U.CreatedAt >= DATEADD(DAY, -7, GETDATE()) ";
-                sql += " ORDER BY U.CreatedAt DESC ";
-            }
-            else if (sortBy == "LastMonth")
-            {
-                sql += @" AND U.CreatedAt >= DATEADD(MONTH, -1, GETDATE())
-                          ORDER BY U.CreatedAt DESC ";
-            }
-            else
-            {
-                sql += " ORDER BY U.UserId DESC ";
-            }
+            string sql = "exec sp_GetEmployees " + startValue + "," + endValue + "," +
+                         designationId + ",'" + safeStatus + "','" + safeSort + "'";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -164,8 +104,7 @@ namespace HRMS.Services
         {
             List<Role> list = new List<Role>();
 
-            string sql = "SELECT RoleId, RoleName FROM [Role] " +
-                         "WHERE Status = 'Active' ORDER BY RoleName";
+            string sql = "exec sp_GetActiveRoleList";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -194,8 +133,7 @@ namespace HRMS.Services
         {
             List<Department> list = new List<Department>();
 
-            string sql = "SELECT DepartmentId, Name FROM Departments " +
-                         "WHERE Status = 'Active' ORDER BY Name";
+            string sql = "exec sp_GetActiveDepartmentList";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -224,8 +162,7 @@ namespace HRMS.Services
         {
             List<Designation> list = new List<Designation>();
 
-            string sql = "SELECT DesignationId, Name FROM Designations " +
-                         "WHERE status = 'Active' ORDER BY Name";
+            string sql = "exec sp_GetActiveDesignationList";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -254,12 +191,7 @@ namespace HRMS.Services
         {
             List<User> list = new List<User>();
 
-            string sql = @"SELECT U.UserId, U.FirstName, U.LastName
-                           FROM [User] U
-                           INNER JOIN [Role] R ON U.RoleId = R.RoleId
-                           WHERE R.RoleName = 'Manager'
-                           AND U.Status = 'Active'
-                           ORDER BY U.FirstName";
+            string sql = "exec sp_GetManagers";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -289,9 +221,7 @@ namespace HRMS.Services
         {
             string safeEmail = email.Replace("'", "''");
 
-            string sql = "SELECT COUNT(*) FROM [User] " +
-                         "WHERE Email = '" + safeEmail + "' " +
-                         "AND UserId <> " + excludeUserId;
+            string sql = "exec sp_EmailExists '" + safeEmail + "'," + excludeUserId;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -336,17 +266,13 @@ namespace HRMS.Services
             string joiningDate = employee.DateOfJoining.ToString("yyyy-MM-dd");
             string birthDate = employee.DateOfBirth.ToString("yyyy-MM-dd");
 
-            string sql = "INSERT INTO [User] " +
-                         "(FirstName, LastName, Email, PasswordHash, PhoneNumber, " +
-                         "RoleId, DepartmentId, DesignationtId, DateOfJoining, " +
-                         "DateOfBirth, Gender, Address, AboutEmployee, ProfilePicture, " +
-                         "ReportingManager, CreatedAt, CreatedBy, Status) VALUES (" +
-                         "'" + firstName + "', '" + lastName + "', '" + email + "', '" +
-                         password + "', '" + phone + "', " + employee.RoleId + ", " +
-                         departmentId + ", " + designationId + ", '" + joiningDate +
-                         "', '" + birthDate + "', '" + gender + "', '" + address +
-                         "', '" + about + "', '" + image + "', " + manager +
-                         ", GETDATE(), " + createdBy + ", '" + status + "')";
+            string sql = "exec sp_AddEmployee " +
+                         "'" + firstName + "','" + lastName + "','" + email + "','" +
+                         password + "','" + phone + "'," + employee.RoleId + "," +
+                         departmentId + "," + designationId + ",'" + joiningDate + "','" +
+                         birthDate + "','" + gender + "','" + address + "','" +
+                         about + "','" + image + "'," + manager + "," +
+                         createdBy + ",'" + status + "'";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -384,36 +310,19 @@ namespace HRMS.Services
                 ? "NULL"
                 : "'" + employee.ModifiedBy.Replace("'", "''") + "'";
 
-            string sql = "UPDATE [User] SET " +
-                         "FirstName = '" + firstName + "', " +
-                         "LastName = '" + lastName + "', " +
-                         "Email = '" + email + "', " +
-                         "PhoneNumber = '" + phone + "', " +
-                         "RoleId = " + employee.RoleId + ", " +
-                         "DepartmentId = " + departmentId + ", " +
-                         "DesignationtId = " + designationId + ", " +
-                         "DateOfJoining = '" + employee.DateOfJoining.ToString("yyyy-MM-dd") + "', " +
-                         "DateOfBirth = '" + employee.DateOfBirth.ToString("yyyy-MM-dd") + "', " +
-                         "Gender = '" + gender + "', " +
-                         "Address = '" + address + "', " +
-                         "AboutEmployee = '" + about + "', " +
-                         "ProfilePicture = '" + image + "', " +
-                         "ReportingManager = " + manager + ", " +
-                         "Status = '" + status + "', " +
-                         "ModifiedBy = " + modifiedBy + ", " +
-                         "ModifiedAt = GETDATE() " +
-                         "WHERE UserId = " + employee.UserId;
-
-            // Update password only when a new password is supplied
+            // Password: NULL when empty, so the old password stays
+            string password = "NULL";
             if (!string.IsNullOrWhiteSpace(employee.PasswordHash))
-            {
-                string password = employee.PasswordHash.Replace("'", "''");
+                password = "'" + employee.PasswordHash.Replace("'", "''") + "'";
 
-                sql = sql.Replace(
-                    "ModifiedAt = GETDATE()",
-                    "PasswordHash = '" + password + "', ModifiedAt = GETDATE()"
-                );
-            }
+            string sql = "exec sp_UpdateEmployee " + employee.UserId + "," +
+                         "'" + firstName + "','" + lastName + "','" + email + "'," +
+                         password + ",'" + phone + "'," + employee.RoleId + "," +
+                         departmentId + "," + designationId + ",'" +
+                         employee.DateOfJoining.ToString("yyyy-MM-dd") + "','" +
+                         employee.DateOfBirth.ToString("yyyy-MM-dd") + "','" +
+                         gender + "','" + address + "','" + about + "','" +
+                         image + "'," + manager + ",'" + status + "'," + modifiedBy;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -427,7 +336,7 @@ namespace HRMS.Services
         // Delete employee
         public void DeleteEmployee(int userId)
         {
-            string sql = "DELETE FROM [User] WHERE UserId = " + userId;
+            string sql = "exec sp_DeleteEmployee " + userId;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -441,7 +350,7 @@ namespace HRMS.Services
         // Total employees
         public int GetTotalEmployeeCount()
         {
-            string sql = "SELECT COUNT(*) FROM [User]";
+            string sql = "exec sp_GetTotalEmployeeCount";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -458,7 +367,7 @@ namespace HRMS.Services
         // Active employees
         public int GetActiveEmployeeCount()
         {
-            string sql = "SELECT COUNT(*) FROM [User] WHERE Status = 'Active'";
+            string sql = "exec sp_GetActiveEmployeeCount";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -475,7 +384,7 @@ namespace HRMS.Services
         // Inactive employees
         public int GetInactiveEmployeeCount()
         {
-            string sql = "SELECT COUNT(*) FROM [User] WHERE Status = 'Inactive'";
+            string sql = "exec sp_GetInactiveEmployeeCount";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -492,11 +401,7 @@ namespace HRMS.Services
         // Employees who joined during the current month
         public int GetNewJoinerCount()
         {
-            string sql = @"SELECT COUNT(*) FROM [User]
-                           WHERE DateOfJoining >=
-                           DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1)
-                           AND DateOfJoining < DATEADD(MONTH, 1,
-                           DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1))";
+            string sql = "exec sp_GetNewJoinerCount";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();

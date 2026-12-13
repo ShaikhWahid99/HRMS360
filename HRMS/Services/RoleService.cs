@@ -16,46 +16,10 @@ namespace HRMS.Services
         {
             List<Role> list = new List<Role>();
 
-            string sql = @"SELECT RoleId, RoleName, Status,
-                           CreatedAt, CreatedBy, ModifiedBy, ModifiedAt
-                           FROM [Role] WHERE 1=1 ";
-
-            // Status filter
-            if (status == "Active")
-            {
-                sql += " AND Status = 'Active' ";
-            }
-            else if (status == "Inactive")
-            {
-                sql += " AND Status = 'Inactive' ";
-            }
-
-            // Date filters
-            if (sortBy == "LastMonth")
-            {
-                sql += @" AND CreatedAt >= DATEADD(MONTH, -1,
-                           DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1))
-                           AND CreatedAt < DATEFROMPARTS(YEAR(GETDATE()),
-                           MONTH(GETDATE()), 1) ";
-            }
-            else if (sortBy == "Last7Days")
-            {
-                sql += " AND CreatedAt >= DATEADD(DAY, -7, GETDATE()) ";
-            }
-
-            // Sorting
-            if (sortBy == "Ascending")
-            {
-                sql += " ORDER BY RoleName ASC ";
-            }
-            else if (sortBy == "Descending")
-            {
-                sql += " ORDER BY RoleName DESC ";
-            }
-            else
-            {
-                sql += " ORDER BY CreatedAt DESC, RoleId DESC ";
-            }
+            // empty text means "no filter" / "default sort"
+            string safeStatus = (status ?? "").Replace("'", "''");
+            string safeSort = (sortBy ?? "").Replace("'", "''");
+            string sql = "exec sp_GetRoles '" + safeStatus + "','" + safeSort + "'";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -98,14 +62,12 @@ namespace HRMS.Services
             string roleName = role.RoleName.Replace("'", "''");
             string status = role.Status.Replace("'", "''");
 
+            // NULL without quotes, or the text inside quotes
             string createdBy = role.CreatedBy == null
                 ? "NULL"
                 : "'" + role.CreatedBy.Replace("'", "''") + "'";
 
-            string sql = "INSERT INTO [Role] " +
-                         "(RoleName, Status, CreatedAt, CreatedBy) " +
-                         "VALUES ('" + roleName + "', '" + status +
-                         "', GETDATE(), " + createdBy + ")";
+            string sql = "exec sp_AddRole '" + roleName + "','" + status + "'," + createdBy;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -126,12 +88,7 @@ namespace HRMS.Services
                 ? "NULL"
                 : "'" + role.ModifiedBy.Replace("'", "''") + "'";
 
-            string sql = "UPDATE [Role] SET " +
-                         "RoleName = '" + roleName + "', " +
-                         "Status = '" + status + "', " +
-                         "ModifiedBy = " + modifiedBy + ", " +
-                         "ModifiedAt = GETDATE() " +
-                         "WHERE RoleId = " + role.RoleId;
+            string sql = "exec sp_UpdateRole " + role.RoleId + ",'" + roleName + "','" + status + "'," + modifiedBy;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -145,7 +102,7 @@ namespace HRMS.Services
         // Delete role
         public void DeleteRole(int id)
         {
-            string sql = "DELETE FROM [Role] WHERE RoleId = " + id;
+            string sql = "exec sp_DeleteRole " + id;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();

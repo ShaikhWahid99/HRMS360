@@ -15,21 +15,7 @@ namespace HRMS.Services
         {
             List<Designation> list = new List<Designation>();
 
-            string sql = @"SELECT 
-                            D.DesignationId,
-                            D.DepartmentId,
-                            D.Name,
-                            ISNULL(D.NoOfEmployee, 0) AS NoOfEmployee,
-                            D.status,
-                            D.CreatedAt,
-                            D.CreatedBy,
-                            D.ModifiedBy,
-                            D.ModifiedAt,
-                            DP.Name AS DepartmentName
-                           FROM Designations D
-                           INNER JOIN Departments DP
-                           ON D.DepartmentId = DP.DepartmentId
-                           ORDER BY D.DesignationId";
+            string sql = "exec sp_GetDesignations";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -74,7 +60,7 @@ namespace HRMS.Services
         {
             List<Department> list = new List<Department>();
 
-            string sql = "SELECT DepartmentId, Name FROM Departments ORDER BY Name";
+            string sql = "exec sp_GetDepartmentList";
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -103,15 +89,13 @@ namespace HRMS.Services
             string name = designation.Name.Replace("'", "''");
             string status = designation.status.Replace("'", "''");
 
+            // NULL without quotes, or the text inside quotes
             string createdBy = designation.CreatedBy == null
                 ? "NULL"
                 : "'" + designation.CreatedBy.Replace("'", "''") + "'";
 
-            string sql = "INSERT INTO Designations " +
-                         "(DepartmentId, Name, NoOfEmployee, status, CreatedAt, CreatedBy) " +
-                         "VALUES (" + designation.DepartmentId + ", '" +
-                         name + "', 0, '" + status + "', GETDATE(), " +
-                         createdBy + ")";
+            string sql = "exec sp_AddDesignation " + designation.DepartmentId + ",'" +
+                         name + "','" + status + "'," + createdBy;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -131,13 +115,8 @@ namespace HRMS.Services
                 ? "NULL"
                 : "'" + designation.ModifiedBy.Replace("'", "''") + "'";
 
-            string sql = "UPDATE Designations SET " +
-                         "DepartmentId = " + designation.DepartmentId + ", " +
-                         "Name = '" + name + "', " +
-                         "status = '" + status + "', " +
-                         "ModifiedBy = " + modifiedBy + ", " +
-                         "ModifiedAt = GETDATE() " +
-                         "WHERE DesignationId = " + designation.DesignationId;
+            string sql = "exec sp_UpdateDesignation " + designation.DesignationId + "," +
+                         designation.DepartmentId + ",'" + name + "','" + status + "'," + modifiedBy;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
@@ -150,7 +129,7 @@ namespace HRMS.Services
 
         public void DeleteDesignation(int id)
         {
-            string sql = "DELETE FROM Designations WHERE DesignationId = " + id;
+            string sql = "exec sp_DeleteDesignation " + id;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();

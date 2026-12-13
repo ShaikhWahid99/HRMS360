@@ -18,14 +18,7 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "SELECT u.UserId, u.FirstName, u.LastName, u.Email, u.PhoneNumber, u.RoleId, " +
-                         "u.DepartmentId, u.DesignationtId, u.DateOfJoining, u.DateOfBirth, u.Gender, " +
-                         "u.Address, u.AboutEmployee, u.ProfilePicture, u.ReportingManager, u.Status, " +
-                         "d.Name AS DepartmentName, g.Name AS DesignationName " +
-                         "FROM [User] u " +
-                         "LEFT JOIN Departments d ON u.DepartmentId = d.DepartmentId " +
-                         "LEFT JOIN Designations g ON u.DesignationtId = g.DesignationId " +
-                         "WHERE u.UserId = " + id;
+            string sql = "exec sp_GetUserById " + id;
 
             SqlCommand cmd = new SqlCommand(sql, con);
             SqlDataReader reader = cmd.ExecuteReader();
@@ -75,8 +68,7 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "SELECT COUNT(*) FROM [User] WHERE Email = '" + email.Replace("'", "''") +
-                         "' AND UserId <> " + excludeId;
+            string sql = "exec sp_EmailExists '" + email.Replace("'", "''") + "'," + excludeId;
 
             SqlCommand cmd = new SqlCommand(sql, con);
             int count = Convert.ToInt32(cmd.ExecuteScalar());
@@ -105,21 +97,19 @@ namespace HRMS.Services
             if (user.ModifiedBy != null)
                 modifiedBy = user.ModifiedBy.Replace("'", "''");
 
-            string sql = "UPDATE [User] SET " +
-                         "FirstName = '" + user.FirstName.Replace("'", "''") + "', " +
-                         "LastName = '" + user.LastName.Replace("'", "''") + "', " +
-                         "Email = '" + user.Email.Replace("'", "''") + "', " +
-                         "PhoneNumber = '" + user.PhoneNumber.Replace("'", "''") + "', " +
-                         "DepartmentId = " + deptValue + ", " +
-                         "DesignationtId = " + desigValue + ", " +
-                         "DateOfJoining = '" + user.DateOfJoining.ToString("yyyy-MM-dd") + "', " +
-                         "DateOfBirth = '" + user.DateOfBirth.ToString("yyyy-MM-dd") + "', " +
-                         "Gender = '" + user.Gender.Replace("'", "''") + "', " +
-                         "Address = '" + user.Address.Replace("'", "''") + "', " +
-                         "AboutEmployee = '" + user.AboutEmployee.Replace("'", "''") + "', " +
-                         "ModifiedBy = '" + modifiedBy + "', " +
-                         "ModifiedAt = GETDATE() " +
-                         "WHERE UserId = " + user.UserId;
+            string sql = "exec sp_UpdateUser " + user.UserId + "," +
+                         "'" + user.FirstName.Replace("'", "''") + "'," +
+                         "'" + user.LastName.Replace("'", "''") + "'," +
+                         "'" + user.Email.Replace("'", "''") + "'," +
+                         "'" + user.PhoneNumber.Replace("'", "''") + "'," +
+                         deptValue + "," +
+                         desigValue + "," +
+                         "'" + user.DateOfJoining.ToString("yyyy-MM-dd") + "'," +
+                         "'" + user.DateOfBirth.ToString("yyyy-MM-dd") + "'," +
+                         "'" + user.Gender.Replace("'", "''") + "'," +
+                         "'" + user.Address.Replace("'", "''") + "'," +
+                         "'" + user.AboutEmployee.Replace("'", "''") + "'," +
+                         "'" + modifiedBy + "'";
 
             SqlCommand cmd = new SqlCommand(sql, con);
             cmd.ExecuteNonQuery();
@@ -136,7 +126,7 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "SELECT DepartmentId, Name FROM Departments WHERE Status = 'Active' ORDER BY Name";
+            string sql = "exec sp_GetActiveDepartmentList";
             SqlCommand cmd = new SqlCommand(sql, con);
             SqlDataReader reader = cmd.ExecuteReader();
 
@@ -162,7 +152,7 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "SELECT DesignationId, Name FROM Designations WHERE status = 'Active' ORDER BY Name";
+            string sql = "exec sp_GetActiveDesignationList";
             SqlCommand cmd = new SqlCommand(sql, con);
             SqlDataReader reader = cmd.ExecuteReader();
 
@@ -188,7 +178,7 @@ namespace HRMS.Services
             SqlConnection con = new SqlConnection(connStr);
             con.Open();
 
-            string sql = "SELECT UserId FROM [User] WHERE Email = '" + email.Replace("'", "''") + "'";
+            string sql = "exec sp_GetUserIdByEmail '" + email.Replace("'", "''") + "'";
             SqlCommand cmd = new SqlCommand(sql, con);
             object result = cmd.ExecuteScalar();
 

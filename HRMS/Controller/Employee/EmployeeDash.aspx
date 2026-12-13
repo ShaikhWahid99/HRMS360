@@ -21,29 +21,29 @@
 				</nav>
 			</div>
 			<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
-				<div class="me-2 mb-2">
-					<div class="dropdown">
-						<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
-							<i class="ti ti-file-export me-1"></i>Export
-						</a>
-						<ul class="dropdown-menu  dropdown-menu-end p-3">
-							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1"><i
-										class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
-							</li>
-							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1"><i
-										class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
-							</li>
-						</ul>
-					</div>
-				</div>
-				<div class="input-icon w-120 position-relative mb-2">
-					<span class="input-icon-addon">
-						<i class="ti ti-calendar text-gray-9"></i>
-					</span>
-					<input type="text" class="form-control datetimepicker" value="15 Apr 2025">
-				</div>
+                <%--<div class="me-2 mb-2">
+                    <div class="dropdown">
+                        <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+                            <i class="ti ti-file-export me-1"></i>Export
+                        </a>
+                        <ul class="dropdown-menu  dropdown-menu-end p-3">
+                            <li>
+                                <a href="javascript:void(0);" class="dropdown-item rounded-1"><i
+                                    class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);" class="dropdown-item rounded-1"><i
+                                    class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="input-icon w-120 position-relative mb-2">
+                    <span class="input-icon-addon">
+                        <i class="ti ti-calendar text-gray-9"></i>
+                    </span>
+                    <input type="text" class="form-control datetimepicker" value="15 Apr 2025">
+                </div>--%>
 				<div class="ms-2 head-icons">
 					<a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
 						<i class="ti ti-chevrons-up"></i>
@@ -53,48 +53,55 @@
 		</div>
 		<!-- /Breadcrumb -->
 
-		<div class="alert bg-secondary-transparent alert-dismissible fade show mb-4">
-			Your Leave Request on“24th April 2024”has been Approved!!!
-			<button type="button" class="btn-close fs-14" data-bs-dismiss="alert" aria-label="Close"><i class="ti ti-x"></i></button>
-		</div>
+	<asp:Label ID="lblMessage" runat="server" Visible="false"></asp:Label>
+    <asp:Panel ID="pnlBanner" runat="server" CssClass="alert bg-secondary-transparent alert-dismissible fade show mb-4">
+        <asp:Label ID="lblBanner" runat="server"></asp:Label>
+        <button type="button" class="btn-close fs-14" data-bs-dismiss="alert" aria-label="Close"><i class="ti ti-x"></i></button>
+    </asp:Panel>
 		<div class="row">
 			<div class="col-xl-4 d-flex">
-				<div class="card position-relative flex-fill">
-					<div class="card-header bg-dark">
-						<div class="d-flex align-items-center">
-							<span class="avatar avatar-lg avatar-rounded border border-white border-2 flex-shrink-0 me-2">
-								<img src="assets/img/users/user-01.jpg" alt="Img">
-							</span>
-							<div>
-								<h5 class="text-white mb-1">Stephan Peralt</h5>
-								<div class="d-flex align-items-center">
-								<p class="text-white fs-12 mb-0">Senior Product Designer</p>
-								<span class="mx-1"><i class="ti ti-point-filled text-primary"></i></span>
-								<p class="fs-12">UI/UX Design</p>
-							</div>
-							</div>
-						</div>
-						<a href="#" class="btn btn-icon btn-sm text-white rounded-circle edit-top"><i class="ti ti-edit"></i></a>
-					</div>
-					<div class="card-body">
-						<div class="mb-3">
-							<span class="d-block mb-1 fs-13">Phone Number</span>
-							<p class="text-gray-9">+1 324 3453 545</p>
-						</div>
-						<div class="mb-3">
-							<span class="d-block mb-1 fs-13">Email Address</span>
-							<p class="text-gray-9">Steperde124@example.com</p>
-						</div>
-						<div class="mb-3">
-							<span class="d-block mb-1 fs-13">Report Office</span>
-							<p class="text-gray-9">Doglas Martini</p>
-						</div>
-						<div>
-							<span class="d-block mb-1 fs-13">Joined on</span>
-							<p class="text-gray-9">15  Jan 2024</p>
-						</div>
-					</div>
-				</div>
+                <div class="card position-relative flex-fill">
+                    <div class="card-header bg-dark">
+                        <div class="d-flex align-items-center">
+                            <span class="avatar avatar-lg avatar-rounded border border-white border-2 flex-shrink-0 me-2">
+                                <img id="imgProfile" runat="server" alt="Img" />
+                            </span>
+                            <div>
+                                <h5 class="text-white mb-1">
+                                    <asp:Label ID="lblName" runat="server"></asp:Label></h5>
+                                <div class="d-flex align-items-center">
+                                    <p class="text-white fs-12 mb-0">
+                                        <asp:Label ID="lblDesignation" runat="server"></asp:Label></p>
+                                    <span class="mx-1"><i class="ti ti-point-filled text-primary"></i></span>
+                                    <p class="fs-12">
+                                        <asp:Label ID="lblDepartment" runat="server"></asp:Label></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <span class="d-block mb-1 fs-13">Phone Number</span>
+                            <p class="text-gray-9">
+                                <asp:Label ID="lblPhone" runat="server"></asp:Label></p>
+                        </div>
+                        <div class="mb-3">
+                            <span class="d-block mb-1 fs-13">Email Address</span>
+                            <p class="text-gray-9">
+                                <asp:Label ID="lblEmail" runat="server"></asp:Label></p>
+                        </div>
+                        <div class="mb-3">
+                            <span class="d-block mb-1 fs-13">Reporting Manager</span>
+                            <p class="text-gray-9">
+                                <asp:Label ID="lblManager" runat="server"></asp:Label></p>
+                        </div>
+                        <div>
+                            <span class="d-block mb-1 fs-13">Joined on</span>
+                            <p class="text-gray-9">
+                                <asp:Label ID="lblJoined" runat="server"></asp:Label></p>
+                        </div>
+                    </div>
+                </div>
 			</div>
 			<div class="col-xl-5 d-flex">
 				<div class="card flex-fill">
@@ -125,47 +132,52 @@
 								<div class="mb-3">
 									<div class="mb-3">
 										<p class="d-flex align-items-center"><i class="ti ti-circle-filled fs-8 text-dark me-1"></i>
-											<span class="text-gray-9 fw-semibold me-1">1254</span>
+											<span class="text-gray-9 fw-semibold me-1"><asp:Label ID="lblOnTime" runat="server"></asp:Label></span>
 											on time
 										</p>
 									</div>
 									<div class="mb-3">
 										<p class="d-flex align-items-center"><i class="ti ti-circle-filled fs-8 text-success me-1"></i>
-											<span class="text-gray-9 fw-semibold me-1">32</span>
-											Late Attendance
+                                            <span class="text-gray-9 fw-semibold me-1">
+                                                <asp:Label ID="lblLate" runat="server"></asp:Label></span>
+
+                                            Late Attendance
 										</p>
 									</div>
-									<div class="mb-3">
-										<p class="d-flex align-items-center"><i class="ti ti-circle-filled fs-8 text-primary me-1"></i>
-											<span class="text-gray-9 fw-semibold me-1">658</span>
-											Work From Home
-										</p>
-									</div>
+                                    <%--<div class="mb-3">
+                                        <p class="d-flex align-items-center">
+                                            <i class="ti ti-circle-filled fs-8 text-primary me-1"></i>
+                                            <span class="text-gray-9 fw-semibold me-1">658</span>
+                                            Work From Home
+                                        </p>
+                                    </div>--%>
 									<div class="mb-3">
 										<p class="d-flex align-items-center"><i class="ti ti-circle-filled fs-8 text-danger me-1"></i>
-											<span class="text-gray-9 fw-semibold me-1">14</span>
-											Absent
+                                            <span class="text-gray-9 fw-semibold me-1">
+                                                <asp:Label ID="lblAbsent" runat="server"></asp:Label></span>
+
+                                            Absent
 										</p>
 									</div>
-									<div>
+									<%--<div>
 										<p class="d-flex align-items-center"><i class="ti ti-circle-filled fs-8 text-warning me-1"></i>
 											<span class="text-gray-9 fw-semibold me-1">68</span>
 											Sick Leave
 										</p>
-									</div>
+									</div>--%>
 								</div>
 							</div>
 							<div class="col-md-6">
 								<div class="mb-3 d-flex justify-content-md-end">
-									<div id="leaves_chart"></div>
+									<div id="leaves-donut"></div>
 								</div>
 							</div>
-							<div class="col-md-12">
+							<%--<div class="col-md-12">
 								<div class="form-check mt-2">
 									<input class="form-check-input" type="checkbox" id="todo1">
 									<label class="form-check-label" for="todo1">Better than  <span class="text-gray-9">85%</span> of Employees</label>
 								</div>
-							</div>
+							</div>--%>
 						</div>
 					</div>
 				</div>
@@ -193,236 +205,167 @@
 							</div>
 						</div>
 					</div>
-					<div class="card-body">
-						<div class="row align-items-center">
-							<div class="col-sm-6">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-sm-6">
+
+                                <div class="col-sm-6">
+                                    <div class="mb-4">
+                                        <span class="d-block mb-1">Total Leaves</span>
+                                        <h4>
+                                            <asp:Label ID="lblTotalLeaves" runat="server"></asp:Label></h4>
+                                    </div>
+                                </div>
 								<div class="mb-4">
-									<span class="d-block mb-1">Total Leaves</span>
-									<h4>16</h4>
-								</div>
-							</div>
-							<div class="col-sm-6">
-								<div class="mb-4">
-									<span class="d-block mb-1">Taken</span>
-									<h4>10</h4>
-								</div>
-							</div>
-							<div class="col-sm-6">
-								<div class="mb-4">
-									<span class="d-block mb-1">Absent</span>
-									<h4>2</h4>
-								</div>
-							</div>
-							<div class="col-sm-6">
-								<div class="mb-4">
-									<span class="d-block mb-1">Request</span>
-									<h4>0</h4>
-								</div>
-							</div>
-							<div class="col-sm-6">
-								<div class="mb-4">
-									<span class="d-block mb-1">Worked Days</span>
-									<h4>240</h4>
-								</div>
-							</div>
-							<div class="col-sm-6">
-								<div class="mb-4">
-									<span class="d-block mb-1">Loss of Pay</span>
-									<h4>2</h4>
-								</div>
-							</div>
-							<div class="col-sm-12">
-								<div>
-									<a href="#" class="btn btn-dark w-100" data-bs-toggle="modal" data-bs-target="#add_leaves">Apply New Leave</a>
-								</div>
-							</div>
-						</div>
-					</div>
+                                    <span class="d-block mb-1">Taken</span>
+                                    <h4>
+                                        <asp:Label ID="lblTaken" runat="server"></asp:Label></h4>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-4">
+                                    <span class="d-block mb-1">Request</span>
+                                    <h4>
+                                        <asp:Label ID="lblRequest" runat="server"></asp:Label></h4>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-4">
+                                    <span class="d-block mb-1">Absent</span>
+                                    <h4>
+                                        <asp:Label ID="lblAbsent2" runat="server"></asp:Label></h4>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-4">
+                                    <span class="d-block mb-1">Worked Days</span>
+                                    <h4>
+                                        <asp:Label ID="lblWorked" runat="server"></asp:Label></h4>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div>
+                                    <a href="#" class="btn btn-dark w-100" data-bs-toggle="modal" data-bs-target="#add_leaves">Apply New Leave</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 				</div>
 			</div>
 		</div>
 		<div class="row">
 			<div class="col-xl-4 d-flex">
 				<div class="card flex-fill border-primary attendance-bg">
-					<div class="card-body">
-						<div class="mb-4 text-center">
-							<h6 class="fw-medium text-gray-5 mb-1">Attendance</h6>
-							<h4>08:35 AM, 11 Mar 2025</h4>
-						</div>
-						<div class="attendance-circle-progress attendance-progress mx-auto mb-3"  data-value='65'>
-							<span class="progress-left">
-								<span class="progress-bar border-success"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-success"></span>
-							</span>
-							<div class="total-work-hours text-center w-100">
-								<span class="fs-13 d-block mb-1">Total Hours</span>
-								<h6>5:45:32</h6>
-							</div>
-						</div>
-						<div class="text-center">
-							<div class="badge badge-dark badge-md mb-3">Production :  3.45 hrs</div>
-							<h6 class="fw-medium d-flex align-items-center justify-content-center mb-4">
-								<i class="ti ti-fingerprint text-primary me-1"></i>
-								Punch In at  10.00 AM
-							</h6>
-							<a href="#" class="btn btn-primary w-100">Punch Out</a>
-						</div>
-					</div>
+                    <div class="card-body">
+                        <div class="mb-4 text-center">
+                            <h6 class="fw-medium text-gray-5 mb-1">Attendance</h6>
+                            <h4>
+                                <asp:Label ID="lblNow" runat="server"></asp:Label></h4>
+                        </div>
+                        <div class="attendance-circle-progress attendance-progress mx-auto mb-3" data-value='<%= TodayPct %>'>
+                            <span class="progress-left">
+                                <span class="progress-bar border-success"></span>
+                            </span>
+                            <span class="progress-right">
+                                <span class="progress-bar border-success"></span>
+                            </span>
+                            <div class="total-work-hours text-center w-100">
+                                <span class="fs-13 d-block mb-1">Total Hours</span>
+                                <h6>
+                                    <asp:Label ID="lblTotalHours" runat="server"></asp:Label></h6>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="badge badge-dark badge-md mb-3">Production :
+                                <asp:Label ID="lblProduction" runat="server"></asp:Label>
+                                hrs</div>
+                            <h6 class="fw-medium d-flex align-items-center justify-content-center mb-4">
+                                <i class="ti ti-fingerprint text-primary me-1"></i>
+                                Punch In at
+                                <asp:Label ID="lblPunchIn" runat="server"></asp:Label>
+                            </h6>
+                            <asp:Button ID="btnPunch" runat="server" CssClass="btn btn-primary w-100" OnClick="btnPunch_Click" />
+                        </div>
+                    </div>
 				</div>
 			</div>
 			<div class="col-xl-8 d-flex">
-				<div class="row flex-fill">
-					<div class="col-xl-3 col-md-6">
-						<div class="card">
-							<div class="card-body">
-								<div class="border-bottom mb-3 pb-2">
-									<span class="avatar avatar-sm bg-primary mb-2"><i class="ti ti-clock-stop"></i></span>
-									<h2 class="mb-2">8.36 / <span class="fs-20 text-gray-5"> 9</span></h2>
-									<p class="fw-medium text-truncate">Total Hours Today</p>
-								</div>
-								<div>
-									<p class="d-flex align-items-center fs-13">
-										<span class="avatar avatar-xs rounded-circle bg-success flex-shrink-0 me-2">
-											<i class="ti ti-arrow-up fs-12"></i>
-										</span>
-										<span>5% This Week</span>
-									</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-xl-3 col-md-6">
-						<div class="card">
-							<div class="card-body">
-								<div class="border-bottom mb-3 pb-2">
-									<span class="avatar avatar-sm bg-dark mb-2"><i class="ti ti-clock-up"></i></span>
-									<h2 class="mb-2">10 / <span class="fs-20 text-gray-5"> 40</span></h2>
-									<p class="fw-medium text-truncate">Total Hours Week</p>
-								</div>
-								<div>
-									<p class="d-flex align-items-center fs-13">
-										<span class="avatar avatar-xs rounded-circle bg-success flex-shrink-0 me-2">
-											<i class="ti ti-arrow-up fs-12"></i>
-										</span>
-										<span>7% Last Week</span>
-									</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-xl-3 col-md-6">
-						<div class="card">
-							<div class="card-body">
-								<div class="border-bottom mb-3 pb-2">
-									<span class="avatar avatar-sm bg-info mb-2"><i class="ti ti-calendar-up"></i></span>
-									<h2 class="mb-2">75 / <span class="fs-20 text-gray-5"> 98</span></h2>
-									<p class="fw-medium text-truncate">Total Hours Month</p>
-								</div>
-								<div>
-									<p class="d-flex align-items-center fs-13 text-truncate">
-										<span class="avatar avatar-xs rounded-circle bg-danger flex-shrink-0 me-2">
-											<i class="ti ti-arrow-down fs-12"></i>
-										</span>
-										<span>8% Last Month</span>
-									</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-xl-3 col-md-6">
-						<div class="card">
-							<div class="card-body">
-								<div class="border-bottom mb-3 pb-2">
-									<span class="avatar avatar-sm bg-pink mb-2"><i class="ti ti-calendar-star"></i></span>
-									<h2 class="mb-2">16 / <span class="fs-20 text-gray-5"> 28</span></h2>
-									<p class="fw-medium text-truncate">Overtime this Month</p>
-								</div>
-								<div>
-									<p class="d-flex align-items-center fs-13 text-truncate">
-										<span class="avatar avatar-xs rounded-circle bg-danger flex-shrink-0 me-2">
-											<i class="ti ti-arrow-down fs-12"></i>
-										</span>
-										<span>6% Last Month</span>
-									</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-12">
-						<div class="card">
-							<div class="card-body">
-								<div class="row">
-									<div class="col-xl-3">
-										<div class="mb-4">
-											<p class="d-flex align-items-center mb-1"><i class="ti ti-point-filled text-dark-transparent me-1"></i>Total Working hours</p>
-											<h3>12h 36m</h3>
-										</div>
-									</div>
-									<div class="col-xl-3">
-										<div class="mb-4">
-											<p class="d-flex align-items-center mb-1"><i class="ti ti-point-filled text-success me-1"></i>Productive Hours</p>
-											<h3>08h 36m</h3>
-										</div>
-									</div>
-									<div class="col-xl-3">
-										<div class="mb-4">
-											<p class="d-flex align-items-center mb-1"><i class="ti ti-point-filled text-warning me-1"></i>Break hours</p>
-											<h3>22m 15s</h3>
-										</div>
-									</div>
-									<div class="col-xl-3">
-										<div class="mb-4">
-											<p class="d-flex align-items-center mb-1"><i class="ti ti-point-filled text-info me-1"></i>Overtime</p>
-											<h3>02h 15m</h3>
-										</div>
-									</div>
-								</div>
-								<div class="row">
-									<div class="col-md-12">
-										<div class="progress bg-transparent-dark mb-3" style="height: 24px;">
-											<div class="progress-bar bg-white rounded" role="progressbar" style="width: 18%;"></div>
-											<div class="progress-bar bg-success rounded me-2" role="progressbar" style="width: 18%;"></div>
-											<div class="progress-bar bg-warning rounded me-2" role="progressbar" style="width: 5%;"></div>
-											<div class="progress-bar bg-success rounded me-2" role="progressbar" style="width: 28%;"></div>
-											<div class="progress-bar bg-warning rounded me-2" role="progressbar" style="width: 17%;"></div>
-											<div class="progress-bar bg-success rounded me-2" role="progressbar" style="width: 22%;"></div>
-											<div class="progress-bar bg-warning rounded me-2" role="progressbar" style="width: 5%;"></div>
-											<div class="progress-bar bg-info rounded me-2" role="progressbar" style="width: 3%;"></div>
-											<div class="progress-bar bg-info rounded" role="progressbar" style="width: 2%;"></div>
-											<div class="progress-bar bg-white rounded" role="progressbar" style="width: 18%;"></div>
-										</div>
-										
-									</div>
-									<div class="co-md-12">
-										<div class="d-flex align-items-center justify-content-between flex-wrap row-gap-2">
-											<span class="fs-10">06:00</span>
-											<span class="fs-10">07:00</span>
-											<span class="fs-10">08:00</span>
-											<span class="fs-10">09:00</span>
-											<span class="fs-10">10:00</span>
-											<span class="fs-10">11:00</span>
-											<span class="fs-10">12:00</span>
-											<span class="fs-10">01:00</span>
-											<span class="fs-10">02:00</span>
-											<span class="fs-10">03:00</span>
-											<span class="fs-10">04:00</span>
-											<span class="fs-10">05:00</span>
-											<span class="fs-10">06:00</span>
-											<span class="fs-10">07:00</span>
-											<span class="fs-10">08:00</span>
-											<span class="fs-10">09:00</span>
-											<span class="fs-10">10:00</span>
-											<span class="fs-10">11:00</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+    <div class="row flex-fill">
+        <div class="col-xl-3 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="pb-2">
+                        <span class="avatar avatar-sm bg-primary mb-2"><i class="ti ti-clock-stop"></i></span>
+                        <h2 class="mb-2"><asp:Label ID="lblToday" runat="server"></asp:Label> / <span class="fs-20 text-gray-5"> 9</span></h2>
+                        <p class="fw-medium text-truncate">Total Hours Today</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="pb-2">
+                        <span class="avatar avatar-sm bg-dark mb-2"><i class="ti ti-clock-up"></i></span>
+                        <h2 class="mb-2"><asp:Label ID="lblWeek" runat="server"></asp:Label> / <span class="fs-20 text-gray-5"> 40</span></h2>
+                        <p class="fw-medium text-truncate">Total Hours Week</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="pb-2">
+                        <span class="avatar avatar-sm bg-info mb-2"><i class="ti ti-calendar-up"></i></span>
+                        <h2 class="mb-2"><asp:Label ID="lblMonth" runat="server"></asp:Label> / <span class="fs-20 text-gray-5"> 160</span></h2>
+                        <p class="fw-medium text-truncate">Total Hours Month</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="pb-2">
+                        <span class="avatar avatar-sm bg-pink mb-2"><i class="ti ti-calendar-star"></i></span>
+                        <h2 class="mb-2">
+                            <asp:Label ID="lblOvertime" runat="server"></asp:Label></h2>
+                        <p class="fw-medium text-truncate">Overtime this Month</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-xl-3">
+                            <p class="d-flex align-items-center mb-1"><i class="ti ti-point-filled text-dark-transparent me-1"></i>Total Working hours</p>
+                            <h3>
+                                <asp:Label ID="lblWork" runat="server"></asp:Label></h3>
+                        </div>
+                        <div class="col-xl-3">
+                            <p class="d-flex align-items-center mb-1"><i class="ti ti-point-filled text-success me-1"></i>Productive Hours</p>
+                            <h3>
+                                <asp:Label ID="lblProductive" runat="server"></asp:Label></h3>
+                        </div>
+                        <div class="col-xl-3">
+                            <p class="d-flex align-items-center mb-1"><i class="ti ti-point-filled text-warning me-1"></i>Break hours</p>
+                            <h3>
+                                <asp:Label ID="lblBreak" runat="server"></asp:Label></h3>
+                        </div>
+                        <div class="col-xl-3">
+                            <p class="d-flex align-items-center mb-1"><i class="ti ti-point-filled text-info me-1"></i>Overtime</p>
+                            <h3>
+                                <asp:Label ID="lblOT" runat="server"></asp:Label></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            </div>
 		</div>
 		<div class="row">
 			<div class="col-xl-6 d-flex">
@@ -445,142 +388,42 @@
 							</div>
 						</div>
 					</div>
-					<div class="card-body">
-						<div class="row">
-							<div class="col-md-6">
-								<div class="card mb-4 shadow-none mb-md-0">
-									<div class="card-body">
-										<div class="d-flex align-items-center justify-content-between mb-3">
-											<h6>Office Management</h6>
-											<div class="dropdown">
-												<a href="javascript:void(0);" class="d-inline-flex align-items-center" data-bs-toggle="dropdown">
-													<i class="ti ti-dots-vertical"></i>
-												</a>
-												<ul class="dropdown-menu dropdown-menu-end p-3">
-													<li>
-														<a href="javascript:void(0);" class="dropdown-item rounded-1" data-bs-toggle="modal" data-bs-target="#edit_task"><i class="ti ti-edit me-2"></i>Edit</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);" class="dropdown-item rounded-1" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash me-2"></i>Delete</a>
-													</li>
-												</ul>
-											</div>
-										</div>
-										<div>
-											<div class="d-flex align-items-center mb-3">
-												<a href="javascript:void(0);" class="avatar">
-													<img src="assets/img/users/user-32.jpg" class="img-fluid rounded-circle" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-normal"><a href="javascript:void(0);">Anthony Lewis</a></h6>
-													<span class="fs-13 d-block">Project Leader</span>
-												</div>
-											</div>
-											<div class="d-flex align-items-center mb-3">
-												<a href="javascript:void(0);" class="avatar bg-soft-primary rounded-circle">
-													<i class="ti ti-calendar text-primary fs-16"></i>
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-normal">14 Jan 2024</h6>
-													<span class="fs-13 d-block">Deadline</span>
-												</div>
-											</div>
-											<div class="d-flex align-items-center justify-content-between bg-transparent-light border border-dashed rounded p-2 mb-3">
-												<div class="d-flex align-items-center">
-													<span class="avatar avatar-sm bg-success-transparent rounded-circle me-1"><i class="ti ti-checklist fs-16"></i></span>
-													<p>Tasks : <span class="text-gray-9">6 </span> /10</p>
-												</div>
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-06.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-07.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-08.jpg" alt="img">
-													</span>
-													<a class="avatar bg-primary avatar-rounded text-fixed-white fs-12 fw-medium" href="javascript:void(0);">
-														+2
-													</a>
-												</div>
-											</div>
-											<div class="bg-soft-secondary p-2 rounded d-flex align-items-center justify-content-between">
-												<p class="text-secondary mb-0 text-truncate">Time Spent</p>
-												<h5 class="text-secondary text-truncate">65/120 <span class="fs-14 fw-normal">Hrs</span></h5>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="card shadow-none mb-0">
-									<div class="card-body">
-										<div class="d-flex align-items-center justify-content-between mb-3">
-											<h6>Office Management</h6>
-											<div class="dropdown">
-												<a href="javascript:void(0);" class="d-inline-flex align-items-center" data-bs-toggle="dropdown">
-													<i class="ti ti-dots-vertical"></i>
-												</a>
-												<ul class="dropdown-menu dropdown-menu-end p-3">
-													<li>
-														<a href="javascript:void(0);" class="dropdown-item rounded-1" data-bs-toggle="modal" data-bs-target="#edit_task"><i class="ti ti-edit me-2"></i>Edit</a>
-													</li>
-													<li>
-														<a href="javascript:void(0);" class="dropdown-item rounded-1" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash me-2"></i>Delete</a>
-													</li>
-												</ul>
-											</div>
-										</div>
-										<div>
-											<div class="d-flex align-items-center mb-3">
-												<a href="javascript:void(0);" class="avatar">
-													<img src="assets/img/users/user-33.jpg" class="img-fluid rounded-circle" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-normal"><a href="javascript:void(0);">Anthony Lewis</a></h6>
-													<span class="fs-13 d-block">Project Leader</span>
-												</div>
-											</div>
-											<div class="d-flex align-items-center mb-3">
-												<a href="javascript:void(0);" class="avatar bg-soft-primary rounded-circle">
-													<i class="ti ti-calendar text-primary fs-16"></i>
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-normal">14 Jan 2024</h6>
-													<span class="fs-13 d-block">Deadline</span>
-												</div>
-											</div>
-											<div class="d-flex align-items-center justify-content-between bg-transparent-light border border-dashed rounded p-2 mb-3">
-												<div class="d-flex align-items-center">
-													<span class="avatar avatar-sm bg-success-transparent rounded-circle me-1"><i class="ti ti-checklist fs-16"></i></span>
-													<p>Tasks : <span class="text-gray-9">6 </span> /10</p>
-												</div>
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-06.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-07.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-08.jpg" alt="img">
-													</span>
-													<a class="avatar bg-primary avatar-rounded text-fixed-white fs-12 fw-medium" href="javascript:void(0);">
-														+2
-													</a>
-												</div>
-											</div>
-											<div class="bg-soft-secondary p-2 rounded d-flex align-items-center justify-content-between">
-												<p class="text-secondary mb-0 text-truncate">Time Spent</p>
-												<h5 class="text-secondary text-truncate">65/120 <span class="fs-14 fw-normal">Hrs</span></h5>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+                    <div class="card-body">
+                        <asp:Label ID="lblNoProjects" runat="server" Text="You are not in any project yet" CssClass="fs-13" Visible="false"></asp:Label>
+                        <div class="row">
+                            <asp:Repeater ID="rptMyProjects" runat="server">
+                                <ItemTemplate>
+                                    <div class="col-md-6">
+                                        <div class="card mb-4 shadow-none">
+                                            <div class="card-body">
+                                                <h6 class="mb-3"><%# Eval("ProjectName") %></h6>
+                                                <div class="d-flex align-items-center mb-3">
+                                                    <span class="avatar bg-soft-primary rounded-circle"><i class="ti ti-user text-primary fs-16"></i></span>
+                                                    <div class="ms-2">
+                                                        <h6 class="fw-normal"><%# Eval("Leader") %></h6>
+                                                        <span class="fs-13 d-block">Project Leader</span>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex align-items-center mb-3">
+                                                    <span class="avatar bg-soft-primary rounded-circle"><i class="ti ti-calendar text-primary fs-16"></i></span>
+                                                    <div class="ms-2">
+                                                        <h6 class="fw-normal"><%# Eval("Deadline") %></h6>
+                                                        <span class="fs-13 d-block">Deadline</span>
+                                                    </div>
+                                                </div>
+                                                <div class="bg-transparent-light border border-dashed rounded p-2">
+                                                    <p class="mb-1">Tasks : <span class="text-gray-9"><%# Eval("CompletedTasks") %></span> /<%# Eval("TotalTasks") %></p>
+                                                    <div class="progress progress-xs w-100" role="progressbar">
+                                                        <div class="progress-bar bg-success" style='width: <%# Eval("Percent") %>%'></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                        </div>
+                    </div>
 				</div>
 			</div>
 			<div class="col-xl-6 d-flex">
@@ -604,178 +447,37 @@
 						</div>
 					</div>
 					<div class="card-body">
-						<div class="list-group list-group-flush">
-							<div class="list-group-item border rounded mb-3 p-2">
-								<div class="row align-items-center row-gap-3">
-									<div class="col-md-8">
-										<div class="todo-inbox-check d-flex align-items-center">
-											<span><i class="ti ti-grid-dots me-2"></i></span>
-											<div class="form-check">
-												<input class="form-check-input" type="checkbox">
-											</div>
-											<span class="me-2 d-flex align-items-center rating-select"><i class="ti ti-star-filled filled"></i></span>
-											<div class="strike-info">
-												<h4 class="fs-14 text-truncate">Patient appointment booking</h4>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="d-flex align-items-center justify-content-md-end flex-wrap row-gap-3">
-											<span class="badge bg-soft-pink d-inline-flex align-items-center me-2"><i class="fas fa-circle fs-6 me-1"></i>Onhold</span>
-											<div class="d-flex align-items-center">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-13.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-14.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="list-group-item border rounded mb-3 p-2">
-								<div class="row align-items-center row-gap-3">
-									<div class="col-md-8">
-										<div class="todo-inbox-check d-flex align-items-center">
-											<span><i class="ti ti-grid-dots me-2"></i></span>
-											<div class="form-check">
-												<input class="form-check-input" type="checkbox">
-											</div>
-											<span class="me-2 rating-select d-flex align-items-center"><i class="ti ti-star"></i></span>
-											<div class="strike-info">
-												<h4 class="fs-14 text-truncate">Appointment booking with payment</h4>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="d-flex align-items-center justify-content-md-end flex-wrap row-gap-3">
-											<span class="badge bg-transparent-purple d-flex align-items-center me-2"><i class="fas fa-circle fs-6 me-1"></i>Inprogress</span>
-											<div class="d-flex align-items-center">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-20.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-21.jpg" alt="img">
-													</span>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="list-group-item border rounded mb-3 p-2">
-								<div class="row align-items-center row-gap-3">
-									<div class="col-md-8">
-										<div class="todo-inbox-check d-flex align-items-center">
-											<span><i class="ti ti-grid-dots me-2"></i></span>
-											<div class="form-check">
-												<input class="form-check-input" type="checkbox">
-											</div>
-											<span class="me-2 rating-select d-flex align-items-center"><i class="ti ti-star"></i></span>
-											<div class="strike-info">
-												<h4 class="fs-14 text-truncate">Patient and Doctor video conferencing</h4>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="d-flex align-items-center justify-content-md-end flex-wrap row-gap-3">
-											<span class="badge badge-soft-success align-items-center me-2"><i class="fas fa-circle fs-6 me-1"></i>Completed</span>
-											<div class="d-flex align-items-center">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-28.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-29.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-24.jpg" alt="img">
-													</span>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="list-group-item border rounded mb-3 p-2">
-								<div class="row align-items-center row-gap-3">
-									<div class="col-md-8">
-										<div class="todo-inbox-check d-flex align-items-center todo-strike-content">
-											<span><i class="ti ti-grid-dots me-2"></i></span>
-											<div class="form-check">
-												<input class="form-check-input" type="checkbox" checked="">
-											</div>
-											<span class="me-2 rating-select d-flex align-items-center"><i class="ti ti-star"></i></span>
-											<div class="strike-info">
-												<h4 class="fs-14 text-truncate">Private chat module</h4>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="d-flex align-items-center justify-content-md-end flex-wrap row-gap-3">
-											<span class="badge badge-secondary-transparent d-flex align-items-center me-2"><i class="fas fa-circle fs-6 me-1"></i>Pending</span>
-											<div class="d-flex align-items-center">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-23.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-24.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-25.jpg" alt="img">
-													</span>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="list-group-item border rounded p-2">
-								<div class="row align-items-center row-gap-3">
-									<div class="col-md-8">
-										<div class="todo-inbox-check d-flex align-items-center">
-											<span><i class="ti ti-grid-dots me-2"></i></span>
-											<div class="form-check">
-												<input class="form-check-input" type="checkbox">
-											</div>
-											<span class="me-2 rating-select d-flex align-items-center"><i class="ti ti-star"></i></span>
-											<div class="strike-info">
-												<h4 class="fs-14 text-truncate">Go-Live and Post-Implementation Support</h4>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="d-flex align-items-center justify-content-md-end flex-wrap row-gap-3">
-											<span class="badge bg-transparent-purple d-flex align-items-center me-2"><i class="fas fa-circle fs-6 me-1"></i>Inprogress</span>
-											<div class="d-flex align-items-center">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-28.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-29.jpg" alt="img">
-													</span>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
+                        <asp:Label ID="lblNoTasks" runat="server" Text="No tasks assigned to you" CssClass="fs-13" Visible="false"></asp:Label>
+                        <div class="list-group list-group-flush">
+                            <asp:Repeater ID="rptMyTasks" runat="server">
+                                <ItemTemplate>
+                                    <div class="list-group-item border rounded mb-3 p-2">
+                                        <div class="row align-items-center row-gap-3">
+                                            <div class="col-md-8">
+                                                <div class="d-flex align-items-center">
+                                                    <span><i class="ti ti-checklist me-2"></i></span>
+                                                    <div>
+                                                        <h4 class="fs-14 text-truncate"><%# Eval("Title") %></h4>
+                                                        <span class="fs-12">Deadline: <%# Eval("Deadline") %></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex align-items-center justify-content-md-end">
+                                                    <span class='badge <%# Eval("BadgeClass") %> d-flex align-items-center'><i class="fas fa-circle fs-6 me-1"></i><%# Eval("Status") %></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                        </div>
 					</div>
 				</div>
 			</div>
 		</div>
 		<div class="row">
-			<div class="col-xl-5 d-flex">
+			<div class="col-xl-9 d-flex">
 				<div class="card flex-fill">
 					<div class="card-header">
 						<div class="d-flex align-items-center justify-content-between flex-wrap row-gap-2">
@@ -798,184 +500,39 @@
 							</div>
 						</div>
 					</div>
-					<div class="card-body">
-						<div>
-							<div class="bg-light d-flex align-items-center rounded p-2">
-								<h3 class="me-2">98%</h3>
-								<span class="badge badge-outline-success bg-success-transparent rounded-pill me-1">12%</span>
-								<span>vs last years</span>
-							</div>
-							<div id="performance_chart2"></div>
-						</div>
-					</div>
+                    <div class="card-body">
+                        <div class="bg-light d-flex align-items-center rounded p-2">
+                            <h3 class="me-2">
+                                <asp:Label ID="lblPerformance" runat="server"></asp:Label>%</h3>
+                            <span>average performance score</span>
+                        </div>
+                    </div>
 				</div>
 			</div>
-			<div class="col-xl-4 d-flex">
-				<div class="card flex-fill">
-					<div class="card-header">
-						<div class="d-flex align-items-center justify-content-between flex-wrap row-gap-2">
-							<h5>My Skills</h5>
-							<div class="dropdown">
-								<a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center" data-bs-toggle="dropdown">
-									<i class="ti ti-calendar me-1"></i>2024
-								</a>
-								<ul class="dropdown-menu  dropdown-menu-end p-3">
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">2024</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">2023</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">2022</a>
-									</li>
-								</ul>
-							</div>
-						</div>
-					</div>
-					<div class="card-body">
-						<div>
-							<div class="border border-dashed bg-transparent-light rounded p-2 mb-2">
-								<div class="d-flex align-items-center justify-content-between">
-									<div class="d-flex align-items-center">
-										<span class="d-block border border-2 h-12 border-primary rounded-5 me-2"></span>
-										<div>
-											<h6 class="fw-medium mb-1">Figma</h6>
-											<p>Updated : 15 May 2025</p>
-										</div>
-									</div>
-									<div class="circle-progress circle-progress-md"  data-value='95'>
-										<span class="progress-left">
-											<span class="progress-bar border-primary"></span>
-										</span>
-										<span class="progress-right">
-											<span class="progress-bar border-primary"></span>
-										</span>
-										<div class="progress-value">95%</div>
-									</div>
-								</div>
-							</div>
-							<div class="border border-dashed bg-transparent-light rounded p-2 mb-2">
-								<div class="d-flex align-items-center justify-content-between">
-									<div class="d-flex align-items-center">
-										<span class="d-block border border-2 h-12 border-success rounded-5 me-2"></span>
-										<div>
-											<h6 class="fw-medium mb-1">HTML</h6>
-											<p>Updated : 12 May 2025</p>
-										</div>
-									</div>
-									<div class="circle-progress circle-progress-md"  data-value='85'>
-										<span class="progress-left">
-											<span class="progress-bar border-success"></span>
-										</span>
-										<span class="progress-right">
-											<span class="progress-bar border-success"></span>
-										</span>
-										<div class="progress-value">85%</div>
-									</div>
-								</div>
-							</div>
-							<div class="border border-dashed bg-transparent-light rounded p-2 mb-2">
-								<div class="d-flex align-items-center justify-content-between">
-									<div class="d-flex align-items-center">
-										<span class="d-block border border-2 h-12 border-purple rounded-5 me-2"></span>
-										<div>
-											<h6 class="fw-medium mb-1">CSS</h6>
-											<p>Updated : 12 May 2025</p>
-										</div>
-									</div>
-									<div class="circle-progress circle-progress-md"  data-value='70'>
-										<span class="progress-left">
-											<span class="progress-bar border-purple"></span>
-										</span>
-										<span class="progress-right">
-											<span class="progress-bar border-purple"></span>
-										</span>
-										<div class="progress-value">70%</div>
-									</div>
-								</div>
-							</div>
-							<div class="border border-dashed bg-transparent-light rounded p-2 mb-2">
-								<div class="d-flex align-items-center justify-content-between">
-									<div class="d-flex align-items-center">
-										<span class="d-block border border-2 h-12 border-info rounded-5 me-2"></span>
-										<div>
-											<h6 class="fw-medium mb-1">Wordpress</h6>
-											<p>Updated : 15 May 2025</p>
-										</div>
-									</div>
-									<div class="circle-progress circle-progress-md"  data-value='61'>
-										<span class="progress-left">
-											<span class="progress-bar border-info"></span>
-										</span>
-										<span class="progress-right">
-											<span class="progress-bar border-info"></span>
-										</span>
-										<div class="progress-value">61%</div>
-									</div>
-								</div>
-							</div>
-							<div class="border border-dashed bg-transparent-light rounded p-2">
-								<div class="d-flex align-items-center justify-content-between">
-									<div class="d-flex align-items-center">
-										<span class="d-block border border-2 h-12 border-dark rounded-5 me-2"></span>
-										<div>
-											<h6 class="fw-medium mb-1">Javascript</h6>
-											<p>Updated : 13 May 2025</p>
-										</div>
-									</div>
-									<div class="circle-progress circle-progress-md"  data-value='58'>
-										<span class="progress-left">
-											<span class="progress-bar border-dark"></span>
-										</span>
-										<span class="progress-right">
-											<span class="progress-bar border-dark"></span>
-										</span>
-										<div class="progress-value">58%</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="col-xl-3 d-flex">
-				<div class="flex-fill">
-					<div class="card card-bg-5 bg-dark mb-3">
-						<div class="card-body">
-							<div class="text-center">
-								<h5 class="text-white mb-4">Team Birthday</h5>
-								<span class="avatar avatar-xl avatar-rounded mb-2">
-									<img src="assets/img/users/user-35.jpg" alt="Img">
-								</span>
-								<div class="mb-3">
-									<h6 class="text-white fw-medium mb-1">Andrew Jermia</h6>
-									<p>IOS Developer</p>
-								</div>
-								<a href="#" class="btn btn-sm btn-primary">Send Wishes</a>
-							</div>
-						</div>
-					</div>
-					<div class="card bg-secondary mb-3">
-						<div class="card-body d-flex align-items-center justify-content-between p-3">
-							<div>
-								<h5 class="text-white mb-1">Leave Policy</h5>
-								<p class="text-white">Last Updated : Today</p>
-							</div>
-							<a href="#" class="btn btn-white btn-sm px-3">View All</a>
-						</div>
-					</div>
-					<div class="card bg-warning">
-						<div class="card-body d-flex align-items-center justify-content-between p-3">
-							<div>
-								<h5 class="mb-1">Next Holiday</h5>
-								<p class="text-gray-9">Diwali, 15 Sep 2025</p>
-							</div>
-							<a href="holidays.html" class="btn btn-white btn-sm px-3">View All</a>
-						</div>
-					</div>
-				</div>
-			</div>
+			
+            <div class="col-xl-3 d-flex">
+                <div class="flex-fill">
+                    <div class="card card-bg-5 bg-dark mb-3">
+                        <div class="card-body">
+                            <div class="text-center">
+                                <h5 class="text-white mb-4">Team Birthday</h5>
+                                <asp:Label ID="lblNoBirthday" runat="server" Text="No birthdays today" CssClass="text-white" Visible="false"></asp:Label>
+                                <asp:Repeater ID="rptTeamBirthday" runat="server">
+                                    <ItemTemplate>
+                                        <div class="mb-3">
+                                            <span class="avatar avatar-xl avatar-rounded mb-2">
+                                                <img src='<%# string.IsNullOrEmpty(Eval("ProfilePicture").ToString()) ? ResolveUrl("~/Controller/assets/img/users/user-01.jpg") : ResolveUrl("~/" + Eval("ProfilePicture")) %>' alt="Img" />
+                                            </span>
+                                            <h6 class="text-white fw-medium mb-1"><%# Eval("Name") %></h6>
+                                            <p><%# Eval("Designation") %></p>
+                                        </div>
+                                    </ItemTemplate>
+                                </asp:Repeater>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 		</div>
 		<div class="row">
 			<div class="col-xl-4 d-flex">
@@ -988,104 +545,27 @@
 							</div>
 						</div>
 					</div>
-					<div class="card-body">
-						<div class="d-flex align-items-center justify-content-between mb-4">
-							<div class="d-flex align-items-center">
-								<a href="javascript:void(0);" class="avatar flex-shrink-0">
-									<img src="assets/img/users/user-27.jpg" class="rounded-circle border border-2" alt="img">
-								</a>
-								<div class="ms-2">
-									<h6 class="fs-14 fw-medium text-truncate mb-1"><a href="#">Alexander Jermai</a></h6>
-									<p class="fs-13">UI/UX Designer</p>
-								</div>
-							</div>
-							<div class="d-flex align-items-center">
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-phone fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-mail-bolt fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm"><i class="ti ti-brand-hipchat fs-16"></i></a>
-							</div>
-						</div>
-						<div class="d-flex align-items-center justify-content-between mb-4">
-							<div class="d-flex align-items-center">
-								<a href="javascript:void(0);" class="avatar flex-shrink-0">
-									<img src="assets/img/users/user-42.jpg" class="rounded-circle border border-2" alt="img">
-								</a>
-								<div class="ms-2">
-									<h6 class="fs-14 fw-medium text-truncate mb-1"><a href="#">Doglas Martini</a></h6>
-									<p class="fs-13">Product Designer</p>
-								</div>
-							</div>
-							<div class="d-flex align-items-center">
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-phone fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-mail-bolt fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm"><i class="ti ti-brand-hipchat fs-16"></i></a>
-							</div>
-						</div>
-						<div class="d-flex align-items-center justify-content-between mb-4">
-							<div class="d-flex align-items-center">
-								<a href="javascript:void(0);" class="avatar flex-shrink-0">
-									<img src="assets/img/users/user-43.jpg" class="rounded-circle border border-2" alt="img">
-								</a>
-								<div class="ms-2">
-									<h6 class="fs-14 fw-medium text-truncate mb-1"><a href="#">Daniel Esbella</a></h6>
-									<p class="fs-13">Project Manager</p>
-								</div>
-							</div>
-							<div class="d-flex align-items-center">
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-phone fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-mail-bolt fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm"><i class="ti ti-brand-hipchat fs-16"></i></a>
-							</div>
-						</div>
-						<div class="d-flex align-items-center justify-content-between mb-4">
-							<div class="d-flex align-items-center">
-								<a href="javascript:void(0);" class="avatar flex-shrink-0">
-									<img src="assets/img/users/user-11.jpg" class="rounded-circle border border-2" alt="img">
-								</a>
-								<div class="ms-2">
-									<h6 class="fs-14 fw-medium text-truncate mb-1"><a href="#">Daniel Esbella</a></h6>
-									<p class="fs-13">Team Lead</p>
-								</div>
-							</div>
-							<div class="d-flex align-items-center">
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-phone fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-mail-bolt fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm"><i class="ti ti-brand-hipchat fs-16"></i></a>
-							</div>
-						</div>
-						<div class="d-flex align-items-center justify-content-between mb-4">
-							<div class="d-flex align-items-center">
-								<a href="javascript:void(0);" class="avatar flex-shrink-0">
-									<img src="assets/img/users/user-44.jpg" class="rounded-circle border border-2" alt="img">
-								</a>
-								<div class="ms-2">
-									<h6 class="fs-14 fw-medium text-truncate mb-1"><a href="#">Stephan Peralt</a></h6>
-									<p class="fs-13">Team Lead</p>
-								</div>
-							</div>
-							<div class="d-flex align-items-center">
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-phone fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-mail-bolt fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm"><i class="ti ti-brand-hipchat fs-16"></i></a>
-							</div>
-						</div>
-						<div class="d-flex align-items-center justify-content-between">
-							<div class="d-flex align-items-center">
-								<a href="javascript:void(0);" class="avatar flex-shrink-0">
-									<img src="assets/img/users/user-54.jpg" class="rounded-circle border border-2" alt="img">
-								</a>
-								<div class="ms-2">
-									<h6 class="fs-14 fw-medium text-truncate mb-1"><a href="#">Andrew Jermia</a></h6>
-									<p class="fs-13">Project  Lead</p>
-								</div>
-							</div>
-							<div class="d-flex align-items-center">
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-phone fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-mail-bolt fs-16"></i></a>
-								<a href="#" class="btn btn-light btn-icon btn-sm"><i class="ti ti-brand-hipchat fs-16"></i></a>
-							</div>
-						</div>
-					</div>
+                    <div class="card-body">
+                        <asp:Repeater ID="rptTeam" runat="server">
+                            <ItemTemplate>
+                                <div class="d-flex align-items-center justify-content-between mb-4">
+                                    <div class="d-flex align-items-center">
+                                        <span class="avatar flex-shrink-0">
+                                            <img src='<%# string.IsNullOrEmpty(Eval("ProfilePicture").ToString()) ? ResolveUrl("~/Controller/assets/img/users/user-01.jpg") : ResolveUrl("~/" + Eval("ProfilePicture")) %>' class="rounded-circle border border-2" alt="img" />
+                                        </span>
+                                        <div class="ms-2">
+                                            <h6 class="fs-14 fw-medium text-truncate mb-1"><%# Eval("Name") %></h6>
+                                            <p class="fs-13"><%# Eval("Designation") %></p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <a href='tel:<%# Eval("Phone") %>' class="btn btn-light btn-icon btn-sm me-2"><i class="ti ti-phone fs-16"></i></a>
+                                        <a href='mailto:<%# Eval("Email") %>' class="btn btn-light btn-icon btn-sm"><i class="ti ti-mail-bolt fs-16"></i></a>
+                                    </div>
+                                </div>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </div>
 				</div>
 			</div>
 			<%--<div class="col-xl-4 d-flex">
@@ -1241,92 +721,52 @@
 
 <!-- Add Leaves -->
 <div class="modal fade" id="add_leaves">
-	<div class="modal-dialog modal-dialog-centered modal-md">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h4 class="modal-title">Add Leave</h4>
-				<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
-					<i class="ti ti-x"></i>
-				</button>
-			</div>
-			<form action="employee-dashboard.html">
-				<div class="modal-body pb-0">
-					<div class="row">
-						<div class="col-md-12">
-							<div class="mb-3">
-								<label class="form-label">Employee Name</label>
-								<select class="select">
-									<option>Select</option>
-									<option>Anthony Lewis</option>
-									<option>Brian Villalobos</option>
-									<option>Harvey Smith</option>
-								</select>
-							</div>	
-						</div>
-						<div class="col-md-12">
-							<div class="mb-3">
-								<label class="form-label">Leave Type</label>
-								<select class="select">
-									<option>Select</option>
-									<option>Medical Leave</option>
-									<option>Casual Leave</option>
-									<option>Annual Leave</option>
-								</select>
-							</div>	
-						</div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label">From </label>
-                                <div class="input-icon-end position-relative">
-                                    <input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
-                                    <span class="input-icon-addon">
-                                        <i class="ti ti-calendar text-gray-7"></i>
-                                    </span>
-                                </div>
-                            </div>
+    <div class="modal-dialog modal-dialog-centered modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Apply Leave</h4>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+            <div class="modal-body pb-0">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Leave Type</label>
+                            <asp:DropDownList ID="ddlLeaveType" runat="server" CssClass="select"></asp:DropDownList>
                         </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label">To </label>
-                                <div class="input-icon-end position-relative">
-                                    <input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
-                                    <span class="input-icon-addon">
-                                        <i class="ti ti-calendar text-gray-7"></i>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>   
-						<div class="col-md-6">
-							<div class="mb-3">
-								<label class="form-label">No of Days</label>
-								<input type="text" class="form-control">
-							</div>
-						</div>
-						<div class="col-md-6">
-							<div class="mb-3">
-								<label class="form-label">Remaining Days</label>
-								<input type="text" class="form-control">
-							</div>
-						</div>
-						<div class="col-md-12">
-							<div class="mb-3">
-								<label class="form-label">Reason</label>
-								<textarea class="form-control" rows="3"></textarea>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
-					<button type="submit" class="btn btn-primary">Add Leaves</button>
-				</div>
-			</form>
-		</div>
-	</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">From</label>
+                            <asp:TextBox ID="txtFrom" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">To</label>
+                            <asp:TextBox ID="txtTo" runat="server" TextMode="Date" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label class="form-label">Reason</label>
+                            <asp:TextBox ID="txtReason" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+                <asp:Button ID="btnApplyLeave" runat="server" Text="Apply" CssClass="btn btn-primary" OnClick="btnApplyLeave_Click" />
+            </div>
+        </div>
+    </div>
 </div>
 <!-- /Add Leaves -->
 
-<!-- Edit Task -->
+<%--<!-- Edit Task -->
 <div class="modal fade" id="edit_task">
 	<div class="modal-dialog modal-dialog-centered">
 		<div class="modal-content">
@@ -1336,7 +776,7 @@
 					<i class="ti ti-x"></i>
 				</button>
 			</div>
-			<form action="employee-dashboard.html">
+			<div action="employee-dashboard.html">
 				<div class="modal-body">
 					<div class="row">
 						<div class="col-12">
@@ -1468,7 +908,7 @@
 					<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
 					<button type="submit" class="btn btn-primary">Save</button>
 				</div>
-			</form>
+			</div>
 		</div>
 	</div>
 </div>
@@ -1492,5 +932,43 @@
 		</div>
 	</div>
 </div>
-<!-- /Delete Modal -->
+<!-- /Delete Modal -->--%>
+
+
+    <div id="leave-data" class="d-none" data-values='<%= LeaveDonutJson %>'></div>
+
+    <script>
+window.addEventListener('load', function () {
+    var el = document.querySelector('#leaves-donut');
+    var box = document.getElementById('leave-data');
+    if (!el || !box || !window.ApexCharts) { return; }
+
+    var values = JSON.parse(box.getAttribute('data-values'));
+    var total = values[0] + values[1] + values[2];
+
+    // order: On time, Late, Absent
+    var series = values;
+    var colors = ['#111827', '#03C95A', '#E70D0D'];
+    var labels = ['On time', 'Late', 'Absent'];
+
+    // No attendance yet: show a grey ring
+    if (total === 0) {
+        series = [1];
+        colors = ['#E5E7EB'];
+        labels = ['No data'];
+    }
+
+    var chart = new window.ApexCharts(el, {
+        chart: { height: 255, type: 'donut', toolbar: { show: false } },
+        series: series,
+        labels: labels,
+        colors: colors,
+        dataLabels: { enabled: false },
+        legend: { show: false },
+        tooltip: { enabled: total !== 0 },
+        responsive: [{ breakpoint: 480, options: { chart: { width: 200 } } }]
+    });
+    chart.render();
+});
+</script>
 </asp:Content>
