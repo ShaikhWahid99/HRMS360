@@ -33,7 +33,7 @@ namespace HRMS.Services
             string safeStatus = (status ?? "").Replace("'", "''");
             string safeSort = (sortBy ?? "").Replace("'", "''");
 
-            string sql = "exec sp_GetEmployees " + startValue + "," + endValue + "," +
+            string sql = "exec sp_GetEmployeesw " + startValue + "," + endValue + "," +
                          designationId + ",'" + safeStatus + "','" + safeSort + "'";
 
             SqlConnection con = new SqlConnection(connStr);

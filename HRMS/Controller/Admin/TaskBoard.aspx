@@ -200,7 +200,7 @@
                                         <ItemTemplate>
                                             <%# string.IsNullOrEmpty(Eval("ProfilePicture").ToString()) ?
                                                 "<span class='member-initial' title='" + Eval("FullName") + "'>" + Eval("FullName").ToString().Substring(0,1).ToUpper() + "</span>" :
-                                                "<img title='" + Eval("FullName") + "' src='" + ResolveUrl(Eval("ProfilePicture").ToString()) + "' width='32' height='32' style='width:32px;height:32px;max-width:32px;max-height:32px;object-fit:cover;border-radius:50%;' />" %>
+                                                "<img title='" + Eval("FullName") + "' src='" + ResolveUrl("~/" + Eval("ProfilePicture").ToString()) + "' width='32' height='32' style='width:32px;height:32px;max-width:32px;max-height:32px;object-fit:cover;border-radius:50%;' />" %>
                                         </ItemTemplate>
                                     </asp:Repeater>
                                 </div>
@@ -237,7 +237,7 @@
                                         <ItemTemplate>
                                             <%# string.IsNullOrEmpty(Eval("ProfilePicture").ToString()) ?
                                                 "<span class='member-initial' title='" + Eval("FullName") + "'>" + Eval("FullName").ToString().Substring(0,1).ToUpper() + "</span>" :
-                                                "<img title='" + Eval("FullName") + "' src='" + ResolveUrl(Eval("ProfilePicture").ToString()) + "' width='32' height='32' style='width:32px;height:32px;max-width:32px;max-height:32px;object-fit:cover;border-radius:50%;' />" %>
+                                                "<img title='" + Eval("FullName") + "' src='" + ResolveUrl("~/" + Eval("ProfilePicture").ToString()) + "' width='32' height='32' style='width:32px;height:32px;max-width:32px;max-height:32px;object-fit:cover;border-radius:50%;' />" %>
                                         </ItemTemplate>
                                     </asp:Repeater>
                                 </div>
@@ -274,7 +274,7 @@
                                         <ItemTemplate>
                                             <%# string.IsNullOrEmpty(Eval("ProfilePicture").ToString()) ?
                                                 "<span class='member-initial' title='" + Eval("FullName") + "'>" + Eval("FullName").ToString().Substring(0,1).ToUpper() + "</span>" :
-                                                "<img title='" + Eval("FullName") + "' src='" + ResolveUrl(Eval("ProfilePicture").ToString()) + "' width='32' height='32' style='width:32px;height:32px;max-width:32px;max-height:32px;object-fit:cover;border-radius:50%;' />" %>
+                                                "<img title='" + Eval("FullName") + "' src='" + ResolveUrl("~/" + Eval("ProfilePicture").ToString()) + "' width='32' height='32' style='width:32px;height:32px;max-width:32px;max-height:32px;object-fit:cover;border-radius:50%;' />" %>
                                         </ItemTemplate>
                                     </asp:Repeater>
                                 </div>
@@ -311,7 +311,7 @@
                                         <ItemTemplate>
                                             <%# string.IsNullOrEmpty(Eval("ProfilePicture").ToString()) ?
                                                 "<span class='member-initial' title='" + Eval("FullName") + "'>" + Eval("FullName").ToString().Substring(0,1).ToUpper() + "</span>" :
-                                                "<img title='" + Eval("FullName") + "' src='" + ResolveUrl(Eval("ProfilePicture").ToString()) + "' width='32' height='32' style='width:32px;height:32px;max-width:32px;max-height:32px;object-fit:cover;border-radius:50%;' />" %>
+                                                "<img title='" + Eval("FullName") + "' src='" + ResolveUrl("~/" + Eval("ProfilePicture").ToString()) + "' width='32' height='32' style='width:32px;height:32px;max-width:32px;max-height:32px;object-fit:cover;border-radius:50%;' />" %>
                                         </ItemTemplate>
                                     </asp:Repeater>
                                 </div>

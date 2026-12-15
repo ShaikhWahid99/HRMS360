@@ -296,9 +296,23 @@
 
                                                 <td>
                                                     <div class="action-icon d-inline-flex">
-                                                        <a href="javascript:void(0);" class="me-2"
-                                                            data-bs-toggle="modal"
-                                                            data-bs-target="#edit_employee">
+                                                        <a href="javascript:void(0);" class="me-2 edit-emp"
+                                                            data-bs-toggle="modal" data-bs-target="#edit_employee"
+                                                            data-id='<%# Eval("UserId") %>'
+                                                            data-first='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("FirstName"))) %>'
+                                                            data-last='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("LastName"))) %>'
+                                                            data-email='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("Email"))) %>'
+                                                            data-phone='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("PhoneNumber"))) %>'
+                                                            data-doj='<%# Eval("DateOfJoining", "{0:yyyy-MM-dd}") %>'
+                                                            data-dob='<%# Eval("DateOfBirth", "{0:yyyy-MM-dd}") %>'
+                                                            data-role='<%# Eval("RoleId") %>'
+                                                            data-dept='<%# Eval("DepartmentId") %>'
+                                                            data-desig='<%# Eval("DesignationId") %>'
+                                                            data-manager='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("ReportingManager"))) %>'
+                                                            data-gender='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("Gender"))) %>'
+                                                            data-status='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("Status"))) %>'
+                                                            data-address='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("Address"))) %>'
+                                                            data-about='<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("AboutEmployee"))) %>'>
                                                             <i class="ti ti-edit"></i>
                                                         </a>
 
@@ -401,7 +415,7 @@
                             <div class="mb-3">
                                 <label class="form-label">Password *</label>
                                 <asp:TextBox ID="txtPassword" runat="server"
-                                    CssClass="form-control" TextMode="Password" />
+                                    CssClass="form-control" TextMode="Password" autocomplete="new-password" />
                             </div>
                         </div>
 
@@ -409,7 +423,7 @@
                             <div class="mb-3">
                                 <label class="form-label">Confirm Password *</label>
                                 <asp:TextBox ID="txtConfirmPassword" runat="server"
-                                    CssClass="form-control" TextMode="Password" />
+                                    CssClass="form-control" TextMode="Password" autocomplete="new-password"/>
                             </div>
                         </div>
 
@@ -527,183 +541,129 @@
     <!-- /Add Employee -->
 
 
-		<!-- Edit Employee -->
-		<div class="modal fade" id="edit_employee">
-			<div class="modal-dialog modal-dialog-centered modal-lg">
-				<div class="modal-content">
-					<div class="modal-header">
-						<div class="d-flex align-items-center">
-							<h4 class="modal-title me-2">Edit Employee</h4><span>Employee  ID : EMP -0024</span>
-						</div>
-						<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
-							<i class="ti ti-x"></i>
-						</button>
-					</div>
-					<div class="modal-body pb-0 ">	
-						<div class="contact-grids-tab">
-							<ul class="nav nav-underline" id="myTab2" role="tablist">
-								<li class="nav-item" role="presentation">
-								  <button class="nav-link active" id="info-tab2" data-bs-toggle="tab" data-bs-target="#basic-info2" type="button" role="tab" aria-selected="true">Basic Information</button>
-								</li>
-								
-							</ul>
-						</div>
-						<div class="tab-content" id="myTabContent2">
-							<div class="tab-pane fade show active" id="basic-info2" role="tabpanel" aria-labelledby="info-tab2" tabindex="0">
-									<div class="modal-body pb-0 ">	
-										<div class="row">
-											<div class="col-md-12">
-												<div class="d-flex align-items-center flex-wrap row-gap-3 bg-light w-100 rounded p-3 mb-4">                                                
-													<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-2 flex-shrink-0 text-dark frames">
-														<img src="assets/img/users/user-13.jpg" alt="img" class="rounded-circle">
-													</div>                                              
-													<div class="profile-upload">
-														<div class="mb-2">
-															<h6 class="mb-1">Upload Profile Image</h6>
-															<p class="fs-12">Image should be below 4 mb</p>
-														</div>
-														<div class="profile-uploader d-flex align-items-center">
-															<div class="drag-upload-btn btn btn-sm btn-primary me-2">
-																Upload
-																<input type="file" class="form-control image-sign" multiple="">
-															</div>
-															<a href="javascript:void(0);" class="btn btn-light btn-sm">Cancel</a>
-														</div>
-														
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">First Name <span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="Anthony">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Last Name</label>
-													<input type="text" class="form-control" value="Lewis">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Employee ID <span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="Emp-001">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Joining Date <span class="text-danger"> *</span></label>
-													<div class="input-icon-end position-relative">
-														<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy" value="17-10-2022">
-														<span class="input-icon-addon">
-															<i class="ti ti-calendar text-gray-7"></i>
-														</span>
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Username <span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="Anthony">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Email <span class="text-danger"> *</span></label>
-													<input type="email" class="form-control" value="anthony@example.com	">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3 ">
-													<label class="form-label">Password <span class="text-danger"> *</span></label>
-													<div class="pass-group">
-														<input type="password" class="pass-input form-control">
-														<span class="ti toggle-password ti-eye-off"></span>
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3 ">
-													<label class="form-label">Confirm Password <span class="text-danger"> *</span></label>
-													<div class="pass-group">
-														<input type="password" class="pass-inputs form-control">
-														<span class="ti toggle-passwords ti-eye-off"></span>
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Phone Number <span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="(123) 4567 890">
-												</div>									
-											</div>
-											<div class="col-md-6">
-												<div class="mb-3">
-													<label class="form-label">Company<span class="text-danger"> *</span></label>
-													<input type="text" class="form-control" value="Abac Company">
-												</div>									
-											</div>
-											<div class="col-md-6">
-                                                <div class="mb-3">
-                                                    <label class="form-label">Role</label>
-                                                    <asp:DropDownList
-                                                        ID="ddlEditRole"
-                                                        runat="server"
-                                                        CssClass="form-select">
-                                                    </asp:DropDownList>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="mb-3">
-                                                    <label class="form-label">Department</label>
-                                                    <asp:DropDownList
-                                                        ID="ddlEditDepartment"
-                                                        runat="server"
-                                                        CssClass="form-select">
-                                                    </asp:DropDownList>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="mb-3">
-                                                    <label class="form-label">Designation</label>
-                                                    <asp:DropDownList
-                                                        ID="ddlEditDesignation"
-                                                        runat="server"
-                                                        CssClass="form-select">
-                                                    </asp:DropDownList>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="mb-3">
-                                                    <label class="form-label">Reporting Manager</label>
-                                                    <asp:DropDownList
-                                                        ID="ddlEditManager"
-                                                        runat="server"
-                                                        CssClass="form-select">
-                                                    </asp:DropDownList>
-                                                </div>
-                                            </div>
-											<div class="col-md-12">
-												<div class="mb-3">
-													<label class="form-label">About <span class="text-danger"> *</span></label>
-													<textarea class="form-control" rows="3"></textarea>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="modal-footer">
-										<button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
-										<button type="submit" class="btn btn-primary">Save </button>
-									</div>
-							</div>
-				
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!-- /Edit Employee -->
+    <!-- Edit Employee -->
+    <asp:HiddenField ID="hfEditId" runat="server" ClientIDMode="Static" />
+    <div class="modal fade" id="edit_employee" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="d-flex align-items-center">
+                        <h4 class="modal-title me-2">Edit Employee</h4>
+                        <span>Employee ID : <span id="spnEditId"></span></span>
+                    </div>
+                    <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="ti ti-x"></i>
+                    </button>
+                </div>
+                <div class="modal-body pb-0">
+                    <asp:Label ID="lblEditMessage" runat="server" Visible="false"
+                        CssClass="alert alert-danger d-block mb-3"></asp:Label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">First Name *</label>
+                                <asp:TextBox ID="txtEditFirstName" runat="server" ClientIDMode="Static" CssClass="form-control" MaxLength="100" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Last Name *</label>
+                                <asp:TextBox ID="txtEditLastName" runat="server" ClientIDMode="Static" CssClass="form-control" MaxLength="100" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Email *</label>
+                                <asp:TextBox ID="txtEditEmail" runat="server" ClientIDMode="Static" CssClass="form-control" TextMode="Email" MaxLength="255" autocomplete="off" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number *</label>
+                                <asp:TextBox ID="txtEditPhone" runat="server" ClientIDMode="Static" CssClass="form-control" MaxLength="20" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Joining Date *</label>
+                                <asp:TextBox ID="txtEditJoiningDate" runat="server" ClientIDMode="Static" CssClass="form-control" TextMode="Date" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Birth Date *</label>
+                                <asp:TextBox ID="txtEditBirthDate" runat="server" ClientIDMode="Static" CssClass="form-control" TextMode="Date" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Role *</label>
+                                <asp:DropDownList ID="ddlEditRole" runat="server" ClientIDMode="Static" CssClass="form-select" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Department *</label>
+                                <asp:DropDownList ID="ddlEditDepartment" runat="server" ClientIDMode="Static" CssClass="form-select" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Designation *</label>
+                                <asp:DropDownList ID="ddlEditDesignation" runat="server" ClientIDMode="Static" CssClass="form-select" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Reporting Manager</label>
+                                <asp:DropDownList ID="ddlEditManager" runat="server" ClientIDMode="Static" CssClass="form-select" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Gender *</label>
+                                <asp:DropDownList ID="ddlEditGender" runat="server" ClientIDMode="Static" CssClass="form-select">
+                                    <asp:ListItem Text="Select Gender" Value="" />
+                                    <asp:ListItem Text="Male" Value="Male" />
+                                    <asp:ListItem Text="Female" Value="Female" />
+                                    <asp:ListItem Text="Other" Value="Other" />
+                                </asp:DropDownList>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Status *</label>
+                                <asp:DropDownList ID="ddlEditStatus" runat="server" ClientIDMode="Static" CssClass="form-select">
+                                    <asp:ListItem Text="Select Status" Value="" />
+                                    <asp:ListItem Text="Active" Value="Active" />
+                                    <asp:ListItem Text="Inactive" Value="Inactive" />
+                                </asp:DropDownList>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Address *</label>
+                                <asp:TextBox ID="txtEditAddress" runat="server" ClientIDMode="Static" CssClass="form-control" TextMode="MultiLine" Rows="2" />
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">About Employee *</label>
+                                <asp:TextBox ID="txtEditAbout" runat="server" ClientIDMode="Static" CssClass="form-control" TextMode="MultiLine" Rows="3" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
+                    <asp:Button ID="btnSaveEmployee" runat="server" Text="Save"
+                        CssClass="btn btn-primary" OnClick="btnSaveEmployee_Click"
+                        UseSubmitBehavior="false" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Edit Employee -->
 
 		<!-- Add Employee Success -->
 		<div class="modal fade" id="success_modal" role="dialog">
@@ -775,46 +735,57 @@
     </div>
     <!-- /Delete Modal -->
 
-  <script>
+<script>
 window.addEventListener('load', function () {
 
-    var searchBox = document.querySelector(
-        '#tblEmployees_wrapper .dt-search input[type="search"]'
-    );
+    // Fill the edit modal when an edit icon is clicked
+    // (getAttribute keeps leading zeros in phone numbers; jQuery .data() would remove them)
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('.edit-emp');
+        if (!a) return;
 
-    // Fallback selector for DataTables search
-    if (!searchBox) {
-        searchBox = document.querySelector(
-            '#tblEmployees_wrapper .dataTables_filter input'
-        );
-    }
+        document.getElementById('hfEditId').value = a.getAttribute('data-id');
+        document.getElementById('spnEditId').innerText = a.getAttribute('data-id');
+        document.getElementById('txtEditFirstName').value = a.getAttribute('data-first');
+        document.getElementById('txtEditLastName').value = a.getAttribute('data-last');
+        document.getElementById('txtEditEmail').value = a.getAttribute('data-email');
+        document.getElementById('txtEditPhone').value = a.getAttribute('data-phone');
+        document.getElementById('txtEditJoiningDate').value = a.getAttribute('data-doj');
+        document.getElementById('txtEditBirthDate').value = a.getAttribute('data-dob');
+        document.getElementById('ddlEditRole').value = a.getAttribute('data-role');
+        document.getElementById('ddlEditDepartment').value = a.getAttribute('data-dept');
+        document.getElementById('ddlEditDesignation').value = a.getAttribute('data-desig');
+        document.getElementById('ddlEditGender').value = a.getAttribute('data-gender');
+        document.getElementById('ddlEditStatus').value = a.getAttribute('data-status');
+        document.getElementById('txtEditAddress').value = a.getAttribute('data-address');
+        document.getElementById('txtEditAbout').value = a.getAttribute('data-about');
 
-    if (searchBox instanceof HTMLInputElement) {
+        // Manager is stored as a name, so select by text
+        var mgr = document.getElementById('ddlEditManager');
+        mgr.selectedIndex = 0;
+        for (var i = 0; i < mgr.options.length; i++) {
+            if (mgr.options[i].text === a.getAttribute('data-manager')) {
+                mgr.selectedIndex = i;
+                break;
+            }
+        }
+    });
 
-        // Prevent Chrome autofill
-        searchBox.setAttribute('autocomplete', 'off');
-        searchBox.setAttribute('name', 'employeeListTableSearch');
-        searchBox.setAttribute('autocorrect', 'off');
-        searchBox.setAttribute('spellcheck', 'false');
-
-        // Prevent automatic filling before user interaction
-        searchBox.setAttribute('readonly', 'readonly');
-
-        // Allow the user to search normally
-        searchBox.addEventListener('focus', function () {
-            this.removeAttribute('readonly');
-        });
-
-        // Remove any email already inserted
-        if (searchBox.value !== '') {
-            searchBox.value = '';
-
-            searchBox.dispatchEvent(
-                new Event('input', { bubbles: true })
-            );
+    // Stop Chrome from putting the login email into the table search box
+    function cleanSearch() {
+        var box = document.querySelector('#tblEmployees_wrapper input[type="search"]')
+               || document.querySelector('#tblEmployees_filter input');
+        if (!box) return;
+        box.setAttribute('autocomplete', 'off');
+        box.setAttribute('name', 'empTableSearch');
+        if (box.value.indexOf('@') > -1 && document.activeElement !== box) {
+            box.value = '';
+            box.dispatchEvent(new Event('input', { bubbles: true }));
         }
     }
-
+    cleanSearch();
+    setTimeout(cleanSearch, 500);
+    setTimeout(cleanSearch, 1500);
 });
 </script>
 

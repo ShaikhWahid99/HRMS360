@@ -297,7 +297,7 @@
                                         <!-- Copyright -->
                                         <div class="mt-5 pb-4 text-center">
                                             <p class="mb-0 text-gray-9">
-                                                Copyright &copy; 2024 - HRMS
+                                                Copyright &copy; 2026 - HRMS
                                             </p>
                                         </div>
 

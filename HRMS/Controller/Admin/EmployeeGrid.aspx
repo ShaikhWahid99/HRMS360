@@ -181,35 +181,36 @@
 						<div class="d-flex align-items-center justify-content-between flex-wrap row-gap-3">
 							<h5>Employees Grid</h5>
 							<div class="d-flex align-items-center flex-wrap row-gap-3">
-								<div class="dropdown me-3">
+                                <div class="dropdown me-3">
                                     <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
-                                        Designation
+                                        <asp:Label ID="lblDesignationFilter" runat="server" Text="Designation"></asp:Label>
                                     </a>
-                                    <ul class="dropdown-menu  dropdown-menu-end p-3">
+                                    <ul class="dropdown-menu dropdown-menu-end p-3">
                                         <li>
-                                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Finance</a>
+                                            <asp:LinkButton ID="btnDesignationAll" runat="server" CssClass="dropdown-item rounded-1" OnClick="btnDesignationAll_Click">All Designations</asp:LinkButton>
+                                        </li>
+                                        <asp:Repeater ID="rptDesignations" runat="server" OnItemCommand="rptDesignations_ItemCommand">
+                                            <ItemTemplate>
+                                                <li>
+                                                    <asp:LinkButton ID="btnDesignation" runat="server" CssClass="dropdown-item rounded-1" CommandName="pick" CommandArgument='<%# Eval("DesignationId") %>'><%# Eval("Name") %></asp:LinkButton>
+                                                </li>
+                                            </ItemTemplate>
+                                        </asp:Repeater>
+                                    </ul>
+                                </div>
+                                <div class="dropdown">
+                                    <a href="javascript:void(0);" data-bs-toggle="dropdown" class="dropdown-toggle btn btn-white d-inline-flex align-items-center">Sort By :
+                                        <asp:Label ID="lblSortFilter" runat="server" Text="Default"></asp:Label>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end p-3">
+                                        <li>
+                                            <asp:LinkButton ID="btnSortRecent" runat="server" CssClass="dropdown-item rounded-1" CommandArgument="Last7Days" OnClick="btnSort_Click">Last 7 Days</asp:LinkButton>
                                         </li>
                                         <li>
-                                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Developer</a>
-                                        </li>
-                                        <li>
-                                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Executive</a>
+                                            <asp:LinkButton ID="btnSortAsc" runat="server" CssClass="dropdown-item rounded-1" CommandArgument="Ascending" OnClick="btnSort_Click">Ascending</asp:LinkButton>
                                         </li>
                                     </ul>
                                 </div>
-								<div class="dropdown">
-									<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
-										Sort By : Last 7 Days
-									</a>
-									<ul class="dropdown-menu  dropdown-menu-end p-3">
-										<li>
-											<a href="javascript:void(0);" class="dropdown-item rounded-1">Last 7 Days</a>
-										</li>
-										<li>
-											<a href="javascript:void(0);" class="dropdown-item rounded-1">Ascending</a>
-										</li>
-									</ul>
-								</div>
 							</div>
 						</div>
 					</div>
@@ -228,8 +229,7 @@
                                 </div>
                                 <div>
                                     <a href="EmployeeDetails.aspx" class="avatar avatar-xl avatar-rounded online border p-1 border-primary rounded-circle">
-                                        <img src='<%# Eval("ProfilePicture").ToString() == "" ? "assets/img/users/user-32.jpg" : ResolveUrl("~/" + Eval("ProfilePicture")) %>' class="img-fluid h-auto w-auto" alt="img">
-                                    </a>
+									<img src='<%# Eval("ProfilePicture").ToString() == "" ? ResolveUrl("~/assets/img/users/user-32.jpg") : ResolveUrl("~/" + Eval("ProfilePicture")) %>' class="img-fluid h-auto w-auto" alt="img">                                    </a>
                                 </div>
                                 <div class="dropdown">
                                  <button class="btn btn-icon btn-sm rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -309,9 +309,10 @@
                                             <div class="profile-uploader d-flex align-items-center">
                                                 <div class="drag-upload-btn btn btn-sm btn-primary me-2">
                                                     Upload
-                                                    <asp:FileUpload ID="fuProfileImage" runat="server" CssClass="form-control image-sign" />
+                                                    <asp:FileUpload ID="fuProfileImage" runat="server" CssClass="form-control image-sign"  accept=".jpg,.jpeg,.png,.webp" />
                                                 </div>
-                                                <a href="javascript:void(0);" class="btn btn-light btn-sm">Cancel</a>
+                                                <a href="javascript:void(0);" id="btnCancelUpload" class="btn btn-light btn-sm">Cancel</a>
+												<span id="lblSelectedFileName" class="ms-2 fs-12 text-muted">No file chosen</span>
                                             </div>
                                         </div>
                                     </div>
@@ -677,11 +678,32 @@
     <!-- /Delete Modal -->
 
 
-	<script>
+    <script>
 window.addEventListener('load', function () {
     $(document).on('click', '.delete-employee', function () {
         $('#hfDeleteId').val($(this).data('id'));
     });
+
+    var fileInput = document.getElementById('<%= fuProfileImage.ClientID %>');
+    var fileLabel = document.getElementById('lblSelectedFileName');
+    var cancelBtn = document.getElementById('btnCancelUpload');
+
+    if (fileInput && fileLabel) {
+        fileInput.addEventListener('change', function () {
+            if (this.files && this.files.length > 0) {
+                fileLabel.textContent = this.files[0].name;
+            } else {
+                fileLabel.textContent = 'No file chosen';
+            }
+        });
+    }
+
+    if (cancelBtn && fileInput && fileLabel) {
+        cancelBtn.addEventListener('click', function () {
+            fileInput.value = '';
+            fileLabel.textContent = 'No file chosen';
+        });
+    }
 });
 </script>
 </asp:Content>

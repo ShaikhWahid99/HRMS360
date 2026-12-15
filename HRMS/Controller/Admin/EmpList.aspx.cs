@@ -317,36 +317,36 @@ namespace HRMS.Controller.Admin
             u.DesignationId = Convert.ToInt32(ddlAddDesignation.SelectedValue);
 
             DateTime joiningDate;
-DateTime birthDate;
+            DateTime birthDate;
 
-if (!DateTime.TryParseExact(
-        txtJoiningDate.Text.Trim(),
-        "yyyy-MM-dd",
-        CultureInfo.InvariantCulture,
-        DateTimeStyles.None,
-        out joiningDate) ||
-    !DateTime.TryParseExact(
-        txtBirthDate.Text.Trim(),
-        "yyyy-MM-dd",
-        CultureInfo.InvariantCulture,
-        DateTimeStyles.None,
-        out birthDate))
-{
-    ShowAddMessage("Please enter valid joining and birth dates.", false);
-    return;
-}
+            if (!DateTime.TryParseExact(
+                    txtJoiningDate.Text.Trim(),
+                    "yyyy-MM-dd",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out joiningDate) ||
+                !DateTime.TryParseExact(
+                    txtBirthDate.Text.Trim(),
+                    "yyyy-MM-dd",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out birthDate))
+            {
+                ShowAddMessage("Please enter valid joining and birth dates.", false);
+                return;
+            }
 
-if (birthDate.Date >= DateTime.Today)
-{
-    ShowAddMessage("Birth date must be earlier than today.", false);
-    return;
-}
+            if (birthDate.Date >= DateTime.Today)
+            {
+                ShowAddMessage("Birth date must be earlier than today.", false);
+                return;
+            }
 
-if (joiningDate.Date > DateTime.Today)
-{
-    ShowAddMessage("Joining date cannot be in the future.", false);
-    return;
-}
+            if (joiningDate.Date > DateTime.Today)
+            {
+                ShowAddMessage("Joining date cannot be in the future.", false);
+                return;
+            }
             u.DateOfJoining = joiningDate;
             u.DateOfBirth = birthDate;
 
@@ -680,6 +680,106 @@ if (joiningDate.Date > DateTime.Today)
                 Response.BinaryWrite(pdfBytes);
 
                 Context.ApplicationInstance.CompleteRequest();
+            }
+        }
+
+
+        // Show message inside Edit Employee modal
+        private void ShowEditMessage(string message)
+        {
+            lblEditMessage.Visible = true;
+            lblEditMessage.Text = message;
+
+            ClientScript.RegisterStartupScript(
+                GetType(),
+                "ShowEditEmployeeModal",
+                "var modal = new bootstrap.Modal(document.getElementById('edit_employee')); modal.show();",
+                true
+            );
+        }
+
+        // Save edited employee
+        protected void btnSaveEmployee_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(hfEditId.Value))
+            {
+                ShowMessage("Invalid employee selected.", false);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtEditFirstName.Text) ||
+                string.IsNullOrWhiteSpace(txtEditLastName.Text) ||
+                string.IsNullOrWhiteSpace(txtEditEmail.Text) ||
+                string.IsNullOrWhiteSpace(txtEditPhone.Text) ||
+                string.IsNullOrWhiteSpace(txtEditAddress.Text) ||
+                string.IsNullOrWhiteSpace(txtEditAbout.Text))
+            {
+                ShowEditMessage("Please fill all required fields.");
+                return;
+            }
+
+            if (ddlEditRole.SelectedValue == "" ||
+                ddlEditDepartment.SelectedValue == "" ||
+                ddlEditDesignation.SelectedValue == "" ||
+                ddlEditGender.SelectedValue == "" ||
+                ddlEditStatus.SelectedValue == "")
+            {
+                ShowEditMessage("Please select all required dropdown values.");
+                return;
+            }
+
+            int id = Convert.ToInt32(hfEditId.Value);
+
+            if (service.EmailExists(txtEditEmail.Text.Trim(), id))
+            {
+                ShowEditMessage("This email address already exists.");
+                return;
+            }
+
+            DateTime joiningDate;
+            DateTime birthDate;
+
+            if (!DateTime.TryParseExact(txtEditJoiningDate.Text.Trim(), "yyyy-MM-dd",
+                    CultureInfo.InvariantCulture, DateTimeStyles.None, out joiningDate) ||
+                !DateTime.TryParseExact(txtEditBirthDate.Text.Trim(), "yyyy-MM-dd",
+                    CultureInfo.InvariantCulture, DateTimeStyles.None, out birthDate))
+            {
+                ShowEditMessage("Please enter valid joining and birth dates.");
+                return;
+            }
+
+            UserModel u = new UserModel();
+            u.UserId = id;
+            u.FirstName = txtEditFirstName.Text.Trim();
+            u.LastName = txtEditLastName.Text.Trim();
+            u.Email = txtEditEmail.Text.Trim();
+            u.PhoneNumber = txtEditPhone.Text.Trim();
+            u.RoleId = Convert.ToInt32(ddlEditRole.SelectedValue);
+            u.DepartmentId = Convert.ToInt32(ddlEditDepartment.SelectedValue);
+            u.DesignationId = Convert.ToInt32(ddlEditDesignation.SelectedValue);
+            u.ReportingManager = ddlEditManager.SelectedValue == ""
+                ? null : ddlEditManager.SelectedItem.Text;
+            u.DateOfJoining = joiningDate;
+            u.DateOfBirth = birthDate;
+            u.Gender = ddlEditGender.SelectedValue;
+            u.Address = txtEditAddress.Text.Trim();
+            u.AboutEmployee = txtEditAbout.Text.Trim();
+            u.Status = ddlEditStatus.SelectedValue;
+            u.ModifiedBy = Session["UserName"] == null
+                ? "" : Session["UserName"].ToString();
+
+            try
+            {
+                service.UpdateEmployee(u);
+
+                BindEmployees();
+                BindCounts();
+
+                ShowMessage("Employee updated successfully.", true);
+            }
+            catch (SqlException ex)
+            {
+                ShowEditMessage("Database error while updating employee: " + ex.Message);
             }
         }
     }

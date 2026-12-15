@@ -45,10 +45,10 @@
 
 	<div class="header-left">
 		<a href="#" class="logo">
-			<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="pic">
+			<img src="<%= ResolveUrl("~/Controller/assets/img/MasstechLogo.png") %>" alt="pic">
 		</a>
 		<a href="#" class="dark-logo">
-			<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
+			<img src="<%= ResolveUrl("~/Controller/assets/img/MasstechLogo.png") %>" alt="Logo">
 		</a>
 	</div>
 
@@ -1020,7 +1020,7 @@
 					<a href="javascript:void(0);" class="dropdown-toggle d-flex align-items-center"
 					   data-bs-toggle="dropdown">
 						<span class="avatar avatar-sm online">
-							<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
+							<img src="<%= ResolveUrl("~/Content/uploads/Krish Photo.jpeg") %>" alt="Img" class="img-fluid rounded-circle">
 						</span>
 					</a>
 					<div class="dropdown-menu shadow-none">
@@ -1028,7 +1028,7 @@
 							<div class="card-header">
 								<div class="d-flex align-items-center">
 									<span class="avatar avatar-lg me-2 avatar-rounded">
-										<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="img">
+										<img src="<%= ResolveUrl("~/Content/uploads/Krish Photo.jpeg") %>" alt="img">
 									</span>
 									<div>
 										<h5 class="mb-0">Manager</h5>
@@ -1088,20 +1088,20 @@
 <!-- Logo -->
 <div class="sidebar-logo">
 	<a href="javascript:void(0);" class="logo logo-normal">
-		<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Pic">
+		<img src="<%= ResolveUrl("~/Controller/assets/img/MasstechLogo.png") %>" alt="Pic">
 	</a>
 	<a href="javascript:void(0);" class="logo-small">
-		<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
+		<img src="<%= ResolveUrl("~/Controller/assets/img/MasstechLogo.png") %>" alt="Logo">
 	</a>
 	<a href="javascript:void(0);" class="dark-logo">
-		<img src="<%= ResolveUrl("~/Controller/assets/img/Logo_Pulse360 (2).png") %>" alt="Logo">
+		<img src="<%= ResolveUrl("~/Controller/assets/img/MasstechLogo.png") %>" alt="Logo">
 	</a>
 </div>
 <!-- /Logo -->
 <div class="modern-profile p-3 pb-0">
 	<div class="text-center rounded bg-light p-3 mb-4 user-profile">
 		<div class="avatar avatar-lg online mb-3">
-			<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
+			<img src="<%= ResolveUrl("~/Content/uploads/Krish Photo.jpeg") %>" alt="Img" class="img-fluid rounded-circle">
 		</div>
 		<h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
 		<p class="fs-10">System Admin</p>
@@ -1117,7 +1117,7 @@
 <div class="sidebar-header p-3 pb-0 pt-2">
 	<div class="text-center rounded bg-light p-2 mb-4 sidebar-profile d-flex align-items-center">
 		<div class="avatar avatar-md onlin">
-			<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
+			<img src="<%= ResolveUrl("~/Content/uploads/Krish Photo.jpeg") %>" alt="Img" class="img-fluid rounded-circle">
 		</div>
 		<div class="text-start sidebar-profile-info ms-2">
 			<h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>

@@ -20,13 +20,16 @@ namespace HRMS.Controller.Admin
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            // Export button must do a full postback (needed for file download)
+            if (ScriptManager.GetCurrent(Page) != null)
+            {
+                ScriptManager.GetCurrent(Page).RegisterPostBackControl(btnExportExcel);
+                ScriptManager.GetCurrent(Page).RegisterPostBackControl(btnExportPDF);
+                ScriptManager.GetCurrent(Page).RegisterPostBackControl(btnSave);
+            }
 
-                if (ScriptManager.GetCurrent(Page) != null)
-                {
-                    ScriptManager.GetCurrent(Page)
-                        .RegisterPostBackControl(btnExportExcel);
-                }
+            // Load data only the first time the page opens
+            if (!IsPostBack)
             {
                 LoadDropdowns();
                 BindEmployees();
@@ -67,11 +70,29 @@ namespace HRMS.Controller.Admin
             ddlManager.DataValueField = "UserId";
             ddlManager.DataBind();
             ddlManager.Items.Insert(0, new WebListItem("-- Select Manager --", ""));
+
+            // Designation filter list
+            rptDesignations.DataSource = service.GetDesignations();
+            rptDesignations.DataBind();
         }
 
         private void BindEmployees()
         {
-            rptEmployees.DataSource = service.GetEmployees(null, null, 0, "", "");
+            // Designation filter (0 = all designations)
+            int designationId = 0;
+            if (ViewState["DesignationId"] != null)
+            {
+                designationId = Convert.ToInt32(ViewState["DesignationId"]);
+            }
+
+            // Sort filter ("" = no sorting, "Last7Days", "Ascending")
+            string sortBy = "";
+            if (ViewState["SortBy"] != null)
+            {
+                sortBy = ViewState["SortBy"].ToString();
+            }
+
+            rptEmployees.DataSource = service.GetEmployees(null, null, designationId, "", sortBy);
             rptEmployees.DataBind();
         }
 
@@ -186,7 +207,6 @@ namespace HRMS.Controller.Admin
             {
                 service.AddEmployee(u);
                 Response.Redirect("EmployeeGrid.aspx?msg=added", false);
-                Context.ApplicationInstance.CompleteRequest();
                 Context.ApplicationInstance.CompleteRequest();
             }
             catch (SqlException ex)
@@ -374,6 +394,31 @@ namespace HRMS.Controller.Admin
                 Response.Flush();
                 Response.End();
             }
+        }
+
+        // Designation filter: one designation picked
+        protected void rptDesignations_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            ViewState["DesignationId"] = e.CommandArgument.ToString();
+            lblDesignationFilter.Text = ((LinkButton)e.CommandSource).Text.Trim();
+            BindEmployees();
+        }
+
+        // Designation filter: show all
+        protected void btnDesignationAll_Click(object sender, EventArgs e)
+        {
+            ViewState["DesignationId"] = null;
+            lblDesignationFilter.Text = "Designation";
+            BindEmployees();
+        }
+
+        // Sort filter
+        protected void btnSort_Click(object sender, EventArgs e)
+        {
+            LinkButton btn = (LinkButton)sender;
+            ViewState["SortBy"] = btn.CommandArgument;
+            lblSortFilter.Text = btn.Text.Trim();
+            BindEmployees();
         }
         private void ShowAddError(string message)
         {

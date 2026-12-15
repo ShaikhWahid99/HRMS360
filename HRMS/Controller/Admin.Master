@@ -1019,7 +1019,7 @@
                                         <a href="javascript:void(0);" class="dropdown-toggle d-flex align-items-center"
                                             data-bs-toggle="dropdown">
                                             <span class="avatar avatar-sm online">
-                                                <img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
+                                                <img src="<%= ResolveUrl("~/Content/uploads/adminPic.png") %>" alt="Img" class="img-fluid rounded-circle">
                                             </span>
                                         </a>
                                         <div class="dropdown-menu shadow-none">
@@ -1027,7 +1027,7 @@
                                                 <div class="card-header">
                                                     <div class="d-flex align-items-center">
                                                         <span class="avatar avatar-lg me-2 avatar-rounded">
-                                                            <img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="img">
+                                                            <img src="<%= ResolveUrl("~/Content/uploads/adminPic.png") %>" alt="img">
                                                         </span>
                                                         <div>
                                                             <h5 class="mb-0">Admin</h5>
@@ -1062,8 +1062,8 @@
                                 <i class="fa fa-ellipsis-v"></i>
                             </a>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="javascript:void(0);">My Profile</a>
-                                <a class="dropdown-item" href="javascript:void(0);">Settings</a>
+                                <a class="dropdown-item" href="EmployeeDetails.aspx">My Profile</a>
+                                <%--<a class="dropdown-item" href="javascript:void(0);">Settings</a>--%>
                                 <asp:LinkButton ID="btnLogoutMobile" runat="server" CssClass="dropdown-item text-danger" OnClick="btnLogout_Click" CausesValidation="false">
 	                                    Logout
                                 </asp:LinkButton>
@@ -1093,7 +1093,7 @@
                     <div class="modern-profile p-3 pb-0">
                         <div class="text-center rounded bg-light p-3 mb-4 user-profile">
                             <div class="avatar avatar-lg online mb-3">
-                                <img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
+                                <img src="<%= ResolveUrl("~/Content/uploads/adminPic.png") %>" alt="Img" class="img-fluid rounded-circle">
                             </div>
                             <h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
                             <p class="fs-10">System Admin</p>
@@ -1109,7 +1109,7 @@
                     <div class="sidebar-header p-3 pb-0 pt-2">
                         <div class="text-center rounded bg-light p-2 mb-4 sidebar-profile d-flex align-items-center">
                             <div class="avatar avatar-md online">
-                                <img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-02.jpg") %>" alt="Img" class="img-fluid rounded-circle">
+                                <img src="<%= ResolveUrl("~/Content/uploads/adminPic.png") %>" alt="Img" class="img-fluid rounded-circle">
                             </div>
                             <div class="text-start sidebar-profile-info ms-2">
                                 <h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
@@ -1210,7 +1210,7 @@
                                     </ul>
                                 </li>
 
-                                <li class="submenu">
+                                <%--<li class="submenu">
                                     <a href="javascript:void(0);">
                                         <i class="ti ti-file"></i><span>Performance & Goal</span>
                                         <span class="menu-arrow"></span>
@@ -1233,7 +1233,7 @@
                                             </ul>
                                         </li>
                                     </ul>
-                                </li>
+                                </li>--%>
 
                                 <li class="submenu">
                                     <a href="javascript:void(0);">
@@ -1273,14 +1273,14 @@
                                             </ul>
                                         </li>
 
-                                        <li class="submenu">
+                                       <%-- <li class="submenu">
                                             <a href="javascript:void(0);">Generate Letter <span class="menu-arrow"></span></a>
                                             <ul>
                                                 <li><a href="javascript:void(0);">Generate Offer Letter</a></li>
                                                 <li><a href="javascript:void(0);">Generate Resignation Letter</a></li>
                                                 <li><a href="javascript:void(0);">Generated Letters List</a></li>
                                             </ul>
-                                        </li>
+                                        </li>--%>
                                     </ul>
                                 </li>
 
@@ -1296,7 +1296,7 @@
                                     </ul>
                                 </li>
 
-                                <li class="submenu">
+                              <%--  <li class="submenu">
                                     <a href="javascript:void(0);">
                                         <i class="ti ti-user-star "></i><span>Reports</span>
                                         <span class="menu-arrow"></span>
@@ -1310,7 +1310,7 @@
                                         <li><a href="javascript:void(0);">Task Report</a></li>
                                         <li><a href="javascript:void(0);">Daily Report</a></li>
                                     </ul>
-                                </li>
+                                </li>--%>
                                 <li class="submenu">
                                     <a href="javascript:void(0);">
                                         <span><i class="ti ti-file-time"></i>Attendance</span>
@@ -1350,16 +1350,16 @@
                                 <li><a href="<%= ResolveUrl("~/Controller/Admin/resignation.aspx") %>"><span><i class="ti ti-external-link"></i>Resignation</span></a></li>
                                 <li><a href="<%= ResolveUrl("~/Controller/Admin/Termination.aspx") %>"><i class="ti ti-user-x"></i><span>Termination</span></a></li>
 
-                                <li class="submenu">
+                              <%--  <li class="submenu">
                                     <a href="javascript:void(0);">
                                         <i class="ti ti-headset"></i><span>Help & Supports</span>
                                         <span class="menu-arrow"></span>
                                     </a>
                                     <ul>
-                                        <li><%--<a href="javascript:void(0);">Knowledge Base</a>--%></li>
+                                        <li><a href="javascript:void(0);">Knowledge Base</a></li>
                                         <li><a href="javascript:void(0);">Activities</a></li>
                                     </ul>
-                                </li>
+                                </li>--%>
 
 
                                 <li class="submenu">
@@ -1381,10 +1381,10 @@
                                         </li>
                                     </ul>
                                 </li>
-                                <li class="submenu">
-                                    <button type="submit" name="logoutAction" value="sidebar" formnovalidate class="btn text-danger w-100 text-start">
-                                        <i class="ti ti-power"></i>Logout
-                                    </button>
+                                <li class="nav-item">
+                                    <asp:LinkButton ID="LinkButton2" runat="server" CssClass="btn text-danger w-100 text-start" OnClick="btnLogout_Click" CausesValidation="false">
+                                        <i class="ti ti-power"></i> Logout
+                                    </asp:LinkButton>
                                 </li>
 
                             </ul>

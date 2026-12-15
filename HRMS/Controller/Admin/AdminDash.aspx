@@ -60,7 +60,7 @@
 					<div class="card-body d-flex align-items-center justify-content-between flex-wrap pb-1">
 						<div class="d-flex align-items-center mb-3">
 							<span class="avatar avatar-xl flex-shrink-0">
-								<img src="<%= ResolveUrl("~/Controller/assets/img/profiles/avatar-31.jpg") %>" class="rounded-circle" alt="img">
+								<img src="<%= ResolveUrl("~/Content/uploads/adminPic.png") %>" class="rounded-circle" alt="img">
 							</span>
 							<div class="ms-3">
 								<h3 class="mb-2">Welcome Back, Admin <a href="javascript:void(0);" class="edit-icon"><i class="ti ti-edit fs-14"></i></a></h3>
