@@ -22,26 +22,33 @@ namespace HRMS
                 Response.Redirect("~/Controller/AuthController.aspx");
                 return;
             }
-            string email = emailClaim.Value.Replace("'", "''");
-
-            string connStr = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
-            SqlConnection con = new SqlConnection(connStr);
-            con.Open();
-
-            string q = $"SELECT u.Email, u.Status, r.RoleName FROM [User] u JOIN Role r ON u.RoleId = r.RoleId WHERE u.Email = '{email}'";
-            SqlCommand cmd = new SqlCommand(q, con);
-            SqlDataReader r = cmd.ExecuteReader();
-
+            string email = emailClaim.Value;
             string role = "";
-            if (r.Read() && r["Status"].ToString() == "Active")
-            {
-                role = r["RoleName"].ToString();
-                Session["UserName"] = r["Email"].ToString();
-                Session["Role"] = role;
-            }
-            con.Close();
+            string connStr = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
 
-            // 3. Redirect by role
+            using (SqlConnection con = new SqlConnection(connStr))
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT u.UserId, u.Email, u.Status, r.RoleName FROM [User] u " +
+                "JOIN Role r ON u.RoleId = r.RoleId WHERE u.Email = @Email", con))
+            {
+                cmd.Parameters.AddWithValue("@Email", email);
+                con.Open();
+
+                using (SqlDataReader r = cmd.ExecuteReader())
+                {
+                    if (r.Read() && r["Status"].ToString() == "Active")
+                    {
+                        role = r["RoleName"].ToString();
+
+                        Session["UserId"] = r["UserId"].ToString();
+                        Session["UserName"] = r["Email"].ToString();
+                        Session["myEmail"] = r["Email"].ToString();
+                        Session["Role"] = role;
+                        Session["RoleName"] = role;
+                    }
+                }
+            }
+
             if (role == "Admin")
                 Response.Redirect("~/Controller/Admin/AdminDash.aspx");
             else if (role == "Employee")

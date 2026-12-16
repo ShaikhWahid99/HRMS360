@@ -2379,6 +2379,7 @@
     </Compile>
     <Compile Include="Controller\Employee\CompanyLetter.aspx.cs">
       <DependentUpon>CompanyLetter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\Employee\CompanyLetter.aspx.designer.cs">
       <DependentUpon>CompanyLetter.aspx</DependentUpon>
