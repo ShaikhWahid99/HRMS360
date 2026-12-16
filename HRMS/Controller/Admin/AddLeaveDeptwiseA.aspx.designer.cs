@@ -15,22 +15,13 @@ namespace HRMS.Controller.Admin
     {
 
         /// <summary>
-        /// lblSuccess control.
+        /// lblMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSuccess;
-
-        /// <summary>
-        /// lblError control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblError;
+        protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
         /// ddlDepartment control.
@@ -51,13 +42,13 @@ namespace HRMS.Controller.Admin
         protected global::System.Web.UI.WebControls.DropDownList ddlLeaveType;
 
         /// <summary>
-        /// txtLeavesCount control.
+        /// txtCount control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtLeavesCount;
+        protected global::System.Web.UI.WebControls.TextBox txtCount;
 
         /// <summary>
         /// btnAllocate control.

@@ -1,10 +1,14 @@
-﻿using System;
+﻿using HRMS.Interface;
+using HRMS.Services;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.Linq;
 using System.Web;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -12,124 +16,311 @@ namespace HRMS.Controller.Admin
 {
     public partial class EarningTypeA : System.Web.UI.Page
     {
-        string cs = ConfigurationManager
-          .ConnectionStrings["DBConn"].ConnectionString;
+        private IService sr;
+        private int userId;
+        private string employeeName;
+        private string email;
+
+        protected override void OnInit(EventArgs e)
+        {
+            base.OnInit(e);
+            string role = "Admin";
+            string sessionKey = HelperService.SessionKey(role);
+          
+            ViewStateUserKey = Session.SessionID;
+            Response.Cache.SetNoStore();
+            email = Convert.ToString(Session["myEmail"]);
+            sr = new ServiceS();
+            DataTable user = sr.GetUser(email, role);
+
+            userId = Convert.ToInt32(user.Rows[0]["UserId"]);
+            employeeName = Convert.ToString(user.Rows[0]["EmployeeName"]);
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                BindGrid();
-            }
-        }
-
-        private void BindGrid()
-        {
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlDataAdapter da = new SqlDataAdapter(
-                "SELECT EarntypeId, EarningName FROM EarningType ORDER BY EarntypeId", con))
-            {
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                gvEarningType.DataSource = dt;
-                gvEarningType.DataBind();
-
-                // Renders <thead> so the Bootstrap header style applies
-                if (gvEarningType.HeaderRow != null)
-                {
-                    gvEarningType.HeaderRow.TableSection = TableRowSection.TableHeader;
-                }
-            }
-        }
-
-        protected void btnAdd_Click(object sender, EventArgs e)
-        {
-            string name = txtEarningName.Text.Trim();
-            if (name.Length == 0)
-            {
-                ShowMessage("Please enter an earning type name.", "danger");
-            }
-            else
-            {
-                Execute("INSERT INTO EarningType (EarningName) VALUES (@name)",
-                    new SqlParameter("@name", name));
-                txtEarningName.Text = "";
-                ShowMessage("Earning type added.", "success");
-            }
-            BindGrid();
-        }
-
-        protected void gvEarningType_RowCommand(object sender, GridViewCommandEventArgs e)
-        {
-            if (e.CommandName == "EditType")
-            {
-                int id = Convert.ToInt32(e.CommandArgument);
-
-                using (SqlConnection con = new SqlConnection(cs))
-                using (SqlCommand cmd = new SqlCommand(
-                    "SELECT EarningName FROM EarningType WHERE EarntypeId = @id", con))
-                {
-                    cmd.Parameters.AddWithValue("@id", id);
-                    con.Open();
-                    txtEditEarningName.Text = Convert.ToString(cmd.ExecuteScalar());
-                }
-
-                hfEarntypeId.Value = id.ToString();
-
-                // Open the edit modal after the page (and Bootstrap) has loaded
-                ClientScript.RegisterStartupScript(GetType(), "openEdit",
-                    "window.addEventListener('load', function () {" +
-                    " bootstrap.Modal.getOrCreateInstance(document.getElementById('editearningtype')).show(); });",
-                    true);
-            }
-            else if (e.CommandName == "DeleteType")
-            {
                 try
                 {
-                    Execute("DELETE FROM EarningType WHERE EarntypeId = @id",
-                        new SqlParameter("@id", Convert.ToInt32(e.CommandArgument)));
-                    ShowMessage("Earning type deleted.", "success");
+                    Initialize();
+                    BindData();
                 }
-                catch (SqlException ex)
+                catch (Exception ex)
                 {
-                    if (ex.Number != 547) throw;   // 547 = foreign key conflict
-                    ShowMessage("This earning type is in use and cannot be deleted.", "danger");
+                    ShowError(ex);
                 }
             }
-            BindGrid();
         }
 
-        protected void btnUpdate_Click(object sender, EventArgs e)
+        private void Initialize()
         {
-            string name = txtEditEarningName.Text.Trim();
-            if (name.Length == 0)
+            HelperService.FillList(ddlDepartment, sr.GetDepartments(), "DepartmentId", "Name", "Select department");
+            LoadMode();
+        }
+        private void BindData()
+        {
+            if (pnlTypes.Visible)
+                HelperService.BindGrid(gvTypes, GetTypes(), ViewState);
+            else
+                HelperService.BindGrid(gvRules, GetRules(), ViewState);
+        }
+        private void ShowMessage(string message)
+        {
+            lblMessage.Text = Server.HtmlEncode(message);
+            lblMessage.CssClass = "alert alert-success d-block";
+            lblMessage.Visible = true;
+        }
+        private void ShowError(Exception ex)
+        {
+            lblMessage.Text = Server.HtmlEncode(ex.Message);
+            lblMessage.CssClass = "alert alert-danger d-block";
+            lblMessage.Visible = true;
+        }
+        protected void ddlMode_Changed(object sender, EventArgs e)
+        {
+            try
             {
-                ShowMessage("Please enter an earning type name.", "danger");
+                LoadMode();
+                BindData();
             }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void ddlDepartment_Changed(object sender, EventArgs e)
+        {
+            try
+            {
+                LoadDesignations();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnSaveType_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                int id = Convert.ToInt32(hfTypeId.Value);
+                if (IsEarning()) ShowMessage(HelperService.Message(sr.SaveEarningType(id, txtTypeName.Text.Trim())));
+                else ShowMessage(HelperService.Message(sr.SaveDeductionType(id, txtTypeName.Text.Trim())));
+                hfTypeId.Value = "0";
+                txtTypeName.Text = "";
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnClearType_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                hfTypeId.Value = "0";
+                txtTypeName.Text = "";
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnClearRule_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                LoadMode();
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnSaveRule_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                int id = Convert.ToInt32(hfRuleId.Value);
+                int type = HelperService.RequiredId(ddlRuleType);
+                int department = HelperService.RequiredId(ddlDepartment);
+                int designation = HelperService.RequiredId(ddlDesignation);
+                decimal percent = HelperService.Amount(txtPercentage);
+                if (IsEarning()) ShowMessage(HelperService.Message(sr.SaveEarningRule(id, type, department, designation, percent, email)));
+                else ShowMessage(HelperService.Message(sr.SaveDeductionRule(id, type, department, designation, percent, email)));
+                LoadMode();
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void gvTypes_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            try
+            {
+                if (e.CommandName == "Page" || e.CommandName == "Sort") return;
+                int id;
+                if (!int.TryParse(Convert.ToString(e.CommandArgument), out id)) return;
+                if (e.CommandName == "DeleteRecord")
+                {
+                    if (IsEarning()) ShowMessage(HelperService.Message(sr.DeleteEarningType(id)));
+                    else ShowMessage(HelperService.Message(sr.DeleteDeductionType(id)));
+                    hfTypeId.Value = "0";
+                    txtTypeName.Text = "";
+                    BindData();
+                }
+                else if (e.CommandName == "EditRecord")
+                {
+                    foreach (DataRow item in GetTypes().Rows)
+                    {
+                        if (Convert.ToInt32(item["TypeId"]) != id) continue;
+                        hfTypeId.Value = id.ToString();
+                        txtTypeName.Text = Convert.ToString(item["Name"]);
+                        break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void gvRules_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            try
+            {
+                if (e.CommandName == "Page" || e.CommandName == "Sort") return;
+                int id;
+                if (!int.TryParse(Convert.ToString(e.CommandArgument), out id)) return;
+                if (e.CommandName == "DeleteRecord")
+                {
+                    if (IsEarning()) ShowMessage(HelperService.Message(sr.DeleteEarningRule(id)));
+                    else ShowMessage(HelperService.Message(sr.DeleteDeductionRule(id)));
+                    LoadMode();
+                    BindData();
+                }
+                else if (e.CommandName == "EditRecord")
+                {
+                    foreach (DataRow item in GetRules().Rows)
+                    {
+                        if (Convert.ToInt32(item["RuleId"]) != id) continue;
+                        hfRuleId.Value = id.ToString();
+                        HelperService.SelectValue(ddlRuleType, item["TypeId"]);
+                        HelperService.SelectValue(ddlDepartment, item["DepartmentId"]);
+                        LoadDesignations();
+                        HelperService.SelectValue(ddlDesignation, item["DesignationId"]);
+                        txtPercentage.Text = Convert.ToString(item["Percentage"], CultureInfo.InvariantCulture);
+                        break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void Grid_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            try
+            {
+                GridView grid = (GridView)sender;
+                grid.PageIndex = e.NewPageIndex;
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void Grid_Sorting(object sender, GridViewSortEventArgs e)
+        {
+            try
+            {
+                HelperService.SortGrid((GridView)sender, e, ViewState);
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+        private bool IsEarning()
+        {
+            return ddlMode.SelectedValue == "EarningType" || ddlMode.SelectedValue == "Earning";
+        }
+        private DataTable GetTypes()
+        {
+            if (IsEarning()) return sr.GetEarningTypes();
+            return sr.GetDeductionTypes();
+        }
+        private DataTable GetRules()
+        {
+            if (IsEarning()) return sr.GetEarningRules(null, null);
+            return sr.GetDeductionRules(null, null);
+        }
+        private void LoadMode()
+        {
+            pnlTypes.Visible = ddlMode.SelectedValue.EndsWith("Type");
+            pnlRules.Visible = !pnlTypes.Visible;
+            hfTypeId.Value = hfRuleId.Value = "0";
+            txtTypeName.Text = txtPercentage.Text = "";
+            ddlDepartment.SelectedIndex = 0;
+            HelperService.FillList(ddlRuleType, GetTypes(), "TypeId", "Name", "Select type");
+            LoadDesignations();
+            gvTypes.PageIndex = gvRules.PageIndex = 0;
+        }
+        private void LoadDesignations()
+        {
+            if (HelperService.SelectedId(ddlDepartment).HasValue)
+                HelperService.FillList(ddlDesignation, sr.GetDesignations(HelperService.SelectedId(ddlDepartment)), "DesignationId", "Name", "Select designation");
             else
             {
-                Execute("UPDATE EarningType SET EarningName = @name WHERE EarntypeId = @id",
-                    new SqlParameter("@name", name),
-                    new SqlParameter("@id", Convert.ToInt32(hfEarntypeId.Value)));
-                ShowMessage("Earning type updated.", "success");
+                ddlDesignation.Items.Clear();
+                ddlDesignation.Items.Add(new ListItem("Select department first", ""));
             }
-            BindGrid();
         }
 
-        private void Execute(string sql, params SqlParameter[] parameters)
+
+        protected void ddlSizegvTypes_Changed(object sender, EventArgs e)
         {
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand(sql, con))
+            try
             {
-                cmd.Parameters.AddRange(parameters);
-                con.Open();
-                cmd.ExecuteNonQuery();
+                gvTypes.PageSize = Convert.ToInt32(ddlSizegvTypes.SelectedValue);
+                gvTypes.PageIndex = 0;
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
             }
         }
 
-        private void ShowMessage(string text, string type)
+        protected void ddlSizegvRules_Changed(object sender, EventArgs e)
         {
-            lblMessage.Text = text;
-            lblMessage.CssClass = "alert alert-" + type + " d-block";
+            try
+            {
+                gvRules.PageSize = Convert.ToInt32(ddlSizegvRules.SelectedValue);
+                gvRules.PageIndex = 0;
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
         }
     }
 }

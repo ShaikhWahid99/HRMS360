@@ -1,10 +1,13 @@
-﻿using System;
+﻿using HRMS.Interface;
+using HRMS.Services;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -12,162 +15,177 @@ namespace HRMS.Controller.Admin
 {
     public partial class AddEmployeeSalaryA : System.Web.UI.Page
     {
-        string conStr = ConfigurationManager
-           .ConnectionStrings["DBConn"].ConnectionString;
+        private IService sr;
+
+        protected override void OnInit(EventArgs e)
+        {
+            base.OnInit(e);
+
+          
+
+            ViewStateUserKey = Session.SessionID;
+
+            Response.Cache.SetNoStore();
+
+            sr = new ServiceS();
+
+            DataTable user = sr.GetUser(
+                Convert.ToString(Session["Admin"]),
+                "Admin"
+            );
+
+          
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                BindEmployees();
-                BindEarnings();
-                BindDeductions();
+                try
+                {
+                    Initialize();
+                    BindData();
+                }
+                catch (Exception ex)
+                {
+                    ShowError(ex);
+                }
             }
         }
 
-        // Load Employees
-        private void BindEmployees()
+        private void Initialize()
         {
-            //using (SqlConnection con = new SqlConnection(conStr))
-            //{
-            //    string query = "SELECT UserId, Name FROM Users";
-
-            //    SqlDataAdapter da = new SqlDataAdapter(query, con);
-
-            //    DataTable dt = new DataTable();
-            //    da.Fill(dt);
-
-            //    ddlEmployee.DataSource = dt;
-            //    ddlEmployee.DataTextField = "Name";
-            //    ddlEmployee.DataValueField = "UserId";
-            //    ddlEmployee.DataBind();
-
-            //    ddlEmployee.Items.Insert(0,
-            //        new ListItem("-- Select Employee --", ""));
-            //}
+            HelperService.FillList(
+                ddlEmployee,
+                sr.GetEmployees(),
+                "UserId",
+                "EmployeeName",
+                "-- Select Employee --"
+            );
         }
 
-        // Load Earnings
-        private void BindEarnings()
+        private void BindData()
         {
-            using (SqlConnection con = new SqlConnection(conStr))
+            int employeeId;
+
+            if (!int.TryParse(
+                ddlEmployee.SelectedValue,
+                out employeeId) || employeeId <= 0)
             {
-                //string query = @"
-                //    SELECT E.EarningsId,
-                //           E.EarningsPercentage,
-                //           T.EarningName
-                //    FROM Earnings E
-                //    INNER JOIN EarningType T
-                //    ON E.EarningId = T.EarningId";
+                rptEarnings.DataSource = null;
+                rptEarnings.DataBind();
 
-                //SqlDataAdapter da = new SqlDataAdapter(query, con);
+                rptDeductions.DataSource = null;
+                rptDeductions.DataBind();
 
-                //DataTable dt = new DataTable();
-                //da.Fill(dt);
-
-                //rptEarnings.DataSource = dt;
-                //rptEarnings.DataBind();
-            }
-        }
-
-        // Load Deductions
-        private void BindDeductions()
-        {
-            using (SqlConnection con = new SqlConnection(conStr))
-            {
-                //    string query = @"
-                //        SELECT D.DeductionId,
-                //               D.DeductionPercentage,
-                //               T.DeductionsName
-                //        FROM Deductions D
-                //        INNER JOIN DeductionType T
-                //        ON D.DeductionId = T.DeductionId";
-
-                //    SqlDataAdapter da = new SqlDataAdapter(query, con);
-
-                //    DataTable dt = new DataTable();
-                //    da.Fill(dt);
-
-                //    rptDeductions.DataSource = dt;
-                //    rptDeductions.DataBind();
-            }
-        }
-
-        // Assign percentage to earning textbox
-        protected void rptEarnings_ItemDataBound(object sender,
-            RepeaterItemEventArgs e)
-        {
-            if (e.Item.ItemType == ListItemType.Item ||
-                e.Item.ItemType == ListItemType.AlternatingItem)
-            {
-                HiddenField hf = (HiddenField)e.Item.FindControl(
-                    "hfEarningPercentage");
-
-                TextBox txt = (TextBox)e.Item.FindControl(
-                    "txtEarningAmount");
-
-                txt.Attributes["data-percentage"] = hf.Value;
-            }
-        }
-
-        // Assign percentage to deduction textbox
-        protected void rptDeductions_ItemDataBound(object sender,
-            RepeaterItemEventArgs e)
-        {
-            if (e.Item.ItemType == ListItemType.Item ||
-                e.Item.ItemType == ListItemType.AlternatingItem)
-            {
-                HiddenField hf = (HiddenField)e.Item.FindControl(
-                    "hfDeductionPercentage");
-
-                TextBox txt = (TextBox)e.Item.FindControl(
-                    "txtDeductionAmount");
-
-                txt.Attributes["data-percentage"] = hf.Value;
-            }
-        }
-
-        // Save Salary
-        protected void btnSaveSalary_Click(object sender, EventArgs e)
-        {
-            if (ddlEmployee.SelectedValue == "" ||
-                txtTotalSalary.Text == "")
-            {
-                lblMessage.Text = "Please select employee and enter salary.";
                 return;
             }
 
-            decimal totalSalary = Convert.ToDecimal(txtTotalSalary.Text);
+            DataTable data = sr.SalaryPreview(
+                employeeId,
+                100m
+            );
 
-            decimal totalEarnings = 0;
-            decimal totalDeductions = 0;
+            DataView earnings = new DataView(data);
 
-            foreach (RepeaterItem item in rptEarnings.Items)
+            earnings.RowFilter = "ItemType = 'Earning'";
+
+            rptEarnings.DataSource = earnings;
+            rptEarnings.DataBind();
+
+            DataView deductions = new DataView(data);
+
+            deductions.RowFilter = "ItemType = 'Deduction'";
+
+            rptDeductions.DataSource = deductions;
+            rptDeductions.DataBind();
+        }
+
+        protected void btnPreview_Click(
+            object sender, EventArgs e)
+        {
+            try
             {
-                HiddenField hf = (HiddenField)item.FindControl(
-                    "hfEarningPercentage");
+                lblMessage.Visible = false;
 
-                decimal percentage = Convert.ToDecimal(hf.Value);
-
-                totalEarnings += totalSalary * percentage / 100;
+                BindData();
             }
-
-            foreach (RepeaterItem item in rptDeductions.Items)
+            catch (Exception ex)
             {
-                HiddenField hf = (HiddenField)item.FindControl(
-                    "hfDeductionPercentage");
-
-                decimal percentage = Convert.ToDecimal(hf.Value);
-
-                totalDeductions += totalSalary * percentage / 100;
+                ShowError(ex);
             }
+        }
 
-            decimal netSalary = totalSalary + totalEarnings - totalDeductions;
+        protected void btnSave_Click(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                int employeeId;
 
-            lblMessage.Text = "Net Salary: " + netSalary.ToString("0.00");
+                if (!int.TryParse(
+                    ddlEmployee.SelectedValue,
+                    out employeeId) || employeeId <= 0)
+                {
+                    lblMessage.Text = "Please select employee.";
 
-            // Insert salary and its earning/deduction details
-            // according to your actual database tables.
+                    lblMessage.CssClass =
+                        "alert alert-danger d-block";
+
+                    lblMessage.Visible = true;
+
+                    return;
+                }
+
+                decimal salary;
+
+                if (!decimal.TryParse(
+                    txtSalary.Text,
+                    out salary) || salary <= 0)
+                {
+                    lblMessage.Text =
+                        "Please enter valid salary.";
+
+                    lblMessage.CssClass =
+                        "alert alert-danger d-block";
+
+                    lblMessage.Visible = true;
+
+                    return;
+                }
+
+                string message = HelperService.Message(
+                    sr.SaveSalary(employeeId, salary)
+                );
+
+                BindData();
+
+                ShowMessage(message);
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        private void ShowMessage(string message)
+        {
+            lblMessage.Text = Server.HtmlEncode(message);
+
+            lblMessage.CssClass =
+                "alert alert-success d-block";
+
+            lblMessage.Visible = true;
+        }
+
+        private void ShowError(Exception ex)
+        {
+            lblMessage.Text = Server.HtmlEncode(ex.Message);
+
+            lblMessage.CssClass =
+                "alert alert-danger d-block";
+
+            lblMessage.Visible = true;
         }
     }
 }

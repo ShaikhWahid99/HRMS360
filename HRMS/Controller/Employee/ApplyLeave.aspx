@@ -6,313 +6,307 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
- 
-    <div class="content">
+   <link rel="stylesheet" href="assets/plugins/icons/bootstrap/bootstrap-icons.min.css" />
+
+  <style>
+      .apply-leave-page .leave-heading {
+          margin-bottom: 35px;
+      }
+
+      .apply-leave-page .leave-balances {
+          margin-bottom: 20px;
+      }
+
+      .apply-leave-page .leave-card {
+          position: relative;
+          min-height: 110px;
+          overflow: hidden;
+          background-color: white;
+          background-image: url('assets/img/bg/bg-blue-le.svg');
+          background-position: right top;
+          background-repeat: no-repeat;
+          background-size: contain;
+          border: 1px solid #e5e7eb;
+          border-radius: 5px;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .apply-leave-page .leave-icon {
+          position: absolute;
+          top: 26px;
+          right: 30px;
+          color: white;
+          font-size: 30px;
+      }
+
+      .apply-leave-page .remaining-badge {
+          background: #dbeafe;
+          color: #2580d8;
+          font-size: 11px;
+          font-weight: 600;
+          padding: 3px 7px;
+          border-radius: 3px;
+      }
+
+      .apply-leave-page .application-card {
+          border: 1px solid #e5e7eb;
+          border-radius: 5px;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .apply-leave-page .form-control {
+          border: 1px solid #e5e7eb;
+          border-radius: 4px;
+      }
+
+      .apply-leave-page .form-label {
+          color: #6b7280;
+          font-weight: 400;
+          margin-bottom: 4px;
+      }
+
+      .apply-leave-page .input-group-text {
+          background: white;
+          border: 1px solid #e5e7eb;
+      }
+
+      .apply-leave-page .reason-box {
+          min-height: 85px;
+          resize: vertical;
+      }
+
+      .apply-leave-page .btn-orange {
+          background: #f26522;
+          border: 1px solid #f26522;
+          color: white;
+      }
 
-        <!-- Success Message -->
+      .apply-leave-page .btn-orange:hover {
+          background: #e05919;
+          color: white;
+      }
 
-        <asp:Panel ID="pnlSuccess"
-            runat="server"
-            Visible="false"
-            CssClass="alert alert-success">
+      .apply-leave-page .btn-back {
+          background: #3b7080;
+          border: 1px solid #3b7080;
+          color: white;
+      }
 
-            <asp:Label ID="lblSuccess"
-                runat="server"></asp:Label>
+      .apply-leave-page .btn-back:hover {
+          background: #2c5967;
+          color: white;
+      }
+  </style>
 
-        </asp:Panel>
+  <div class="apply-leave-page">
 
+      <div class="d-flex align-items-center justify-content-between flex-wrap leave-heading">
 
-        <!-- Error Message -->
+          <div class="mb-2">
 
-        <asp:Panel ID="pnlError"
-            runat="server"
-            Visible="false"
-            CssClass="alert alert-danger">
+              <h2 class="mb-1">Leaves</h2>
 
-            <asp:Label ID="lblError"
-                runat="server"></asp:Label>
+              <nav>
+                  <ol class="breadcrumb mb-0">
 
-        </asp:Panel>
+                      <li class="breadcrumb-item">
+                          <a href="UserMaster.aspx">
+                              <i class="ti ti-smart-home"></i>
+                          </a>
+                      </li>
 
+                      <li class="breadcrumb-item">
+                          Employee
+                      </li>
 
-        <!-- Page Header -->
+                      <li class="breadcrumb-item active">
+                          Apply Leave
+                      </li>
 
-        <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+                  </ol>
+              </nav>
 
-            <div class="my-auto mb-2">
+          </div>
 
-                <h2 class="mb-1">Leaves</h2>
+          <div class="head-icons mb-2">
+              <a href="javascript:void(0);"
+                 id="collapse-header"
+                 title="Collapse Header">
 
-                <nav>
-                    <ol class="breadcrumb mb-0">
+                  <i class="ti ti-chevrons-up"></i>
 
-                        <li class="breadcrumb-item">
-                            <a href="index.html">
-                                <i class="ti ti-smart-home"></i>
-                            </a>
-                        </li>
+              </a>
+          </div>
 
-                        <li class="breadcrumb-item">
-                            Employee
-                        </li>
+      </div>
 
-                        <li class="breadcrumb-item active">
-                            Apply Leave
-                        </li>
+      <asp:Label ID="lblMessage"
+          runat="server"
+          Visible="false">
+      </asp:Label>
 
-                    </ol>
-                </nav>
+      <div class="row leave-balances">
 
-            </div>
+          <asp:Repeater ID="rptBalances" runat="server">
 
-            <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+              <ItemTemplate>
 
-                <div class="head-icons ms-2">
+                  <div class="col-xl-3 col-lg-4 col-md-6">
 
-                    <a href="javascript:void(0);"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                        title="Collapse"
-                        id="collapse-header">
+                      <div class="card leave-card">
 
-                        <i class="ti ti-chevrons-up"></i>
+                          <div class="card-body">
 
-                    </a>
+                              <p class="mb-1">
+                                  <%#: Eval("LeaveType") %>
+                              </p>
 
-                </div>
+                              <h4 class="mb-1">
+                                  <%#: Eval("TotalLeaves") %>
+                              </h4>
 
-            </div>
+                              <span class="remaining-badge">
+                                  Remaining Leaves :
+                                  <%#: Eval("RemainingLeaves") %>
+                              </span>
 
-        </div>
+                              <i class="ti ti-calendar-event leave-icon"></i>
 
+                          </div>
 
-        <br />
+                      </div>
 
+                  </div>
 
-        <!-- Leave Balance Cards -->
+              </ItemTemplate>
 
-        <div class="row">
+          </asp:Repeater>
 
-            <asp:Repeater ID="rptLeaveBalance"
-                runat="server">
+      </div>
 
-                <ItemTemplate>
+      <div class="card application-card">
 
-                    <div class="col-xl-3 col-md-6">
+          <div class="card-header">
 
-                        <div class="card bg-blue-le">
+              <h3 class="card-title mb-0">
+                  Apply Leave
+              </h3>
 
-                            <div class="card-body">
+          </div>
 
-                                <div class="d-flex align-items-center justify-content-between">
+          <div class="card-body">
 
-                                    <div class="text-start">
+              <div class="row">
 
-                                        <p class="mb-1">
-                                            <%# Eval("LeaveType") %>
-                                        </p>
+                  <div class="col-md-6">
 
-                                        <h4>
-                                            <%# Eval("TotalLeaves") %>
-                                        </h4>
+                      <div class="mb-3">
 
-                                    </div>
+                          <label for="ddlApplyType" class="form-label">
+                              Leave Type
+                          </label>
 
-                                    <div class="d-flex">
+                          <div class="input-group">
 
-                                        <div class="flex-shrink-0 me-2">
+                              <asp:DropDownList
+                                  ID="ddlApplyType"
+                                  runat="server"
+                                  ClientIDMode="Static"
+                                  CssClass="form-control">
 
-                                            <span class="avatar avatar-md d-flex">
+                              </asp:DropDownList>
 
-                                                <i class="ti ti-calendar-event fs-32"></i>
+                              <span class="input-group-text">
+                                  <i class="bi bi-calendar-event"></i>
+                              </span>
 
-                                            </span>
+                          </div>
 
-                                        </div>
+                      </div>
 
-                                    </div>
+                      <div class="mb-3">
 
-                                </div>
+                          <label for="txtApplyStart" class="form-label">
+                              Start Date
+                          </label>
 
-                            </div>
+                          <asp:TextBox
+                              ID="txtApplyStart"
+                              runat="server"
+                              ClientIDMode="Static"
+                              TextMode="Date"
+                              CssClass="form-control">
 
-                            <span class="badge bg-info-transparent">
+                          </asp:TextBox>
 
-                                Remaining Leaves :
-                                <%# Eval("RemainingLeaves") %>
+                      </div>
 
-                            </span>
+                  </div>
 
-                        </div>
+                  <div class="col-md-6">
 
-                    </div>
+                      <div class="mb-3">
 
-                </ItemTemplate>
+                          <label for="txtApplyEnd" class="form-label">
+                              End Date
+                          </label>
 
-            </asp:Repeater>
+                          <asp:TextBox
+                              ID="txtApplyEnd"
+                              runat="server"
+                              ClientIDMode="Static"
+                              TextMode="Date"
+                              CssClass="form-control">
 
-        </div>
+                          </asp:TextBox>
 
+                      </div>
 
-        <br />
+                      <div class="mb-3">
 
+                          <label for="txtReason" class="form-label">
+                              Reason
+                          </label>
 
-        <!-- Apply Leave Form -->
+                          <asp:TextBox
+                              ID="txtReason"
+                              runat="server"
+                              ClientIDMode="Static"
+                              TextMode="MultiLine"
+                              Rows="3"
+                              CssClass="form-control reason-box">
 
-        <div class="card">
+                          </asp:TextBox>
 
-            <div class="card-header">
+                      </div>
 
-                <h3 class="card-title">Apply Leave</h3>
+                  </div>
 
-            </div>
+              </div>
 
+              <div class="d-flex align-items-center gap-1 mt-3">
 
-            <div class="card-body">
+                  <asp:Button
+                      ID="btnApply"
+                      runat="server"
+                      Text="Apply"
+                      CssClass="btn btn-orange"
+                      OnClick="btnApply_Click"
+                      CausesValidation="false" />
 
-                <div class="row">
+                  <a href="ViewMyLeaveRequest.aspx"
+                     class="btn btn-back">
 
+                      Back to List
 
-                    <!-- Left Column -->
+                  </a>
 
-                    <div class="col-md-6">
+              </div>
 
-                        <!-- Leave Type -->
+          </div>
 
-                        <div class="form-group mb-3">
+      </div>
 
-                            <label class="control-label">
-                                Leave Type
-                            </label>
-
-                            <div class="input-group">
-
-                                <asp:DropDownList ID="ddlLeaveType"
-                                    runat="server"
-                                    CssClass="form-control"
-                                    AppendDataBoundItems="true"
-                                    required="required">
-
-                                    <asp:ListItem Value="">
-                                        Select Leave Type
-                                    </asp:ListItem>
-
-                                </asp:DropDownList>
-
-                                <span class="input-group-text">
-
-                                    <i class="ti ti-calendar-event"></i>
-
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Start Date -->
-
-                        <div class="form-group mb-3">
-
-                            <label class="control-label">
-                                Start Date
-                            </label>
-
-                            <div class="input-group">
-
-                                <asp:TextBox ID="txtStartDate"
-                                    runat="server"
-                                    TextMode="Date"
-                                    CssClass="form-control"
-                                    required="required">
-                                </asp:TextBox>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Right Column -->
-
-                    <div class="col-md-6">
-
-
-                        <!-- End Date -->
-
-                        <div class="form-group mb-3">
-
-                            <label class="control-label">
-                                End Date
-                            </label>
-
-                            <div class="input-group">
-
-                                <asp:TextBox ID="txtEndDate"
-                                    runat="server"
-                                    TextMode="Date"
-                                    CssClass="form-control"
-                                    required="required">
-                                </asp:TextBox>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Reason -->
-
-                        <div class="form-group mb-3">
-
-                            <label class="control-label">
-                                Reason
-                            </label>
-
-                            <div class="input-group">
-
-                                <asp:TextBox ID="txtReason"
-                                    runat="server"
-                                    TextMode="MultiLine"
-                                    Rows="3"
-                                    CssClass="form-control"
-                                    required="required">
-                                </asp:TextBox>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Buttons -->
-
-                <div class="form-group mt-3">
-
-                    <asp:Button ID="btnApply"
-                        runat="server"
-                        Text="Apply"
-                        CssClass="btn btn-primary"
-                        OnClick="btnApply_Click" />
-
-                    <asp:HyperLink ID="lnkBack"
-                        runat="server"
-                        NavigateUrl="~/Controller/Employee/ViewMyLeaveRequest.aspx"
-                        CssClass="btn btn-secondary">
-
-                        Back to List
-
-                    </asp:HyperLink>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
+  </div>
 
 </asp:Content>

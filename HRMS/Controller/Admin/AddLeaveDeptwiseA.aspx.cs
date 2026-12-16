@@ -1,10 +1,14 @@
-﻿using System;
+﻿using HRMS.Interface;
+using HRMS.Models;
+using HRMS.Services;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -12,82 +16,79 @@ namespace HRMS.Controller.Admin
 {
     public partial class AddLeaveDeptwiseA : System.Web.UI.Page
     {
-        SqlConnection con = new SqlConnection(
-           ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString);
+        private IService sr;
+        private int userId;
+        private string employeeName;
+        private string email;
+
+        protected override void OnInit(EventArgs e)
+        {
+            base.OnInit(e);
+            string role = "Admin";
+            string sessionKey = HelperService.SessionKey(role);
+          
+            ViewStateUserKey = Session.SessionID;
+            Response.Cache.SetNoStore();
+            email = Convert.ToString(Session["myEmail"]);
+            sr = new ServiceS();
+            DataTable user = sr.GetUser(email, role);
+           
+            userId = Convert.ToInt32(user.Rows[0]["UserId"]);
+            employeeName = Convert.ToString(user.Rows[0]["EmployeeName"]);
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                BindDepartments();
-                BindLeaveTypes();
+                try
+                {
+                    Initialize();
+                    BindData();
+                }
+                catch (Exception ex)
+                {
+                    ShowError(ex);
+                }
             }
         }
 
-        // Load Departments
-        void BindDepartments()
+        private void Initialize()
         {
-            /*
-            SqlDataAdapter da = new SqlDataAdapter(
-                "SELECT DeptId, DeptName FROM Dept WHERE Status = 1", con);
-
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-
-            ddlDepartment.DataSource = dt;
-            ddlDepartment.DataTextField = "DeptName";
-            ddlDepartment.DataValueField = "DeptId";
-            ddlDepartment.DataBind();
-            */
+            HelperService.FillList(ddlDepartment, sr.GetDepartments(), "DepartmentId", "Name", "Select department");
+            DataTable types = sr.GetLeaveTypes();
+            DataView activeTypes = new DataView(types, "Status = 'Active'", "LeaveType", DataViewRowState.CurrentRows);
+            HelperService.FillList(ddlLeaveType, activeTypes.ToTable(), "LeaveTypeId", "LeaveType", "Select leave type");
         }
-
-        // Load Leave Types
-        void BindLeaveTypes()
+        private void BindData()
         {
-            /*
-            SqlDataAdapter da = new SqlDataAdapter(
-                "SELECT LeaveTypeId, LeaveTypeName FROM LeaveType WHERE Status = 1", con);
 
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-
-            ddlLeaveType.DataSource = dt;
-            ddlLeaveType.DataTextField = "LeaveTypeName";
-            ddlLeaveType.DataValueField = "LeaveTypeId";
-            ddlLeaveType.DataBind();
-            */
         }
-
-        // Allocate Leave
+        private void ShowMessage(string message)
+        {
+            lblMessage.Text = Server.HtmlEncode(message);
+            lblMessage.CssClass = "alert alert-success d-block";
+            lblMessage.Visible = true;
+        }
+        private void ShowError(Exception ex)
+        {
+            lblMessage.Text = Server.HtmlEncode(ex.Message);
+            lblMessage.CssClass = "alert alert-danger d-block";
+            lblMessage.Visible = true;
+        }
         protected void btnAllocate_Click(object sender, EventArgs e)
         {
-            /*
-            int departmentId = Convert.ToInt32(ddlDepartment.SelectedValue);
-            int leaveTypeId = Convert.ToInt32(ddlLeaveType.SelectedValue);
-            int leavesCount = Convert.ToInt32(txtLeavesCount.Text);
-
-            string query = @"INSERT INTO DepartmentLeave
-                             (DepartmentId, LeaveTypeId, LeavesCount)
-                             VALUES (@DepartmentId, @LeaveTypeId, @LeavesCount)";
-
-            SqlCommand cmd = new SqlCommand(query, con);
-
-            cmd.Parameters.AddWithValue("@DepartmentId", departmentId);
-            cmd.Parameters.AddWithValue("@LeaveTypeId", leaveTypeId);
-            cmd.Parameters.AddWithValue("@LeavesCount", leavesCount);
-
-            con.Open();
-            cmd.ExecuteNonQuery();
-            con.Close();
-
-            lblSuccess.Text = "Leave allocated successfully!";
-            lblSuccess.Visible = true;
-
-            txtLeavesCount.Text = "";
-            ddlDepartment.SelectedIndex = 0;
-            ddlLeaveType.SelectedIndex = 0;
-            */
+            try
+            {
+                ShowMessage(HelperService.Message(sr.AllocateLeave(HelperService.RequiredId(ddlDepartment), HelperService.RequiredId(ddlLeaveType), HelperService.WholeNumber(txtCount))));
+                txtCount.Text = "";
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
         }
+
 
     }
 }

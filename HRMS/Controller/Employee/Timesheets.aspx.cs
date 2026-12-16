@@ -12,22 +12,7 @@ namespace HRMS.Controller.Employee
 {
     public partial class Timesheets : System.Web.UI.Page
     {
-        /*
-        protected void Page_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        protected void btnSendApproval_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        protected void btnAdd_Click(object sender, EventArgs e)
-        {
-
-        }
-        */
+       
 
 
         string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;

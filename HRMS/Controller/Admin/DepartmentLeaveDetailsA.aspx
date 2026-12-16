@@ -5,529 +5,672 @@
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" />
 
 
-    
- <style>
-     .department-table-wrap {
-         width: 100%;
-         overflow-x: auto;
-     }
 
-     #departmentLeaveTable {
-         width: 100% !important;
-         border-collapse: collapse;
-         font-size: 13.5px;
-         border: none !important;
-     }
-
-     #departmentLeaveTable thead th {
-         background-color: #e5e7eb !important;
-         color: #202c4b !important;
-         font-weight: 600;
-         white-space: nowrap;
-         padding: 13px 14px;
-         border-top: none !important;
-         border-left: none !important;
-         border-right: none !important;
-         border-bottom: 1px solid #d1d5db !important;
-     }
-
-     #departmentLeaveTable tbody td {
-         color: #4b5563;
-         padding: 13px 14px;
-         vertical-align: middle;
-         border-top: none !important;
-         border-left: none !important;
-         border-right: none !important;
-         border-bottom: 1px solid #f1f5f9 !important;
-         background-color: #ffffff;
-     }
-
-     #departmentLeaveTable tbody tr:hover td {
-         background-color: #f9fafb;
-     }
-
-     /* Status Badge with White Dot (• Active / • Inactive) */
-     .leave-status {
-         display: inline-flex;
-         align-items: center;
-         gap: 6px;
-         padding: 4px 10px;
-         border-radius: 5px;
-         font-size: 11.5px;
-         font-weight: 600;
-         color: #ffffff !important;
-         white-space: nowrap;
-         line-height: 1.2;
-     }
-
-     .leave-status::before {
-         content: "";
-         display: inline-block;
-         width: 5px;
-         height: 5px;
-         border-radius: 50%;
-         background-color: #ffffff;
-     }
-
-     .leave-status.active {
-         background-color: #03c95a;
-     }
-
-     .leave-status.inactive {
-         background-color: #e70d0d;
-     }
-
-     /* Action Icons (Edit & Delete) */
-     .action-icons-wrap {
-         display: inline-flex;
-         align-items: center;
-         gap: 8px;
-     }
-
-     .edit-icon-button,
-     .delete-icon-button {
-         display: inline-flex;
-         align-items: center;
-         justify-content: center;
-         background: transparent;
-         border: none;
-         color: #4b5563;
-         font-size: 16px;
-         padding: 4px 6px;
-         text-decoration: none;
-         cursor: pointer;
-         transition: color 0.2s ease;
-     }
-
-     .edit-icon-button:hover {
-         color: #f26522;
-     }
-
-     .delete-icon-button:hover {
-         color: #e70d0d;
-     }
-
-     /* DataTables Layout (Show Entries, Search, Info, Pagination) */
-     #departmentLeaveTable_wrapper {
-         width: 100%;
-     }
-
-     #departmentLeaveTable_wrapper .dt-buttons {
-         display: none !important;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_length {
-         float: left;
-         margin-bottom: 16px;
-         color: #4b5563;
-         font-size: 13.5px;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_length label {
-         display: inline-flex;
-         align-items: center;
-         gap: 6px;
-         margin-bottom: 0;
-         font-weight: 400;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_length select {
-         height: 32px;
-         border: 1px solid #d1d5db;
-         border-radius: 5px;
-         padding: 2px 8px;
-         color: #374151;
-         background-color: #fff;
-         outline: none;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_filter {
-         float: right;
-         margin-bottom: 16px;
-         color: #4b5563;
-         font-size: 13.5px;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_filter label {
-         display: inline-flex;
-         align-items: center;
-         gap: 8px;
-         margin-bottom: 0;
-         font-weight: 400;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_filter input {
-         height: 34px;
-         width: 195px;
-         border: 1px solid #d1d5db;
-         border-radius: 5px;
-         padding: 4px 10px;
-         margin-left: 0;
-         outline: none;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_filter input:focus {
-         border-color: #f26522;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_info {
-         float: left;
-         padding-top: 16px;
-         font-size: 13px;
-         color: #6b7280;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_paginate {
-         float: right;
-         padding-top: 12px;
-         font-size: 13px;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_paginate .paginate_button {
-         border: 1px solid transparent !important;
-         border-radius: 5px !important;
-         padding: 5px 11px !important;
-         margin: 0 2px !important;
-         color: #6b7280 !important;
-         background: transparent !important;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_paginate .paginate_button.current,
-     #departmentLeaveTable_wrapper .dataTables_paginate .paginate_button.current:hover {
-         border: 1px solid #d1d5db !important;
-         background: #f9fafb !important;
-         color: #111827 !important;
-         font-weight: 500;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled):not(.current) {
-         border: 1px solid #e5e7eb !important;
-         background: #f3f4f6 !important;
-         color: #111827 !important;
-     }
-
-     #departmentLeaveTable_wrapper .dataTables_paginate .paginate_button.disabled {
-         color: #9ca3af !important;
-         cursor: default;
-     }
-
-     @media (max-width: 768px) {
-         .department-table-wrap {
-             overflow-x: auto;
-         }
-
-         #departmentLeaveTable {
-             min-width: 650px;
-         }
-     }
- </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
+    
+
+         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+
+        .department-leave-page .card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.06);
+        }
+
+        .department-leave-page .card-header {
+            background-color: white;
+            padding: 16px 20px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .department-leave-page .card-body {
+            padding: 20px;
+        }
+
+        .department-leave-page .leave-table {
+            width: 100%;
+            margin-bottom: 0;
+            border-bottom: 1px solid #999;
+        }
+
+        .department-leave-page .leave-table th {
+            background-color: #e5e7eb !important;
+            color: #111827;
+            font-weight: 600;
+            padding: 12px 18px;
+            border-bottom: 1px solid #333;
+            white-space: nowrap;
+        }
+
+        .department-leave-page .leave-table th a {
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .department-leave-page .leave-table td {
+            padding: 11px 18px;
+            vertical-align: middle;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .department-leave-page .leave-table th:nth-child(1) {
+            width: 27%;
+        }
+
+        .department-leave-page .leave-table th:nth-child(2) {
+            width: 20%;
+        }
+
+        .department-leave-page .leave-table th:nth-child(3) {
+            width: 22%;
+        }
+
+        .department-leave-page .leave-table th:nth-child(4) {
+            width: 17%;
+        }
+
+        .department-leave-page .status-active,
+        .department-leave-page .status-inactive {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .department-leave-page .status-active {
+            background-color: #03c95a;
+        }
+
+        .department-leave-page .status-inactive {
+            background-color: #e70d0d;
+        }
+
+        .department-leave-page .status-dot {
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        .department-leave-page .delete-icon {
+            color: #374151;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .department-leave-page .delete-icon:hover {
+            color: #dc3545;
+        }
+
+        .department-leave-page .table-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .department-leave-page .entries-select {
+            width: auto;
+            padding: 3px;
+            border: 1px solid #aaa;
+            border-radius: 2px;
+            background-color: white;
+        }
+
+        .department-leave-page .search-input {
+            width: 160px;
+            height: 32px;
+            border: 1px solid #aaa;
+            border-radius: 2px;
+            padding: 4px 8px;
+        }
+
+        .department-leave-page .table-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-top: 16px;
+            gap: 10px;
+            color: #555;
+        }
+
+        .department-leave-page .single-page-pagination {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .department-leave-page .current-page {
+            border: 1px solid #aaa;
+            background-color: #f8f8f8;
+            padding: 7px 12px;
+        }
+
+        .department-leave-page .hrms-pager td {
+            padding: 6px;
+            border: none;
+            background-color: white;
+        }
+
+        .department-leave-page .hrms-pager table {
+            margin-left: auto;
+        }
+
+        .department-leave-page .hrms-pager a,
+        .department-leave-page .hrms-pager span {
+            display: inline-block;
+            padding: 7px 12px;
+            color: #555;
+        }
+
+        .department-leave-page .hrms-pager span {
+            border: 1px solid #aaa;
+            background-color: #f8f8f8;
+        }
+
+        .department-leave-page .btn-orange {
+            background-color: #F26522;
+            border: 1px solid #F26522;
+            color: white;
+        }
+
+        .department-leave-page .btn-orange:hover {
+            background-color: #df5618;
+            color: white;
+        }
+
+    </style>
+
       <!-- this is also used in leave details of employee -->
-       <!-- Page Header and Breadcrumb -->
+   <!-- Page Header and Breadcrumb -->
 
-        <!-- Breadcrumb -->
-    <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
 
-        <div class="my-auto mb-2">
-            <h2 class="mb-1">Leaves</h2>
-            <nav>
-                <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item">
-                        <a href="javascript:void(0);">
-                            <i class="ti ti-smart-home"></i>
+        <div class="content department-leave-page">
+
+            <!-- Page Heading -->
+
+            <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-4">
+
+                <div class="my-auto mb-2">
+
+                    <h2 class="mb-1">Leaves</h2>
+
+                    <nav>
+                        <ol class="breadcrumb mb-0">
+
+                            <li class="breadcrumb-item">
+                                <a href="AdminDash.aspx">
+                                    <i class="ti ti-smart-home"></i>
+                                </a>
+                            </li>
+
+                            <li class="breadcrumb-item">
+                                Admin
+                            </li>
+
+                            <li class="breadcrumb-item active">
+                                Department Leave Allocation
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                </div>
+
+                <div class="d-flex align-items-center gap-2 mb-2">
+
+                    <div class="dropdown">
+
+                        <button type="button"
+                            class="btn btn-white dropdown-toggle"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                            <i class="bi bi-file-earmark-arrow-down me-1"></i>
+                            Export
+
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end p-2">
+
+                            <li>
+                                <asp:LinkButton
+                                    ID="btnExport"
+                                    runat="server"
+                                    CssClass="dropdown-item"
+                                    OnClick="btnExport_Click"
+                                    CausesValidation="false">
+
+                                    <i class="bi bi-file-earmark-excel me-2"></i>
+                                    Export CSV (Excel)
+
+                                </asp:LinkButton>
+                            </li>
+
+                            <li>
+                                <asp:LinkButton
+                                    ID="btnPrint"
+                                    runat="server"
+                                    CssClass="dropdown-item"
+                                    OnClick="btnPrint_Click"
+                                    CausesValidation="false">
+
+                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                    Print / Save as PDF
+
+                                </asp:LinkButton>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="head-icons">
+
+                        <a href="javascript:void(0);"
+                            id="collapse-header"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="top"
+                            title="Collapse">
+
+                            <i class="ti ti-chevrons-up"></i>
+
                         </a>
-                    </li>
-                    <li class="breadcrumb-item">Admin</li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                        Department Leave Allocation
-                    </li>
-                </ol>
-            </nav>
-        </div>
 
-        <!-- Export Dropdown -->
-        <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
-            <div class="mb-2">
-                <div class="dropdown">
-                    <a href="javascript:void(0);"
-                       class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
-                       data-bs-toggle="dropdown">
-                        <i class="ti ti-file-export me-1"></i>
-                        Export
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end p-3">
-                        <li>
-                            <a href="javascript:void(0);"
-                               class="dropdown-item rounded-1"
-                               id="exportPdf">
-                                <i class="ti ti-file-type-pdf me-1"></i>
-                                Export as PDF
-                            </a>
-                        </li>
-                        <li>
-                            <a href="javascript:void(0);"
-                               class="dropdown-item rounded-1"
-                               id="exportExcel">
-                                <i class="ti ti-file-type-xls me-1"></i>
-                                Export as Excel
-                            </a>
-                        </li>
-                    </ul>
+                    </div>
+
                 </div>
+
             </div>
-        </div>
 
-    </div>
-    <!-- /Breadcrumb -->
+            <!-- Success and Error Message -->
 
-    <!-- Message -->
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert alert-info">
-        <asp:Label ID="lblMessage" runat="server"></asp:Label>
-    </asp:Panel>
+            <asp:Label
+                ID="lblMessage"
+                runat="server"
+                Visible="false">
+            </asp:Label>
 
-    <!-- Department Leave Details Card -->
-    <div class="card">
+            <!-- Existing Edit Panel -->
 
-        <div class="card-header">
-            <h5 class="mb-0">Department Leave Details</h5>
-        </div>
+            <asp:Panel
+                ID="pnlEdit"
+                runat="server"
+                Visible="false">
 
-        <div class="card-body">
-            <div class="department-table-wrap">
+                <div class="card">
 
-                <table class="table mt-1 mb-0" id="departmentLeaveTable">
-                    <thead>
-                        <tr>
-                            <th>Department Name</th>
-                            <th>Leave Type</th>
-                            <th>No. of Leaves</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+                    <div class="card-header">
+                        <h5 class="mb-0">Edit Department Leave</h5>
+                    </div>
 
-                    <tbody>
-                        <asp:Repeater
-                            ID="rptDepartmentLeave"
+                    <div class="card-body">
+
+                        <asp:HiddenField
+                            ID="hfId"
                             runat="server"
-                            OnItemCommand="rptDepartmentLeave_ItemCommand"
-                            OnItemDataBound="rptDepartmentLeave_ItemDataBound">
+                            Value="0" />
 
-                            <ItemTemplate>
-                                <tr>
-                                    <td>
-                                        <%# Eval("DepartmentName") %>
-                                    </td>
+                        <div class="row">
 
-                                    <td>
-                                        <%# Eval("LeaveType") %>
-                                    </td>
+                            <div class="col-md-6 mb-3">
 
-                                    <td>
-                                        <%# Eval("LeavesCount") %>
-                                    </td>
+                                <label class="form-label" for="txtCount">
+                                    Leaves Count
+                                </label>
 
-                                    <td>
-                                        <asp:Label
-                                            ID="lblStatus"
-                                            runat="server"
-                                            Text='<%# Eval("Status") %>'>
-                                        </asp:Label>
-                                    </td>
+                                <asp:TextBox
+                                    ID="txtCount"
+                                    ClientIDMode="Static"
+                                    runat="server"
+                                    CssClass="form-control"
+                                    TextMode="Number"
+                                    min="0">
+                                </asp:TextBox>
 
-                                    <td>
-                                        <div class="action-icons-wrap">
-                                            <a href="javascript:void(0);"
-                                               class="edit-icon-button"
-                                               title="Edit"
-                                               data-id='<%# Eval("DepartmentLeavesId") %>'
-                                               data-dept='<%# Eval("DepartmentName") %>'
-                                               data-leavetype='<%# Eval("LeaveType") %>'
-                                               data-count='<%# Eval("LeavesCount") %>'
-                                               data-status='<%# Eval("Status") %>'>
-                                                <i class="ti ti-edit"></i>
-                                            </a>
+                            </div>
 
-                                            <asp:LinkButton
-                                                ID="btnDelete"
-                                                runat="server"
-                                                CssClass="delete-icon-button"
-                                                ToolTip="Delete"
-                                                CommandName="DeleteDepartmentLeave"
-                                                CommandArgument='<%# Eval("DepartmentLeavesId") %>'
-                                                CausesValidation="false"
-                                                OnClientClick="return confirm('Are you sure you want to delete this leave allocation?');">
-                                                <i class="ti ti-trash"></i>
-                                            </asp:LinkButton>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </ItemTemplate>
+                            <div class="col-md-6 mb-3">
 
-                        </asp:Repeater>
-                    </tbody>
-                </table>
+                                <label class="form-label" for="ddlStatus">
+                                    Status
+                                </label>
 
-            </div>
-        </div>
+                                <asp:DropDownList
+                                    ID="ddlStatus"
+                                    ClientIDMode="Static"
+                                    runat="server"
+                                    CssClass="form-select">
 
-    </div>
-    <!-- /Department Leave Details Card -->
+                                    <asp:ListItem Value="Active">Active</asp:ListItem>
+                                    <asp:ListItem Value="Inactive">Inactive</asp:ListItem>
 
-    <!-- Edit Department Leave Modal -->
-    <div class="modal fade" id="editLeaveModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">Edit Department Leave Allocation</h4>
-                    <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
-                        <i class="ti ti-x"></i>
-                    </button>
+                                </asp:DropDownList>
+
+                            </div>
+
+                        </div>
+
+                        <asp:Button
+                            ID="btnSave"
+                            runat="server"
+                            Text="Save Changes"
+                            CssClass="btn btn-orange me-2"
+                            OnClick="btnSave_Click"
+                            CausesValidation="false" />
+
+                        <asp:Button
+                            ID="btnCancel"
+                            runat="server"
+                            Text="Cancel"
+                            CssClass="btn btn-light"
+                            OnClick="btnCancel_Click"
+                            CausesValidation="false" />
+
+                    </div>
+
                 </div>
 
-                <div class="modal-body pb-0">
-                    <asp:HiddenField ID="hfEditDepartmentLeavesId" runat="server" />
+            </asp:Panel>
 
-                    <div class="mb-3">
-                        <label class="form-label">Department Name</label>
-                        <asp:TextBox ID="txtEditDepartmentName" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
-                    </div>
+            <!-- Department Leave Details Card -->
 
-                    <div class="mb-3">
-                        <label class="form-label">Leave Type</label>
-                        <asp:TextBox ID="txtEditLeaveType" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
-                    </div>
+            <div class="card">
 
-                    <div class="mb-3">
-                        <label class="form-label">No. of Leaves <span class="text-danger">*</span></label>
-                        <asp:TextBox ID="txtEditLeavesCount" runat="server" CssClass="form-control" TextMode="Number" min="0"></asp:TextBox>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Status</label>
-                        <asp:DropDownList ID="ddlEditStatus" runat="server" CssClass="form-select">
-                            <asp:ListItem Text="Active" Value="Active" />
-                            <asp:ListItem Text="Inactive" Value="Inactive" />
-                        </asp:DropDownList>
-                    </div>
+                <div class="card-header">
+                    <h5 class="mb-0">Department Leave Details</h5>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
-                    <asp:Button
-                        ID="btnUpdateLeave"
+                <div class="card-body">
+
+                    <asp:DropDownList
+                        ID="ddlDepartment"
+                        ClientIDMode="Static"
                         runat="server"
-                        Text="Save Changes"
-                        CssClass="btn btn-primary"
-                        CausesValidation="false"
-                        OnClick="btnUpdateLeave_Click" />
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /Edit Department Leave Modal -->
+                        Visible="false">
+                    </asp:DropDownList>
 
- 
+                    <asp:Button
+                        ID="btnReset"
+                        runat="server"
+                        Text="Reset"
+                        Visible="false"
+                        OnClick="btnReset_Click"
+                        CausesValidation="false" />
+
+                    <!-- Entries and Search -->
+
+                    <div class="table-controls">
+
+                        <div class="d-flex align-items-center gap-1">
+
+                            <span>Show</span>
+
+                            <asp:DropDownList
+                                ID="ddlSizegvLeaves"
+                                ClientIDMode="Static"
+                                runat="server"
+                                CssClass="entries-select"
+                                AutoPostBack="true"
+                                OnSelectedIndexChanged="ddlSizegvLeaves_Changed">
+
+                                <asp:ListItem Value="5">5</asp:ListItem>
+                                <asp:ListItem Value="10" Selected="True">10</asp:ListItem>
+                                <asp:ListItem Value="25">25</asp:ListItem>
+                                <asp:ListItem Value="50">50</asp:ListItem>
+
+                            </asp:DropDownList>
+
+                            <span>entries</span>
+
+                        </div>
+
+                        <asp:Panel
+                            runat="server"
+                            DefaultButton="btnSearch"
+                            CssClass="d-flex align-items-center gap-1">
+
+                            <label for="txtSearch">Search:</label>
+
+                            <asp:TextBox
+                                ID="txtSearch"
+                                ClientIDMode="Static"
+                                runat="server"
+                                CssClass="search-input"
+                                oninput="searchDepartmentLeaves()">
+                            </asp:TextBox>
+
+                            <asp:Button
+                                ID="btnSearch"
+                                ClientIDMode="Static"
+                                runat="server"
+                                Text="Search"
+                                Style="display:none;"
+                                OnClick="btnSearch_Click"
+                                CausesValidation="false" />
+
+                        </asp:Panel>
+
+                    </div>
+
+                    <!-- Department Leave GridView -->
+
+                    <div class="table-responsive">
+
+                        <asp:GridView
+                            ID="gvLeaves"
+                            ClientIDMode="Static"
+                            runat="server"
+                            CssClass="table leave-table"
+                            AutoGenerateColumns="false"
+                            GridLines="None"
+                            EmptyDataText="No records found."
+                            ShowHeaderWhenEmpty="true"
+                            UseAccessibleHeader="true"
+                            DataKeyNames="DepartmentLeavesId"
+                            AllowPaging="true"
+                            PageSize="10"
+                            AllowSorting="true"
+                            OnPageIndexChanging="Grid_PageIndexChanging"
+                            OnSorting="Grid_Sorting"
+                            OnRowCommand="gvLeaves_RowCommand">
+
+                            <PagerStyle
+                                CssClass="hrms-pager"
+                                HorizontalAlign="Right" />
+
+                            <PagerSettings
+                                Mode="NumericFirstLast"
+                                FirstPageText="First"
+                                LastPageText="Last" />
+
+                            <Columns>
+
+                                <asp:BoundField
+                                    DataField="DepartmentName"
+                                    HeaderText="Department Name"
+                                    SortExpression="DepartmentName"
+                                    HtmlEncode="true" />
+
+                                <asp:BoundField
+                                    DataField="LeaveType"
+                                    HeaderText="Leave Type"
+                                    SortExpression="LeaveType"
+                                    HtmlEncode="true" />
+
+                                <asp:BoundField
+                                    DataField="LeavesCount"
+                                    HeaderText="No. of Leaves"
+                                    SortExpression="LeavesCount"
+                                    HtmlEncode="true" />
+
+                                <asp:TemplateField
+                                    HeaderText="Status"
+                                    SortExpression="Status">
+
+                                    <ItemTemplate>
+
+                                        <span class='<%# Convert.ToString(Eval("Status")) == "Active" ? "status-active" : "status-inactive" %>'>
+
+                                            <span class="status-dot"></span>
+
+                                            <%#: Eval("Status") %>
+
+                                        </span>
+
+                                    </ItemTemplate>
+
+                                </asp:TemplateField>
+
+                                <asp:TemplateField HeaderText="Action">
+
+                                    <ItemTemplate>
+
+                                        <asp:LinkButton
+                                            runat="server"
+                                            CommandName="DeleteRecord"
+                                            CommandArgument='<%# Eval("DepartmentLeavesId") %>'
+                                            CssClass="delete-icon"
+                                            ToolTip="Delete"
+                                            CausesValidation="false"
+                                            OnClientClick="return confirm('Are you sure you want to delete this department leave allocation?');">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </asp:LinkButton>
+
+                                    </ItemTemplate>
+
+                                </asp:TemplateField>
+
+                            </Columns>
+
+                        </asp:GridView>
+
+                    </div>
+
+                    <!-- Table Footer -->
+
+                    <div class="table-footer">
+
+                        <span id="entriesInfo"></span>
+
+                        <div id="singlePagePagination"
+                            class="single-page-pagination"
+                            style="display:none;">
+
+                            <span>Previous</span>
+
+                            <span class="current-page">1</span>
+
+                            <span>Next</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
    
 
-    <!-- DataTables Scripts (defer ensures they load strictly AFTER Manager.Master's jQuery) -->
-    <script defer src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
-    <script defer src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
-    <script defer src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script>
 
-    <!-- Initialize DataTable & Edit Modal -->
-    <script type="text/javascript">
-        // @ts-nocheck
-        document.addEventListener('DOMContentLoaded', function () {
-            if (typeof window.jQuery === 'undefined' || !jQuery.fn.DataTable) {
-                return;
-            }
+var searchTimer;
 
-            var $ = window.jQuery;
+function searchDepartmentLeaves() {
 
-            var table = $('#departmentLeaveTable').DataTable({
-                autoWidth: false,
-                pageLength: 10,
-                lengthMenu: [
-                    [5, 10, 25, -1],
-                    [5, 10, 25, "All"]
-                ],
-                order: [],
-                language: {
-                    search: "Search:",
-                    lengthMenu: "Show MENU entries",
-                    info: "Showing START to END of TOTAL entries",
-                    infoEmpty: "Showing 0 to 0 of 0 entries",
-                    paginate: {
-                        previous: "Previous",
-                        next: "Next"
-                    }
-                },
-                columnDefs: [
-                    {
-                        orderable: false,
-                        targets: [4]
-                    }
-                ],
-                dom: 'lBfrtip',
-                buttons: [
-                    {
-                        extend: 'pdfHtml5',
-                        text: 'Export PDF',
-                        className: 'd-none',
-                        title: 'Department Leave Details',
-                        exportOptions: {
-                            columns: [0, 1, 2, 3]
-                        }
-                    },
-                    {
-                        extend: 'excelHtml5',
-                        text: 'Export Excel',
-                        className: 'd-none',
-                        title: 'Department Leave Details',
-                        exportOptions: {
-                            columns: [0, 1, 2, 3]
-                        }
-                    }
-                ]
-            });
+    clearTimeout(searchTimer);
 
-            // PDF Export
-            $('#exportPdf').on('click', function () {
-                table.button('.buttons-pdf').trigger();
-            });
+    searchTimer = setTimeout(function () {
 
-            // Excel Export
-            $('#exportExcel').on('click', function () {
-                table.button('.buttons-excel').trigger();
-            });
+        document.getElementById("btnSearch").click();
 
-            // Open Edit Modal & Populate Fields
-            $(document).on('click', '.edit-icon-button', function () {
-                var id = $(this).attr('data-id') || '';
-                var dept = $(this).attr('data-dept') || '';
-                var leaveType = $(this).attr('data-leavetype') || '';
-                var count = $(this).attr('data-count') || '0';
-                var status = ($(this).attr('data-status') || 'Active').trim();
+    }, 700);
 
-                $('#<%= hfEditDepartmentLeavesId.ClientID %>').val(id);
-                $('#<%= txtEditDepartmentName.ClientID %>').val(dept);
-                $('#<%= txtEditLeaveType.ClientID %>').val(leaveType);
-                $('#<%= txtEditLeavesCount.ClientID %>').val(count);
-                $('#<%= ddlEditStatus.ClientID %>').val(status);
+}
 
-                var modalEl = document.getElementById('editLeaveModal');
-                if (modalEl && typeof bootstrap !== 'undefined') {
-                    var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-                    modal.show();
-                }
-            });
-        });
+
+function showEntries() {
+
+    var table = document.getElementById("gvLeaves");
+
+    var entriesInfo = document.getElementById("entriesInfo");
+
+    var pagination = document.getElementById("singlePagePagination");
+
+    if (!table) {
+
+        entriesInfo.innerText = "Showing 0 entries";
+
+        return;
+
+    }
+
+    var rows = table.rows;
+
+    var total = 0;
+
+    for (var i = 0; i < rows.length; i++) {
+
+        if (rows[i].cells.length == 5 &&
+            !rows[i].querySelector("th") &&
+            !rows[i].classList.contains("hrms-pager")) {
+
+            total++;
+
+        }
+
+    }
+
+    var pager = table.querySelector(".hrms-pager");
+
+    if (pager) {
+
+        pagination.style.display = "none";
+
+        entriesInfo.innerText =
+            "Showing " + total + " entries on this page";
+
+    }
+    else {
+
+        pagination.style.display =
+            total > 0 ? "flex" : "none";
+
+        var first = total > 0 ? 1 : 0;
+
+        entriesInfo.innerText =
+            "Showing " + first + " to " + total +
+            " of " + total + " entries";
+
+    }
+
+}
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    showEntries();
+
+});
+
 </script>
 </asp:Content>

@@ -284,7 +284,7 @@
                                 <asp:CheckBox ID="selectAll"
                                     runat="server" 
                                     AutoPostBack="true"
-                                    OnCheckedChanged="selectAll_CheckedChanged" />/>
+                                    OnCheckedChanged="selectAll_CheckedChanged" />
                             </HeaderTemplate>
 
                             <ItemTemplate>

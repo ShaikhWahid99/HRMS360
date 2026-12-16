@@ -1,178 +1,330 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/Admin.Master" AutoEventWireup="true" CodeBehind="AddEmployeeSalaryA.aspx.cs" Inherits="HRMS.Controller.Admin.AddEmployeeSalaryA" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
-      <script>
-        function calculateSalary() {
-
-            var totalSalary = parseFloat(
-                document.getElementById('<%= txtTotalSalary.ClientID %>').value
-            ) || 0;
-
-            var totalEarnings = 0;
-            var totalDeductions = 0;
-
-            document.querySelectorAll(".earning-amount").forEach(function (input) {
-
-                var percentage = parseFloat(input.getAttribute("data-percentage")) || 0;
-
-                var amount = totalSalary * percentage / 100;
-
-                input.value = amount.toFixed(2);
-
-                totalEarnings += amount;
-            });
-
-            document.querySelectorAll(".deduction-amount").forEach(function (input) {
-
-                var percentage = parseFloat(input.getAttribute("data-percentage")) || 0;
-
-                var amount = totalSalary * percentage / 100;
-
-                input.value = amount.toFixed(2);
-
-                totalDeductions += amount;
-            });
-
-            document.getElementById('<%= txtNetSalary.ClientID %>').value =
-                (totalSalary + totalEarnings - totalDeductions).toFixed(2);
-        }
-    </script>
+    
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
-      <div class="card p-4">
+        <style>
 
-        <h3 class="text-start mb-4">Add Employee Salary</h3>
+        .salary-page .card {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+        }
 
-        <!-- Employee -->
-        <div class="form-group mb-3">
+        .salary-page .card-body {
+            padding: 24px;
+        }
 
-            <label>Select Employee</label>
+        .salary-page .salary-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #202c4b;
+            margin-bottom: 24px;
+        }
 
-            <asp:DropDownList ID="ddlEmployee" runat="server"
-                CssClass="form-control"
-                required="required">
-            </asp:DropDownList>
+        .salary-page .salary-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 400;
+            color: #646b72;
+            margin-bottom: 2px;
+        }
+
+        .salary-page .form-control,
+        .salary-page .form-select {
+            width: 100%;
+            min-height: 38px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .salary-page .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #202c4b;
+            margin-top: 2px;
+            margin-bottom: 2px;
+        }
+
+        .salary-page .salary-amount {
+            background-color: #e8e9eb !important;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            height: 38px;
+            width: 100%;
+            color: #646b72;
+        }
+
+        .salary-page .salary-item {
+            margin-bottom: 5px;
+        }
+
+        .salary-page .btn-save {
+            background-color: #F26522;
+            border: 1px solid #F26522;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 9px 15px;
+            border-radius: 4px;
+        }
+
+        .salary-page .btn-save:hover {
+            background-color: #d95718;
+            border-color: #d95718;
+            color: white;
+        }
+
+        .salary-page .salary-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+    </style>
+
+  
+
+        <div class="content">
+
+            <div class="salary-page">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <h4 class="salary-title">
+                            Add Employee Salary
+                        </h4>
+
+                        <asp:Label
+                            ID="lblMessage"
+                            runat="server"
+                            Visible="false">
+                        </asp:Label>
+
+                        <div>
+
+                            <label class="salary-label"
+                                for="ddlEmployee">
+
+                                Select Employee
+
+                            </label>
+
+                            <asp:DropDownList
+                                ID="ddlEmployee"
+                                ClientIDMode="Static"
+                                runat="server"
+                                CssClass="form-select"
+                                onchange="calculateSalary()">
+                            </asp:DropDownList>
+
+                        </div>
+
+                        <div>
+
+                            <label class="salary-label"
+                                for="txtSalary">
+
+                                Total Salary
+
+                            </label>
+
+                            <asp:TextBox
+                                ID="txtSalary"
+                                ClientIDMode="Static"
+                                runat="server"
+                                CssClass="form-control"
+                                TextMode="Number"
+                                step="0.01"
+                                min="0.01"
+                                oninput="calculateSalary()">
+                            </asp:TextBox>
+
+                        </div>
+
+                        <asp:Panel
+                            ID="pnlPreview"
+                            runat="server">
+
+                            <h5 class="section-title">
+                                Earnings
+                            </h5>
+
+                            <div class="row">
+
+                                <asp:Repeater
+                                    ID="rptEarnings"
+                                    runat="server">
+
+                                    <ItemTemplate>
+
+                                        <div class="col-lg-3 col-md-6 salary-item">
+
+                                            <label class="salary-label">
+
+                                                <%#: Eval("ItemName") %>
+                                                (<%#: Eval("Percentage", "{0:0.00}") %>%)
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                class="form-control salary-amount"
+                                                data-percentage='<%#: Eval("Percentage", "{0:0.00}") %>'
+                                                readonly="readonly" />
+
+                                        </div>
+
+                                    </ItemTemplate>
+
+                                </asp:Repeater>
+
+                            </div>
+
+                            <h5 class="section-title">
+                                Deductions
+                            </h5>
+
+                            <div class="row">
+
+                                <asp:Repeater
+                                    ID="rptDeductions"
+                                    runat="server">
+
+                                    <ItemTemplate>
+
+                                        <div class="col-lg-3 col-md-6 salary-item">
+
+                                            <label class="salary-label">
+
+                                                <%#: Eval("ItemName") %>
+                                                (<%#: Eval("Percentage", "{0:0.00}") %>%)
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                class="form-control salary-amount"
+                                                data-percentage='<%#: Eval("Percentage", "{0:0.00}") %>'
+                                                readonly="readonly" />
+
+                                        </div>
+
+                                    </ItemTemplate>
+
+                                </asp:Repeater>
+
+                            </div>
+
+                        </asp:Panel>
+
+                        <asp:Button
+                            ID="btnPreview"
+                            ClientIDMode="Static"
+                            runat="server"
+                            Text="Calculate Salary"
+                            OnClick="btnPreview_Click"
+                            CausesValidation="false"
+                            Style="display:none;" />
+
+                        <div style="display:none;">
+
+                            <asp:GridView
+                                ID="gvPreview"
+                                runat="server">
+                            </asp:GridView>
+
+                            <asp:Label
+                                ID="lblEarnings"
+                                runat="server">
+                            </asp:Label>
+
+                            <asp:Label
+                                ID="lblDeductions"
+                                runat="server">
+                            </asp:Label>
+
+                            <asp:Label
+                                ID="lblNet"
+                                runat="server">
+                            </asp:Label>
+
+                        </div>
+
+                        <div class="salary-footer">
+
+                            <asp:Button
+                                ID="btnSave"
+                                runat="server"
+                                Text="Save Salary"
+                                CssClass="btn btn-save"
+                                OnClick="btnSave_Click"
+                                CausesValidation="false" />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 
-        <!-- Total Salary -->
-        <div class="form-group mb-3">
+ 
+    <script>
 
-            <label>Total Salary</label>
+function calculateSalary() {
 
-            <asp:TextBox ID="txtTotalSalary" runat="server"
-                ClientIDMode="Static"
-                TextMode="Number"
-                step="0.01"
-                CssClass="form-control"
-                oninput="calculateSalary()">
-            </asp:TextBox>
+    var salary = parseFloat(
+        document.getElementById("txtSalary").value
+    );
 
-        </div>
+    var amounts = document.querySelectorAll(
+        ".salary-page .salary-amount"
+    );
 
-        <!-- Earnings -->
-        <h4>Earnings</h4>
+    for (var i = 0; i < amounts.length; i++) {
 
-        <div class="row">
+        var percentage = parseFloat(
+            amounts[i].getAttribute("data-percentage")
+        );
 
-            <asp:Repeater ID="rptEarnings" runat="server">
+        if (isNaN(salary) || salary <= 0) {
 
-                <ItemTemplate>
+            amounts[i].value = "";
 
-                    <div class="col-md-3 mb-3">
+        }
+        else {
 
-                        <label>
-                            <%# Eval("EarningName") %>
-                            (<%# Eval("EarningsPercentage") %>%)
-                        </label>
+            amounts[i].value =
+                (salary * percentage / 100).toFixed(2);
 
-                        <asp:HiddenField ID="hfEarningId" runat="server"
-                            Value='<%# Eval("EarningsId") %>' />
+        }
 
-                        <asp:TextBox ID="txtEarningAmount" runat="server"
-                            CssClass="form-control earning-amount"
-                            TextMode="Number"
-                            step="0.01"
-                            ReadOnly="true">
-                        </asp:TextBox>
+    }
 
-                        <asp:HiddenField ID="hfEarningPercentage" runat="server"
-                            Value='<%# Eval("EarningsPercentage") %>' />
+}
 
-                        <script>
-// Percentage is assigned through the hidden field.
+document.addEventListener("DOMContentLoaded", function () {
+
+    calculateSalary();
+
+    var employee = document.getElementById("ddlEmployee");
+
+    employee.addEventListener("change", function () {
+
+        document.getElementById("btnPreview").click();
+
+    });
+
+});
+
 </script>
-
-                    </div>
-
-                </ItemTemplate>
-
-            </asp:Repeater>
-
-        </div>
-
-        <!-- Deductions -->
-        <h4>Deductions</h4>
-
-        <div class="row">
-
-            <asp:Repeater ID="rptDeductions" runat="server">
-
-                <ItemTemplate>
-
-                    <div class="col-md-3 mb-3">
-
-                        <label>
-                            <%# Eval("DeductionsName") %>
-                            (<%# Eval("DeductionPercentage") %>%)
-                        </label>
-
-                        <asp:HiddenField ID="hfDeductionId" runat="server"
-                            Value='<%# Eval("DeductionId") %>' />
-
-                        <asp:TextBox ID="txtDeductionAmount" runat="server"
-                            CssClass="form-control deduction-amount"
-                            TextMode="Number"
-                            step="0.01"
-                            ReadOnly="true">
-                        </asp:TextBox>
-
-                        <asp:HiddenField ID="hfDeductionPercentage" runat="server"
-                            Value='<%# Eval("DeductionPercentage") %>' />
-
-                    </div>
-
-                </ItemTemplate>
-
-            </asp:Repeater>
-
-        </div>
-
-        <!-- Net Salary -->
-        <div class="form-group mt-3">
-
-            <label>Net Salary</label>
-
-            <asp:TextBox ID="txtNetSalary" runat="server"
-                CssClass="form-control"
-                ReadOnly="true">
-            </asp:TextBox>
-
-        </div>
-
-        <!-- Save Button -->
-        <div class="d-flex justify-content-end mt-4">
-
-            <asp:Button ID="btnSaveSalary" runat="server"
-                Text="Save Salary"
-                CssClass="btn btn-primary"
-                OnClick="btnSaveSalary_Click" />
-
-        </div>
-
-        <asp:Label ID="lblMessage" runat="server"></asp:Label>
-
-    </div>
-
 </asp:Content>
