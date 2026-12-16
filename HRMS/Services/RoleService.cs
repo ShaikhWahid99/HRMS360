@@ -11,12 +11,10 @@ namespace HRMS.Services
     {
         string connStr = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
 
-        // Get roles with status filter and sorting
         public List<Role> GetRoles(string status, string sortBy)
         {
             List<Role> list = new List<Role>();
 
-            // empty text means "no filter" / "default sort"
             string safeStatus = (status ?? "").Replace("'", "''");
             string safeSort = (sortBy ?? "").Replace("'", "''");
             string sql = "exec sp_GetRoles '" + safeStatus + "','" + safeSort + "'";
@@ -67,7 +65,7 @@ namespace HRMS.Services
                 ? "NULL"
                 : "'" + role.CreatedBy.Replace("'", "''") + "'";
 
-            string sql = "exec sp_AddRole '" + roleName + "','" + status + "'," + createdBy;
+            string sql = "exec sp_AddRoleW '" + roleName + "','" + status + "'," + createdBy;
 
             SqlConnection con = new SqlConnection(connStr);
             con.Open();

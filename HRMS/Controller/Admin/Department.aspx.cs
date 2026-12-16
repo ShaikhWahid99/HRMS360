@@ -10,7 +10,7 @@ namespace HRMS.Controller.Admin
 {
     public partial class Department : System.Web.UI.Page
     {
-        private readonly IDepartmentService _service = new DepartmentService();
+        private readonly IDepartmentService service = new DepartmentService();
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -35,13 +35,12 @@ namespace HRMS.Controller.Admin
 
         private string CurrentUser()
         {
-            // Replace with the logged-in user once login is built
             return Session["UserName"] as string ?? "admin";
         }
 
         private void BindDepartments()
         {
-            rptDepartments.DataSource = _service.GetDepartments(CurrentStatus, CurrentSort);
+            rptDepartments.DataSource = service.GetDepartments(CurrentStatus, CurrentSort);
             rptDepartments.DataBind();
         }
 
@@ -68,13 +67,13 @@ namespace HRMS.Controller.Admin
                 ShowMessage("Please select a status.", false);
                 return;
             }
-            if (_service.DepartmentExists(name, 0))
+            if (service.DepartmentExists(name, 0))
             {
                 ShowMessage("A department with this name already exists.", false);
                 return;
             }
 
-            _service.AddDepartment(new DeptModel
+            service.AddDepartment(new DeptModel
             {
                 Name = name,
                 Status = status,
@@ -110,13 +109,13 @@ namespace HRMS.Controller.Admin
                 ShowMessage("Please select a status.", false);
                 return;
             }
-            if (_service.DepartmentExists(name, id))
+            if (service.DepartmentExists(name, id))
             {
                 ShowMessage("A department with this name already exists.", false);
                 return;
             }
 
-            _service.UpdateDepartment(new DeptModel
+            service.UpdateDepartment(new DeptModel
             {
                 DepartmentId = id,
                 Name = name,
@@ -140,7 +139,7 @@ namespace HRMS.Controller.Admin
 
             try
             {
-                _service.DeleteDepartment(id);
+                service.DeleteDepartment(id);
                 BindDepartments();
                 ShowMessage("Department deleted successfully.", true);
             }
@@ -177,7 +176,7 @@ namespace HRMS.Controller.Admin
         // ---------- Export ----------
         protected void lbExportExcel_Click(object sender, EventArgs e)
         {
-            var list = _service.GetDepartments(CurrentStatus, CurrentSort);
+            var list = service.GetDepartments(CurrentStatus, CurrentSort);
 
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("Department Id,Department,No Of Employees,Status,Created At,Created By,Modified At,Modified By");
@@ -212,7 +211,7 @@ namespace HRMS.Controller.Admin
         // Export departments as PDF
         protected void lbExportPDF_Click(object sender, EventArgs e)
         {
-            var list = _service.GetDepartments(CurrentStatus, CurrentSort);
+            var list = service.GetDepartments(CurrentStatus, CurrentSort);
 
             using (System.IO.MemoryStream ms = new System.IO.MemoryStream())
             {
@@ -254,15 +253,15 @@ namespace HRMS.Controller.Admin
 
                 string[] headers =
                 {
-            "ID",
-            "Department",
-            "Employees",
-            "Status",
-            "Created At",
-            "Created By",
-            "Modified At",
-            "Modified By"
-        };
+                "ID",
+                "Department",
+                "Employees",
+                "Status",
+                "Created At",
+                "Created By",
+                "Modified At",
+                "Modified By"
+            };
 
                 // Add headings
                 foreach (string header in headers)

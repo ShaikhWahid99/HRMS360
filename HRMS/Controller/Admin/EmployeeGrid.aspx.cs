@@ -20,7 +20,6 @@ namespace HRMS.Controller.Admin
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Export button must do a full postback (needed for file download)
             if (ScriptManager.GetCurrent(Page) != null)
             {
                 ScriptManager.GetCurrent(Page).RegisterPostBackControl(btnExportExcel);
@@ -28,7 +27,6 @@ namespace HRMS.Controller.Admin
                 ScriptManager.GetCurrent(Page).RegisterPostBackControl(btnSave);
             }
 
-            // Load data only the first time the page opens
             if (!IsPostBack)
             {
                 LoadDropdowns();
@@ -78,7 +76,6 @@ namespace HRMS.Controller.Admin
 
         private void BindEmployees()
         {
-            // Designation filter (0 = all designations)
             int designationId = 0;
             if (ViewState["DesignationId"] != null)
             {

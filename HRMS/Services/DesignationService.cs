@@ -89,7 +89,6 @@ namespace HRMS.Services
             string name = designation.Name.Replace("'", "''");
             string status = designation.status.Replace("'", "''");
 
-            // NULL without quotes, or the text inside quotes
             string createdBy = designation.CreatedBy == null
                 ? "NULL"
                 : "'" + designation.CreatedBy.Replace("'", "''") + "'";

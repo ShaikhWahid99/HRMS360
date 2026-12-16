@@ -11,7 +11,6 @@ namespace HRMS.Services
     {
         string connStr = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
 
-        // Get employees with filters and sorting
         public List<User> GetEmployees(
             DateTime? startDate,
             DateTime? endDate,
@@ -21,7 +20,6 @@ namespace HRMS.Services
         {
             List<User> list = new List<User>();
 
-            // dates: NULL when empty, otherwise 'yyyy-MM-dd'
             string startValue = "NULL";
             if (startDate.HasValue)
                 startValue = "'" + startDate.Value.ToString("yyyy-MM-dd") + "'";
