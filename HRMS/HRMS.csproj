@@ -166,6 +166,7 @@
     <Content Include="Controller\Admin\ManageLeaveSettingA.aspx" />
     <Content Include="Controller\Admin\TransactionHistoryA.aspx" />
     <Content Include="Controller\assets\img\MasstechLogo.png" />
+    <Content Include="Controller\Employee\CompanyLetter.aspx" />
     <Content Include="Controller\Employee\DepartmentLeaveDetailsE.aspx" />
     <Content Include="Controller\Admin\TaskBoard.aspx" />
     <Content Include="Controller\Admin\TaskBoardForm.aspx" />
@@ -2363,6 +2364,12 @@
     <Compile Include="Controller\Admin\TransactionHistoryA.aspx.designer.cs">
       <DependentUpon>TransactionHistoryA.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Employee\CompanyLetter.aspx.cs">
+      <DependentUpon>CompanyLetter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Employee\CompanyLetter.aspx.designer.cs">
+      <DependentUpon>CompanyLetter.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Employee\DepartmentLeaveDetailsE.aspx.cs">
       <DependentUpon>DepartmentLeaveDetailsE.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2732,6 +2739,7 @@
     <Compile Include="Interface\IAEventService.cs" />
     <Compile Include="Interface\IATrainerService.cs" />
     <Compile Include="Interface\IAuthService.cs" />
+    <Compile Include="Interface\ICompanyLetterService.cs" />
     <Compile Include="Interface\IDepartmentService.cs" />
     <Compile Include="Interface\IDesignationService.cs" />
     <Compile Include="Interface\IEmpDashService.cs" />
@@ -2760,6 +2768,7 @@
     <Compile Include="Models\BankDetail.cs" />
     <Compile Include="Models\Category.cs" />
     <Compile Include="Models\Chat.cs" />
+    <Compile Include="Models\CompanyLetterModel.cs" />
     <Compile Include="Models\DashboardModels.cs" />
     <Compile Include="Models\Deduction.cs" />
     <Compile Include="Models\DeductionType.cs" />
@@ -2812,6 +2821,7 @@
     <Compile Include="Services\AEventService.cs" />
     <Compile Include="Services\ATrainersService.cs" />
     <Compile Include="Services\AuthService.cs" />
+    <Compile Include="Services\CompanyLetterService .cs" />
     <Compile Include="Services\DepartmentService.cs" />
     <Compile Include="Services\DesignationService.cs" />
     <Compile Include="Services\EmpDashService.cs" />
@@ -2833,7 +2843,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Interface\.gitkeep" />
-    <Content Include="Models\.gitkeep" />
     <Content Include="Controller\User.Master" />
     <Content Include="Controller\Manager.Master" />
     <Content Include="Controller\assets\css\bootstrap.min.css.map" />
@@ -12416,7 +12425,6 @@
     <Content Include="Controller\assets\scss\vendors\_rangepicker-plugin.scss" />
     <Content Include="Controller\assets\scss\vendors\_select2.scss" />
     <Content Include="Controller\Admin.Master" />
-    <Content Include="Services\.gitkeep" />
     <None Include="packages.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
