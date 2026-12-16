@@ -136,10 +136,12 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Content\uploads\Krish Photo.jpeg" />
-    <Content Include="Content\uploads\profile pic.png" />
-    <Content Include="Content\uploads\user1.jpg" />
-    <Content Include="Content\uploads\user2.jpg" />
+    <Content Include="Content\uploads\employee_1.jpg" />
+    <Content Include="Content\uploads\employee_2.jpg" />
+    <Content Include="Content\uploads\employee_3.jpg" />
+    <Content Include="Content\uploads\employee_4.jpg" />
+    <Content Include="Content\uploads\employee_5.jpg" />
+    <Content Include="Content\uploads\employee_6.jpg" />
     <Content Include="Controller\Admin\AddEmployeeSalaryA.aspx" />
     <Content Include="Controller\Admin\AdminAttendanceListA.aspx" />
     <Content Include="Controller\Admin\AdminTimesheetA.aspx" />
@@ -2135,12 +2137,6 @@
     <Content Include="Controller\Manager\TaskBoard.aspx" />
     <Content Include="Controller\Manager\TaskBoardForm.aspx" />
     <Content Include="Controller\Manager\TaskForm.aspx" />
-    <Content Include="Employeeimages\employee_1.jpg" />
-    <Content Include="Employeeimages\employee_2.jpg" />
-    <Content Include="Employeeimages\employee_3.jpg" />
-    <Content Include="Employeeimages\employee_4.jpg" />
-    <Content Include="Employeeimages\employee_5.jpg" />
-    <Content Include="Employeeimages\employee_6.jpg" />
     <Content Include="Controller\Manager\ManagerTickets.aspx" />
     <Content Include="Controller\Manager\ManagerTicketsDetail.aspx" />
     <Content Include="GoogleLoginCallback.aspx" />
