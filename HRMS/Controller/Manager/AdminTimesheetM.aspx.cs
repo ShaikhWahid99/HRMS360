@@ -1,9 +1,12 @@
-﻿using System;
+﻿using HRMS.Interface;
+using HRMS.Services;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Linq;
 using System.Web;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -11,148 +14,301 @@ namespace HRMS.Controller.Manager
 {
     public partial class AdminTimesheetM : System.Web.UI.Page
     {
-        protected void Page_Load(object sender, EventArgs e)
-        {
 
+        private IService sr;
+
+        private int userId;
+
+        protected override void OnInit(EventArgs e)
+        {
+            base.OnInit(e);
+
+           
+
+            ViewStateUserKey = Session.SessionID;
+
+            Response.Cache.SetNoStore();
+
+           
+            string email = Session["myEmail"].ToString();
+
+            sr = new ServiceS();
+
+            DataTable user = sr.GetUser(
+                email,
+                "Manager"
+            );
+
+
+
+            userId = Convert.ToInt32(
+                user.Rows[0]["UserId"]
+            );
+        }
+
+        protected void Page_Load(
+            object sender,
+            EventArgs e)
+        {
             if (!IsPostBack)
             {
-                pnlBulkActions.Visible = !User.IsInRole("HR");
+                try
+                {
+                    LoadProjects();
 
-                BindTimesheets();
+                    BindTimesheets();
+                }
+                catch (Exception ex)
+                {
+                    ShowError(ex);
+                }
             }
         }
 
-        // Bind Timesheet Records
+        private void LoadProjects()
+        {
+            HelperService.FillList(
+                ddlProject,
+                sr.GetProjects(),
+                "ProjectId",
+                "ProjectName",
+                "Projects"
+            );
+        }
+
+        private DataTable GetRecords()
+        {
+            return sr.GetTimesheets(
+                userId,
+                "Manager",
+                txtSearch.Text.Trim(),
+                ddlStatus.SelectedValue,
+                HelperService.SelectedId(ddlProject),
+                "All"
+            );
+        }
 
         private void BindTimesheets()
         {
-            // Call your existing Timesheet Service method here.
+            DataTable dt = GetRecords();
 
-            // Example:
-            // var data = TimesheetService.GetAllTimesheets();
+            gvTimesheets.PageSize = Convert.ToInt32(
+                ddlSizegvTimesheets.SelectedValue
+            );
 
-            // gvTimesheet.DataSource = data;
-            // gvTimesheet.DataBind();
+            int lastPage = Math.Max(
+                0,
+                (dt.Rows.Count - 1) /
+                gvTimesheets.PageSize
+            );
 
-            // PopulateProjectFilter(data);
-        }
-
-
-        // Get Employee Name
-
-        protected string GetEmployeeName(object firstName, object lastName)
-        {
-            string first = firstName == null || firstName == DBNull.Value
-                ? "N/A" : firstName.ToString();
-
-            string last = lastName == null || lastName == DBNull.Value
-                ? "" : lastName.ToString();
-
-            return first + " " + last;
-        }
-
-
-        // Get Profile Picture
-
-        protected string GetProfilePicture(object picture)
-        {
-            if (picture == null || picture == DBNull.Value ||
-                string.IsNullOrWhiteSpace(picture.ToString()))
+            if (gvTimesheets.PageIndex > lastPage)
             {
-                return ResolveUrl("~/assets/img/users/default.jpg");
+                gvTimesheets.PageIndex = lastPage;
             }
 
-            string fileName = picture.ToString().Replace("\\", "/");
+            gvTimesheets.DataSource = dt;
 
-            fileName = Path.GetFileName(fileName);
-
-            return ResolveUrl("~/Content/uploads/" + fileName);
+            gvTimesheets.DataBind();
         }
 
-
-        // Get Status Badge Class
-
-        protected string GetStatusClass(object status)
+        protected void btnSearch_Click(
+            object sender,
+            EventArgs e)
         {
-            string value = status == null || status == DBNull.Value
-                ? "" : status.ToString();
+            try
+            {
+                lblMessage.Visible = false;
 
-            if (value == "Approved")
-            {
-                return "badge badge-success d-inline-flex align-items-center";
+                gvTimesheets.PageIndex = 0;
+
+                BindTimesheets();
             }
-            else if (value == "Rejected")
+            catch (Exception ex)
             {
-                return "badge badge-danger d-inline-flex align-items-center";
-            }
-            else
-            {
-                return "badge badge-warning d-inline-flex align-items-center";
+                ShowError(ex);
             }
         }
 
-
-        // Approve Selected Timesheets
-
-        protected void btnBulkApprove_Click(object sender, EventArgs e)
+        protected void Filter_Changed(
+            object sender,
+            EventArgs e)
         {
-            List<int> selectedIds = GetSelectedTimesheetIds();
-
-            if (selectedIds.Count == 0)
-            {
-                return;
-            }
-
-            // Call your existing service method here.
-            // Example:
-            // TimesheetService.BulkApprove(selectedIds);
-
-            BindTimesheets();
+            btnSearch_Click(sender, e);
         }
 
-
-        // Reject Selected Timesheets
-
-        protected void btnBulkReject_Click(object sender, EventArgs e)
+        protected void ddlSizegvTimesheets_Changed(
+            object sender,
+            EventArgs e)
         {
-            List<int> selectedIds = GetSelectedTimesheetIds();
-
-            if (selectedIds.Count == 0)
-            {
-                return;
-            }
-
-            // Call your existing service method here.
-            // Example:
-            // TimesheetService.BulkReject(selectedIds);
-
-            BindTimesheets();
+            btnSearch_Click(sender, e);
         }
 
-
-        // Get Selected Timesheet IDs
-
-        private List<int> GetSelectedTimesheetIds()
+        protected void Grid_PageIndexChanging(
+            object sender,
+            GridViewPageEventArgs e)
         {
-            List<int> selectedIds = new List<int>();
-
-            for (int i = 0; i < gvTimesheet.Rows.Count; i++)
+            try
             {
-                GridViewRow row = gvTimesheet.Rows[i];
+                gvTimesheets.PageIndex = e.NewPageIndex;
 
-                CheckBox chk = row.FindControl("chkSelect") as CheckBox;
+                BindTimesheets();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
 
-                if (chk != null && chk.Checked)
+        private string GetSelectedTimesheetIds()
+        {
+            string[] selectedIds =
+                Request.Form.GetValues("selectedTimesheet");
+
+            if (selectedIds == null ||
+                selectedIds.Length == 0)
+            {
+                throw new Exception(
+                    "Please select at least one timesheet."
+                );
+            }
+
+            List<string> ids = new List<string>();
+
+            foreach (string value in selectedIds)
+            {
+                int id;
+
+                if (int.TryParse(value, out id) && id > 0)
                 {
-                    int id = Convert.ToInt32(
-                        gvTimesheet.DataKeys[i].Value);
-
-                    selectedIds.Add(id);
+                    if (!ids.Contains(id.ToString()))
+                    {
+                        ids.Add(id.ToString());
+                    }
                 }
             }
 
-            return selectedIds;
+            if (ids.Count == 0)
+            {
+                throw new Exception(
+                    "No valid timesheet was selected."
+                );
+            }
+
+            return string.Join(",", ids);
         }
-    
-}
+
+        protected void btnApprove_Click(
+            object sender,
+            EventArgs e)
+        {
+            ReviewSelectedTimesheets("Approved");
+        }
+
+        protected void btnReject_Click(
+            object sender,
+            EventArgs e)
+        {
+            ReviewSelectedTimesheets("Rejected");
+        }
+
+        private void ReviewSelectedTimesheets(string status)
+        {
+            try
+            {
+                string ids = GetSelectedTimesheetIds();
+
+                DataTable result = sr.ReviewTimesheets(
+                    userId,
+                    "Manager",
+                    ids,
+                    status
+                );
+
+                string message = HelperService.Message(result);
+
+                if (message.StartsWith("0 timesheet"))
+                {
+                    lblMessage.Text =
+                        "No timesheets were updated. Select Pending Approval records.";
+
+                    lblMessage.CssClass =
+                        "alert alert-warning d-block";
+
+                    lblMessage.Visible = true;
+                }
+                else
+                {
+                    ShowMessage(message);
+                }
+
+                BindTimesheets();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected string GetStatusClass(object value)
+        {
+            string status = Convert.ToString(value);
+
+            if (status == "Approved")
+            {
+                return "timesheet-status status-approved";
+            }
+
+            if (status == "Rejected")
+            {
+                return "timesheet-status status-rejected";
+            }
+
+            return "timesheet-status status-pending";
+        }
+
+        protected void btnExport_Click(
+            object sender,
+            EventArgs e)
+        {
+            HelperService.ExportCsv(
+                Response,
+                GetRecords(),
+                "Manager_Timesheets"
+            );
+        }
+
+        protected void btnPrint_Click(
+            object sender,
+            EventArgs e)
+        {
+            HelperService.PrintTable(
+                Response,
+                GetRecords(),
+                "Manager Timesheet Report"
+            );
+        }
+
+        private void ShowMessage(string message)
+        {
+            lblMessage.Text = Server.HtmlEncode(message);
+
+            lblMessage.CssClass =
+                "alert alert-success d-block";
+
+            lblMessage.Visible = true;
+        }
+
+        private void ShowError(Exception ex)
+        {
+            lblMessage.Text =
+                Server.HtmlEncode(ex.Message);
+
+            lblMessage.CssClass =
+                "alert alert-danger d-block";
+
+            lblMessage.Visible = true;
+        }
+
+    }
 }

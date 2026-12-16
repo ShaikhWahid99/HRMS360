@@ -1,10 +1,13 @@
-﻿using System;
+﻿using HRMS.Interface;
+using HRMS.Services;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -12,242 +15,148 @@ namespace HRMS.Controller.Employee
 {
     public partial class ApplyLeave : System.Web.UI.Page
     {
-        /*
-        protected void Page_Load(object sender, EventArgs e)
+
+
+        private IService sr;
+        private int userId;
+
+        protected override void OnInit(EventArgs e)
         {
+            base.OnInit(e);
 
+           
+
+            ViewStateUserKey = Session.SessionID;
+            Response.Cache.SetNoStore();
+
+            sr = new ServiceS();
+
+            string email = Session["myEmail"].ToString();
+
+            DataTable user = sr.GetUser(email, "Employee");
+
+          
+
+            userId = Convert.ToInt32(user.Rows[0]["UserId"]);
         }
-
-        protected void btnApply_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        protected void btnBack_Click(object sender, EventArgs e)
-        {
-
-        }
-        */
-
-        string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                if (Session["UserId"] != null)
+                try
                 {
-                    int userId = Convert.ToInt32(Session["UserId"]);
-
-                    BindLeaveTypes();
-                    BindLeaveBalance(userId);
+                    LoadLeaveBalances();
+                    LoadLeaveTypes();
                 }
-                else
+                catch (Exception ex)
                 {
-                    pnlError.Visible = true;
-                    lblError.Text = "Please login first. Employee session is not available.";
+                    ShowError(ex.Message);
                 }
             }
         }
 
-        // Load Leave Types in Dropdown
-        private void BindLeaveTypes()
+        private void LoadLeaveBalances()
         {
-            using (SqlConnection con = new SqlConnection(cs))
-            {
-                string query = "SELECT LeaveTypeId, LeaveType FROM MasterLeaveTypes";
+            DataTable dt = sr.MyLeaveBalances(userId);
 
-                using (SqlCommand cmd = new SqlCommand(query, con))
-                {
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
-                    DataTable dt = new DataTable();
-
-                    da.Fill(dt);
-
-                    ddlLeaveType.DataSource = dt;
-                    ddlLeaveType.DataTextField = "LeaveType";
-                    ddlLeaveType.DataValueField = "LeaveTypeId";
-                    ddlLeaveType.DataBind();
-
-                    ddlLeaveType.Items.Insert(0, new System.Web.UI.WebControls.ListItem("Select Leave Type", ""));
-                }
-            }
+            rptBalances.DataSource = dt;
+            rptBalances.DataBind();
         }
 
-        // Display Employee Leave Balance
-        private void BindLeaveBalance(int userId)
+        private void LoadLeaveTypes()
         {
-            using (SqlConnection con = new SqlConnection(cs))
-            {
-                string query = @"
-                    SELECT
-                        M.LeaveType AS LeaveType,
-                        L.TotalLeaves,
-                        (L.TotalLeaves - L.UsedLeaves) AS RemainingLeaves
-                    FROM LeaveBalances L
-                    INNER JOIN MasterLeaveTypes M
-                        ON L.LeaveTypeId = M.LeaveTypeId
-                    WHERE L.UserId = @UserId";
+            DataTable dt = sr.MyLeaveTypes(userId);
 
-                using (SqlCommand cmd = new SqlCommand(query, con))
-                {
-                    cmd.Parameters.AddWithValue("@UserId", userId);
-
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
-                    DataTable dt = new DataTable();
-
-                    da.Fill(dt);
-
-                    rptLeaveBalance.DataSource = dt;
-                    rptLeaveBalance.DataBind();
-                }
-            }
+            HelperService.FillList(
+                ddlApplyType,
+                dt,
+                "LeaveTypeId",
+                "LeaveType",
+                "Select Leave Type"
+            );
         }
 
-        // Apply Leave Button
         protected void btnApply_Click(object sender, EventArgs e)
         {
-            pnlSuccess.Visible = false;
-            pnlError.Visible = false;
-
-            if (Session["UserId"] == null)
+            try
             {
-                ShowError("Your login session has expired. Please login again.");
-                return;
-            }
+                lblMessage.Visible = false;
 
-            int userId = Convert.ToInt32(Session["UserId"]);
-
-            // Check Leave Type
-            if (ddlLeaveType.SelectedValue == "")
-            {
-                ShowError("Please select leave type.");
-                return;
-            }
-
-            // Check Dates
-            DateTime startDate;
-            DateTime endDate;
-
-            if (!DateTime.TryParse(txtStartDate.Text, out startDate) ||
-                !DateTime.TryParse(txtEndDate.Text, out endDate))
-            {
-                ShowError("Please select valid start and end dates.");
-                return;
-            }
-
-            if (startDate.Date > endDate.Date)
-            {
-                ShowError("End date cannot be earlier than start date.");
-                return;
-            }
-
-            // Calculate Leave Days (inclusive calendar days)
-            int numberOfDays = (endDate.Date - startDate.Date).Days + 1;
-
-            // Check Reason
-            string reason = txtReason.Text.Trim();
-
-            if (reason == "")
-            {
-                ShowError("Please enter reason for leave.");
-                return;
-            }
-
-            int leaveTypeId = Convert.ToInt32(ddlLeaveType.SelectedValue);
-
-            using (SqlConnection con = new SqlConnection(cs))
-            {
-                con.Open();
-
-                // Check Available Leave Balance
-                string balanceQuery = @"
-                    SELECT TotalLeaves - UsedLeaves
-                    FROM LeaveBalances
-                    WHERE UserId = @UserId
-                    AND LeaveTypeId = @LeaveTypeId";
-
-                using (SqlCommand balanceCmd = new SqlCommand(balanceQuery, con))
+                if (ddlApplyType.SelectedValue == "")
                 {
-                    balanceCmd.Parameters.AddWithValue("@UserId", userId);
-                    balanceCmd.Parameters.AddWithValue("@LeaveTypeId", leaveTypeId);
-
-                    object result = balanceCmd.ExecuteScalar();
-
-                    if (result == null || result == DBNull.Value)
-                    {
-                        ShowError("Leave balance not found for selected leave type.");
-                        return;
-                    }
-
-                    int remainingLeaves = Convert.ToInt32(result);
-
-                    if (numberOfDays > remainingLeaves)
-                    {
-                        ShowError("You do not have sufficient leave balance.");
-                        return;
-                    }
+                    ShowError("Please select a leave type.");
+                    return;
                 }
 
-                // Save Leave Request
-                string insertQuery = @"
-                    INSERT INTO LeaveRequests
-                    (
-                        UserId,
-                        LeaveTypeId,
-                        StartDate,
-                        EndDate,
-                        NumberOfDays,
-                        Reason,
-                        Status
-                    )
-                    VALUES
-                    (
-                        @UserId,
-                        @LeaveTypeId,
-                        @StartDate,
-                        @EndDate,
-                        @NumberOfDays,
-                        @Reason,
-                        @Status
-                    )";
+                DateTime? startDate =
+                    HelperService.DateValue(txtApplyStart);
 
-                using (SqlCommand cmd = new SqlCommand(insertQuery, con))
+                DateTime? endDate =
+                    HelperService.DateValue(txtApplyEnd);
+
+                if (!startDate.HasValue || !endDate.HasValue)
                 {
-                    cmd.Parameters.AddWithValue("@UserId", userId);
-                    cmd.Parameters.AddWithValue("@LeaveTypeId", leaveTypeId);
-                    cmd.Parameters.AddWithValue("@StartDate", startDate);
-                    cmd.Parameters.AddWithValue("@EndDate", endDate);
-                    cmd.Parameters.AddWithValue("@NumberOfDays", numberOfDays);
-                    cmd.Parameters.AddWithValue("@Reason", reason);
-                    cmd.Parameters.AddWithValue("@Status", "Pending");
-
-                    int rows = cmd.ExecuteNonQuery();
-
-                    if (rows > 0)
-                    {
-                        pnlSuccess.Visible = true;
-                        lblSuccess.Text = "Leave applied successfully!";
-
-                        // Clear Form
-                        ddlLeaveType.SelectedIndex = 0;
-                        txtStartDate.Text = "";
-                        txtEndDate.Text = "";
-                        txtReason.Text = "";
-                    }
-                    else
-                    {
-                        ShowError("Leave application failed. Please try again.");
-                    }
+                    ShowError("Please select start date and end date.");
+                    return;
                 }
+
+                if (endDate.Value < startDate.Value)
+                {
+                    ShowError("End date cannot be earlier than start date.");
+                    return;
+                }
+                if (startDate.Value <DateTime.Today)
+                {
+                    ShowError("Please enter a valide date.");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtReason.Text))
+                {
+                    ShowError("Please enter a reason.");
+                    return;
+                }
+               
+
+                int leaveTypeId =
+                    Convert.ToInt32(ddlApplyType.SelectedValue);
+
+                DataTable result = sr.ApplyLeave(
+                    userId,
+                    leaveTypeId,
+                    startDate,
+                    endDate,
+                    txtReason.Text.Trim()
+                );
+
+                ShowSuccess(HelperService.Message(result));
+
+                txtApplyStart.Text = "";
+                txtApplyEnd.Text = "";
+                txtReason.Text = "";
+
+                LoadLeaveBalances();
+                LoadLeaveTypes();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
             }
         }
 
-        // Display Error Message
+        private void ShowSuccess(string message)
+        {
+            lblMessage.Text = Server.HtmlEncode(message);
+            lblMessage.CssClass = "alert alert-success d-block";
+            lblMessage.Visible = true;
+        }
+
         private void ShowError(string message)
         {
-            pnlError.Visible = true;
-            lblError.Text = message;
+            lblMessage.Text = Server.HtmlEncode(message);
+            lblMessage.CssClass = "alert alert-danger d-block";
+            lblMessage.Visible = true;
         }
     }
 }

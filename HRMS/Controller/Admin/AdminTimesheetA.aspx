@@ -8,454 +8,649 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
-      <div class="content">
+         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-        <!-- Page Header -->
+    <style>
 
-        <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+        .timesheet-page {
+            padding: 24px;
+        }
 
-            <div class="my-auto mb-2">
+        .timesheet-page .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
 
-                <h2 class="mb-1">Admin Timesheet Management</h2>
+        .timesheet-page .page-heading h2 {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0;
+        }
 
-            </div>
+        .timesheet-page .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
 
+        .timesheet-page .btn-approve {
+            background-color: #03c95a;
+            border: 1px solid #03c95a;
+            color: white;
+            font-weight: 500;
+            padding: 10px 15px;
+        }
 
-            <!-- Export Dropdown -->
+        .timesheet-page .btn-approve:hover {
+            background-color: #02ad4e;
+            color: white;
+        }
 
-            <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+        .timesheet-page .btn-reject {
+            background-color: #e70d0d;
+            border: 1px solid #e70d0d;
+            color: white;
+            font-weight: 500;
+            padding: 10px 15px;
+        }
 
-                <div class="dropdown">
+        .timesheet-page .btn-reject:hover {
+            background-color: #c90b0b;
+            color: white;
+        }
 
-                    <a href="javascript:void(0);"
-                        class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
-                        data-bs-toggle="dropdown">
+        .timesheet-page .card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.06);
+        }
 
-                        <i class="ti ti-file-export me-1"></i>
-                        Export
+        .timesheet-page .card-header {
+            background-color: white;
+            padding: 35px 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-                    </a>
+        .timesheet-page .card-body {
+            padding: 16px;
+        }
 
-                    <ul class="dropdown-menu dropdown-menu-end p-3">
+        .timesheet-page .filter-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
 
-                        <li>
-                            <a href="javascript:void(0);"
-                                class="dropdown-item rounded-1"
-                                id="exportPdfBtn">
+        .timesheet-page .search-input {
+            width: 175px;
+            height: 36px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 6px 10px;
+            background-color: white;
+        }
 
-                                <i class="ti ti-file-type-pdf me-1"></i>
-                                Export as PDF
+        .timesheet-page .status-filter {
+            width: 132px;
+            height: 36px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 6px 10px;
+            background-color: white;
+        }
 
-                            </a>
-                        </li>
+        .timesheet-page .project-filter {
+            width: 110px;
+            height: 36px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 6px 10px;
+            background-color: white;
+        }
 
-                        <li>
-                            <a href="javascript:void(0);"
-                                class="dropdown-item rounded-1"
-                                id="exportExcelBtn">
+        .timesheet-page .entries-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
 
-                                <i class="ti ti-file-type-xls me-1"></i>
-                                Export as Excel
+        .timesheet-page .entries-select {
+            width: 65px;
+            height: 40px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+            padding: 5px 10px;
+        }
 
-                            </a>
-                        </li>
+        .timesheet-page .timesheet-table {
+            width: 100%;
+            margin-bottom: 0;
+        }
 
-                    </ul>
+        .timesheet-page .timesheet-table th {
+            background-color: #e5e7eb !important;
+            color: #111827;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-bottom: 1px solid #333;
+            white-space: nowrap;
+        }
+
+        .timesheet-page .timesheet-table th a {
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .timesheet-page .timesheet-table td {
+            padding: 7px 18px;
+            vertical-align: middle;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .timesheet-page .timesheet-table th:nth-child(1) {
+            width: 8%;
+        }
+
+        .timesheet-page .timesheet-table th:nth-child(2) {
+            width: 24%;
+        }
+
+        .timesheet-page .timesheet-table th:nth-child(3) {
+            width: 17%;
+        }
+
+        .timesheet-page .timesheet-table th:nth-child(4) {
+            width: 17%;
+        }
+
+        .timesheet-page .timesheet-table th:nth-child(5) {
+            width: 20%;
+        }
+
+        .timesheet-page .employee-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timesheet-page .employee-name {
+            font-weight: 500;
+            color: #111827;
+        }
+
+        .timesheet-page .status-badge {
+            display: inline-block;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .timesheet-page .status-approved {
+            background-color: #03c95a;
+        }
+
+        .timesheet-page .status-rejected {
+            background-color: #e70d0d;
+        }
+
+        .timesheet-page .status-pending {
+            background-color: #F26522;
+        }
+
+        .timesheet-page .status-draft {
+            background-color: #6c757d;
+        }
+
+        .timesheet-page input[type="checkbox"] {
+            accent-color: #F26522;
+            cursor: pointer;
+        }
+
+        .timesheet-page .hrms-pager td {
+            border: none;
+            background-color: white;
+            padding: 16px 0;
+        }
+
+        .timesheet-page .hrms-pager table {
+            margin-left: auto;
+            border-collapse: collapse;
+        }
+
+        .timesheet-page .hrms-pager table td {
+            padding: 0;
+        }
+
+        .timesheet-page .hrms-pager a,
+        .timesheet-page .hrms-pager span {
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid #e5e5e5;
+            text-decoration: none;
+            color: #646b72;
+        }
+
+        .timesheet-page .hrms-pager span {
+            background-color: #F26522;
+            border-color: #F26522;
+            color: white;
+        }
+
+        .timesheet-page .hrms-pager a:hover {
+            background-color: #fff1e8;
+            color: #F26522;
+        }
+
+        @media (max-width: 767px) {
+
+            .timesheet-page {
+                padding: 10px;
+            }
+
+            .timesheet-page .filter-controls {
+                width: 100%;
+            }
+
+            .timesheet-page .search-input,
+            .timesheet-page .status-filter,
+            .timesheet-page .project-filter {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+   
+
+        <div class="content">
+
+            <div class="timesheet-page">
+
+                <div class="page-heading">
+
+                    <h2>Admin Timesheet Management</h2>
+
+                    <div class="dropdown">
+
+                        <button type="button"
+                            class="btn btn-white dropdown-toggle"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                            <i class="bi bi-file-earmark-arrow-down me-1"></i>
+                            Export
+
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            <li>
+
+                                <asp:LinkButton
+                                    ID="btnExport"
+                                    runat="server"
+                                    CssClass="dropdown-item"
+                                    OnClick="btnExport_Click"
+                                    CausesValidation="false">
+
+                                    <i class="bi bi-file-earmark-excel me-2"></i>
+                                    Export CSV (Excel)
+
+                                </asp:LinkButton>
+
+                            </li>
+
+                            <li>
+
+                                <asp:LinkButton
+                                    ID="btnPrint"
+                                    runat="server"
+                                    CssClass="dropdown-item"
+                                    OnClick="btnPrint_Click"
+                                    CausesValidation="false">
+
+                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                    Print / Save as PDF
+
+                                </asp:LinkButton>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
 
                 </div>
 
-            </div>
+                <asp:Label
+                    ID="lblMessage"
+                    runat="server"
+                    Visible="false">
+                </asp:Label>
 
-        </div>
+                <div class="action-buttons">
 
-
-        <!-- Approve and Reject Buttons -->
-
-        <asp:Panel ID="pnlBulkActions" runat="server">
-
-            <div class="d-flex justify-content-between mb-3">
-
-                <div>
-
-                    <asp:Button ID="btnBulkApprove"
+                    <asp:Button
+                        ID="btnApprove"
                         runat="server"
                         Text="Approve Selected"
-                        CssClass="btn btn-success me-2"
-                        OnClick="btnBulkApprove_Click"
-                        OnClientClick="return confirm('Approve selected timesheets?');" />
+                        CssClass="btn btn-approve"
+                        OnClick="btnApprove_Click"
+                        CausesValidation="false" />
 
-                    <asp:Button ID="btnBulkReject"
+                    <asp:Button
+                        ID="btnReject"
                         runat="server"
                         Text="Reject Selected"
-                        CssClass="btn btn-danger"
-                        OnClick="btnBulkReject_Click"
-                        OnClientClick="return confirm('Reject selected timesheets?');" />
+                        CssClass="btn btn-reject"
+                        OnClick="btnReject_Click"
+                        CausesValidation="false"
+                        OnClientClick="return confirm('Are you sure you want to reject selected timesheets?');" />
 
                 </div>
 
-            </div>
+                <div class="card">
 
-        </asp:Panel>
+                    <div class="card-header">
 
+                        <h5 class="mb-0">Timesheet</h5>
 
-        <!-- Timesheet Card -->
+                        <div class="filter-controls">
 
-        <div class="card">
+                            <asp:TextBox
+                                ID="txtSearch"
+                                ClientIDMode="Static"
+                                runat="server"
+                                CssClass="search-input"
+                                placeholder="Search by Project Name"
+                                oninput="searchTimesheets()">
+                            </asp:TextBox>
 
-            <div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+                            <asp:DropDownList
+                                ID="ddlStatus"
+                                ClientIDMode="Static"
+                                runat="server"
+                                CssClass="status-filter"
+                                onchange="applyFilters()">
 
-                <h5>Timesheet</h5>
+                                <asp:ListItem Value="">All Status</asp:ListItem>
+                                <asp:ListItem Value="Pending">Pending</asp:ListItem>
+                                <asp:ListItem Value="Pending Approval">Pending Approval</asp:ListItem>
+                                <asp:ListItem Value="Approved">Approved</asp:ListItem>
+                                <asp:ListItem Value="Rejected">Rejected</asp:ListItem>
 
-                <div class="d-flex my-xl-auto right-content align-items-center flex-wrap row-gap-3">
+                            </asp:DropDownList>
 
-                    <div class="card-body d-flex flex-wrap gap-3 align-items-center">
+                            <asp:DropDownList
+                                ID="ddlProject"
+                                ClientIDMode="Static"
+                                runat="server"
+                                CssClass="project-filter"
+                                onchange="applyFilters()">
+                            </asp:DropDownList>
 
-                        <!-- Search Project -->
+                            <asp:DropDownList
+                                ID="ddlPeriod"
+                                runat="server"
+                                Visible="false">
 
-                        <input type="text"
-                            class="form-control w-auto"
-                            id="adminSearchInput"
-                            placeholder="Search by Project Name" />
+                                <asp:ListItem Value="All">All</asp:ListItem>
+                                <asp:ListItem Value="Weekly">Weekly</asp:ListItem>
+                                <asp:ListItem Value="Monthly">Monthly</asp:ListItem>
 
+                            </asp:DropDownList>
 
-                        <!-- Status Filter -->
+                            <asp:Button
+                                ID="btnSearch"
+                                ClientIDMode="Static"
+                                runat="server"
+                                Text="Filter"
+                                Style="display:none;"
+                                OnClick="btnSearch_Click"
+                                CausesValidation="false" />
 
-                        <select id="adminStatusFilter"
-                            class="form-control w-auto">
+                            <asp:Button
+                                ID="btnReset"
+                                runat="server"
+                                Text="Reset"
+                                Visible="false"
+                                OnClick="btnReset_Click"
+                                CausesValidation="false" />
 
-                            <option value="">All Status</option>
+                        </div>
 
-                            <option value="Pending Approval">Pending Approval</option>
+                    </div>
 
-                            <option value="Approved">Approved</option>
+                    <div class="card-body">
 
-                            <option value="Rejected">Rejected</option>
+                        <div class="entries-control">
 
-                        </select>
+                            <span>Show</span>
 
+                            <asp:DropDownList
+                                ID="ddlSizegvTimesheets"
+                                ClientIDMode="Static"
+                                runat="server"
+                                CssClass="entries-select"
+                                AutoPostBack="true"
+                                OnSelectedIndexChanged="ddlSizegvTimesheets_Changed">
 
-                        <!-- Project Filter -->
+                                <asp:ListItem Value="5" Selected="True">5</asp:ListItem>
+                                <asp:ListItem Value="10">10</asp:ListItem>
+                                <asp:ListItem Value="25">25</asp:ListItem>
+                                <asp:ListItem Value="50">50</asp:ListItem>
 
-                        <asp:DropDownList ID="ddlProjectFilter"
-                            runat="server"
-                            ClientIDMode="Static"
-                            CssClass="form-control w-auto">
+                            </asp:DropDownList>
 
-                            <asp:ListItem Value="">Projects</asp:ListItem>
+                            <span>entries</span>
 
-                        </asp:DropDownList>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <asp:GridView
+                                ID="gvTimesheets"
+                                runat="server"
+                                CssClass="table timesheet-table"
+                                AutoGenerateColumns="false"
+                                GridLines="None"
+                                EmptyDataText="No records found."
+                                ShowHeaderWhenEmpty="true"
+                                UseAccessibleHeader="true"
+                                DataKeyNames="TimesheetId"
+                                AllowPaging="true"
+                                PageSize="5"
+                                AllowSorting="true"
+                                OnPageIndexChanging="Grid_PageIndexChanging"
+                                OnSorting="Grid_Sorting">
+
+                                <PagerStyle
+                                    CssClass="hrms-pager"
+                                    HorizontalAlign="Right" />
+
+                                <PagerSettings
+                                    Mode="NumericFirstLast"
+                                    FirstPageText="&#171;"
+                                    LastPageText="&#187;" />
+
+                                <Columns>
+
+                                    <asp:TemplateField>
+
+                                        <HeaderTemplate>
+
+                                            <input type="checkbox"
+                                                id="chkAll"
+                                                aria-label="Select all timesheets"
+                                                onclick="hrmsSelectAll(this)" />
+
+                                        </HeaderTemplate>
+
+                                        <ItemTemplate>
+
+                                            <asp:CheckBox
+                                                ID="chkSelect"
+                                                runat="server" />
+
+                                        </ItemTemplate>
+
+                                    </asp:TemplateField>
+
+                                    <asp:TemplateField
+                                        HeaderText="Employee"
+                                        SortExpression="EmployeeName">
+
+                                        <ItemTemplate>
+
+                                            <div class="employee-info">
+
+                                                <i class="bi bi-person-circle"
+                                                    style="font-size:30px; color:#adb5bd;">
+                                                </i>
+
+                                                <span class="employee-name">
+
+                                                    <%#: Eval("EmployeeName") %>
+
+                                                </span>
+
+                                            </div>
+
+                                        </ItemTemplate>
+
+                                    </asp:TemplateField>
+
+                                    <asp:BoundField
+                                        DataField="CreatedAt"
+                                        HeaderText="Created At"
+                                        SortExpression="CreatedAt"
+                                        DataFormatString="{0:M/d/yyyy}"
+                                        HtmlEncode="true" />
+
+                                    <asp:BoundField
+                                        DataField="ProjectName"
+                                        HeaderText="Project"
+                                        SortExpression="ProjectName"
+                                        HtmlEncode="true" />
+
+                                    <asp:BoundField
+                                        DataField="WorkHours"
+                                        HeaderText="Worked Hours"
+                                        SortExpression="WorkHours"
+                                        HtmlEncode="true" />
+
+                                    <asp:TemplateField
+                                        HeaderText="Status"
+                                        SortExpression="Status">
+
+                                        <ItemTemplate>
+
+                                            <span class='<%# "status-badge " + (Convert.ToString(Eval("Status")) == "Approved" ? "status-approved" : Convert.ToString(Eval("Status")) == "Rejected" ? "status-rejected" : Convert.ToString(Eval("Status")) == "Draft" ? "status-draft" : "status-pending") %>'>
+
+                                                <%#: Eval("Status") %>
+
+                                            </span>
+
+                                        </ItemTemplate>
+
+                                    </asp:TemplateField>
+
+                                </Columns>
+
+                            </asp:GridView>
+
+                        </div>
 
                     </div>
 
                 </div>
-
-            </div>
-
-
-            <div class="card-body p-3">
-
-
-                <!-- Entries Per Page -->
-
-                <div class="row mb-3">
-
-                    <div class="col-md-6">
-
-                        <label class="d-flex align-items-center">
-
-                            <span class="me-2">Show</span>
-
-                            <select id="entriesPerPage"
-                                class="form-select d-inline-block w-auto">
-
-                                <option value="5" selected>5</option>
-
-                                <option value="10">10</option>
-
-                                <option value="25">25</option>
-
-                                <option value="50">50</option>
-
-                            </select>
-
-                            <span class="ms-2">entries</span>
-
-                        </label>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Timesheet Table -->
-
-                <div class="table-responsive">
-
-                    <asp:GridView ID="gvTimesheet"
-                        runat="server"
-
-                        CssClass="table table-bordered table-hover"
-                        AutoGenerateColumns="False"
-                        DataKeyNames="TimesheetId"
-                        GridLines="Both"
-                        ShowHeaderWhenEmpty="True"
-                        EmptyDataText="No Timesheet Records Found">
-
-                        <Columns>
-
-
-                          
-
-                            <asp:TemplateField>
-
-                                <HeaderTemplate>
-
-                                    <input type="checkbox"
-                                        id="adminSelectAll" />
-
-                                </HeaderTemplate>
-
-                                <ItemTemplate>
-
-                                    <asp:CheckBox ID="chkSelect"
-                                        runat="server"
-                                        CssClass="adminRowCheckbox" />
-
-                                </ItemTemplate>
-
-                            </asp:TemplateField>
-
-
-                          
-
-                            <asp:TemplateField HeaderText="Employee">
-
-                                <ItemTemplate>
-
-                                    <div class="d-flex align-items-center file-name-icon">
-
-                                        <a href="#"
-                                            class="avatar avatar-md border avatar-rounded">
-
-                                            <img src='<%# GetProfilePicture(Eval("User.ProfilePicture")) %>'
-                                                class="img-fluid"
-                                                alt="User Image" />
-
-                                        </a>
-
-                                        <div class="ms-2">
-
-                                            <h6 class="fw-medium">
-
-                                                <a href="#">
-
-                                                    <%# GetEmployeeName(Eval("User.FirstName"), Eval("User.LastName")) %>
-
-                                                </a>
-
-                                            </h6>
-
-                                        </div>
-
-                                    </div>
-
-                                </ItemTemplate>
-
-                            </asp:TemplateField>
-
-
-                         
-
-                            <asp:BoundField
-                                DataField="Date"
-                                HeaderText="Created At"
-                                DataFormatString="{0:d}" />
-
-
-                       
-
-                            <asp:TemplateField HeaderText="Project">
-
-                                <ItemTemplate>
-
-                                    <%# Eval("Projects.ProjectName") == null ? "N/A" : Eval("Projects.ProjectName") %>
-
-                                </ItemTemplate>
-
-                            </asp:TemplateField>
-
-
-
-                            <asp:BoundField
-                                DataField="WorkHours"
-                                HeaderText="Worked Hours" />
-
-
-                        
-
-                            <asp:TemplateField HeaderText="Status">
-
-                                <ItemTemplate>
-
-                                    <asp:Label ID="lblStatus"
-                                        runat="server"
-
-                                        Text='<%# Eval("Status") %>'
-
-                                        CssClass='<%# GetStatusClass(Eval("Status")) %>'>
-
-                                    </asp:Label>
-
-                                </ItemTemplate>
-
-                            </asp:TemplateField>
-
-
-                        </Columns>
-
-                    </asp:GridView>
-
-                </div>
-
-
-                <!-- Pagination -->
-
-                <nav>
-
-                    <ul class="pagination justify-content-end mt-3 me-3 mb-3"
-                        id="adminPagination">
-
-                    </ul>
-
-                </nav>
-
 
             </div>
 
         </div>
 
-    </div>
-
-
-    <!-- JavaScript Libraries -->
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
-
-    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
-
-    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
-
-
-    <!-- Admin Timesheet JavaScript -->
+   
 
     <script>
 
-        $(document).ready(function () {
+var searchTimer;
 
-            var table = $('#<%= gvTimesheet.ClientID %>').DataTable({
+function hrmsSelectAll(source) {
 
-                pageLength: 5,
+    var table = source.closest("table");
 
-                lengthMenu: [
-                    [5, 10, 25, 50],
-                    [5, 10, 25, 50]
-                ],
+    var boxes = table.querySelectorAll(
+        'input[type="checkbox"]'
+    );
 
-                dom: 'rtip',
+    for (var i = 0; i < boxes.length; i++) {
 
-                buttons: [
+        boxes[i].checked = source.checked;
 
-                    {
-                        extend: 'pdfHtml5',
-                        title: 'Admin Timesheet Management',
-                        className: 'd-none'
-                    },
+    }
 
-                    {
-                        extend: 'excelHtml5',
-                        title: 'Admin Timesheet Management',
-                        className: 'd-none'
-                    }
-
-                ]
-
-            });
+}
 
 
-            // Entries Per Page
+function applyFilters() {
 
-            $('#entriesPerPage').on('change', function () {
+    clearTimeout(searchTimer);
 
-                table.page.len($(this).val()).draw();
+    document.getElementById("btnSearch").click();
 
-            });
-
-
-            // Search by Project Name
-
-            $('#adminSearchInput').on('keyup', function () {
-
-                table.column(3).search(this.value).draw();
-
-            });
+}
 
 
-            // Filter by Status
+function searchTimesheets() {
 
-            $('#adminStatusFilter').on('change', function () {
+    clearTimeout(searchTimer);
 
-                table.column(5).search(this.value).draw();
+    searchTimer = setTimeout(function () {
 
-            });
+        applyFilters();
 
+    }, 800);
 
-            // Filter by Project
-
-            $('#ddlProjectFilter').on('change', function () {
-
-                table.column(3).search(this.value).draw();
-
-            });
+}
 
 
-            // Select All
+document.addEventListener("DOMContentLoaded", function () {
 
-            $('#adminSelectAll').on('change', function () {
+    var project = document.getElementById("ddlProject");
 
-                var checked = $(this).prop('checked');
+    if (project && project.options.length > 0) {
 
-                $('#<%= gvTimesheet.ClientID %> .adminRowCheckbox input')
-                    .prop('checked', checked);
+        project.options[0].text = "Projects";
 
-            });
+    }
 
+    var form = document.getElementById("btnSearch").form;
 
-            // Export PDF
+    if (form) {
 
-            $('#exportPdfBtn').click(function () {
+        form.addEventListener("submit", function () {
 
-                table.button('.buttons-pdf').trigger();
-
-            });
-
-
-            // Export Excel
-
-            $('#exportExcelBtn').click(function () {
-
-                table.button('.buttons-excel').trigger();
-
-            });
+            clearTimeout(searchTimer);
 
         });
+
+    }
+
+});
 
 </script>
 </asp:Content>

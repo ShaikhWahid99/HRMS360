@@ -1,10 +1,13 @@
-﻿using System;
+﻿using HRMS.Interface;
+using HRMS.Services;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -12,286 +15,181 @@ namespace HRMS.Controller.Manager
 {
     public partial class ViewLeaveRequestsM : System.Web.UI.Page
     {
-        /*
-        protected void Page_Load(object sender, EventArgs e)
+        private IService sr;
+        private int userId;
+        private string employeeName;
+        private string email;
+
+        protected override void OnInit(EventArgs e)
         {
-
+            base.OnInit(e);
+            string role = "Manager";
+            //string sessionKey = HelperService.SessionKey(role);
+           
+            ViewStateUserKey = Session.SessionID;
+            Response.Cache.SetNoStore();
+            email = Convert.ToString(Session["myEmail"]);
+            sr = new ServiceS();
+            DataTable user = sr.GetUser(email, role);
+           
+            userId = Convert.ToInt32(user.Rows[0]["UserId"]);
+            employeeName = Convert.ToString(user.Rows[0]["EmployeeName"]);
         }
-
-        protected void gvLeaveRequests_RowCommand(object sender, GridViewCommandEventArgs e)
-        {
-            if (e.CommandName == "Approve" || e.CommandName == "Reject")
-            {
-                int leaveRequestId = Convert.ToInt32(e.CommandArgument);
-
-                string status = e.CommandName == "Approve"
-                    ? "Approved"
-                    : "Rejected";
-
-                using (SqlConnection con = new SqlConnection(
-                    ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString))
-                {
-                    string query = @"UPDATE LeaveRequests
-                             SET Status = @Status
-                             WHERE LeaveRequestId = @LeaveRequestId";
-
-                    using (SqlCommand cmd = new SqlCommand(query, con))
-                    {
-                        cmd.Parameters.AddWithValue("@Status", status);
-                        cmd.Parameters.AddWithValue("@LeaveRequestId", leaveRequestId);
-
-                        con.Open();
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-
-                BindLeaveRequests();
-            }
-        }
-        private void BindLeaveRequests()
-        {
-            using (SqlConnection con = new SqlConnection(
-                ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString))
-            {
-                string query = @"SELECT LeaveRequestId, LeaveType, StartDate,
-                         EndDate, Reason, NumberOfDays, Status
-                         FROM LeaveRequests";
-
-                using (SqlDataAdapter da = new SqlDataAdapter(query, con))
-                {
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
-
-                    gvLeaveRequests.DataSource = dt;
-                    gvLeaveRequests.DataBind();
-                }
-            }
-        }
-        protected void gvLeaveRequests_PageIndexChanging(
-    object sender, GridViewPageEventArgs e)
-        {
-            gvLeaveRequests.PageIndex = e.NewPageIndex;
-
-            BindLeaveRequests();
-        }
-
-        */
-
-        string cs = ConfigurationManager.ConnectionStrings["DBConn"].ConnectionString;
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                BindLeaveTypes();
-                BindLeaveRequests();
-            }
-        }
-
-        // Load Leave Types
-        private void BindLeaveTypes()
-        {
-            using (SqlConnection con = new SqlConnection(cs))
-            {
-                string query = "SELECT LeaveTypeId, LeaveType FROM MasterLeaveTypes";
-
-                using (SqlCommand cmd = new SqlCommand(query, con))
+                try
                 {
-                    con.Open();
-
-                    ddlLeaveType.DataSource = cmd.ExecuteReader();
-                    ddlLeaveType.DataTextField = "LeaveType";
-                    ddlLeaveType.DataValueField = "LeaveTypeId";
-                    ddlLeaveType.DataBind();
-
-                    ddlLeaveType.Items.Insert(0,
-                        new ListItem("All Leave Types", ""));
+                    Initialize();
+                    BindData();
+                }
+                catch (Exception ex)
+                {
+                    ShowError(ex);
                 }
             }
         }
 
-        // Load and Filter Leave Requests
-        private void BindLeaveRequests()
+        private void Initialize()
         {
-            using (SqlConnection con = new SqlConnection(cs))
-            {
-                string query = @"
-            SELECT
-                LR.LeaveRequestId,
-                LT.LeaveType,
-                U.FirstName + ' ' + U.LastName AS EmployeeName,
-                LR.ApprovedBy,
-                LR.StartDate,
-                LR.EndDate,
-                LR.Reason,
-                LR.NumberOfDays,
-                LR.Status
-            FROM LeaveRequests LR
-            INNER JOIN MasterLeaveTypes LT
-                ON LR.LeaveTypeId = LT.LeaveTypeId
-            INNER JOIN [User] U
-                ON LR.UserId = U.UserId
-            WHERE 1 = 1";
-
-                // Leave Type Filter
-                int leaveTypeId;
-
-                if (int.TryParse(ddlLeaveType.SelectedValue, out leaveTypeId))
-                {
-                    query += " AND LR.LeaveTypeId = @LeaveTypeId";
-                }
-
-                // Date Filter
-                switch (ddlStartDateSortBy.SelectedValue)
-                {
-                    case "last7days":
-                        query += @" AND LR.StartDate >=
-                    DATEADD(DAY, -6, CAST(GETDATE() AS DATE))
-                    AND LR.StartDate < DATEADD(DAY, 1, CAST(GETDATE() AS DATE))";
-                        break;
-
-                    case "lastMonth":
-                        query += @" AND LR.StartDate >=
-                    DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()) - 1, 0)
-                    AND LR.StartDate <
-                    DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()), 0)";
-                        break;
-
-                    case "today":
-                        query += @" AND LR.StartDate >= CAST(GETDATE() AS DATE)
-                    AND LR.StartDate < DATEADD(DAY, 1, CAST(GETDATE() AS DATE))";
-                        break;
-
-                    case "thisYear":
-                        query += @" AND LR.StartDate >=
-                    DATEFROMPARTS(YEAR(GETDATE()), 1, 1)
-                    AND LR.StartDate <
-                    DATEFROMPARTS(YEAR(GETDATE()) + 1, 1, 1)";
-                        break;
-
-                    case "yesterday":
-                        query += @" AND LR.StartDate >=
-                    DATEADD(DAY, -1, CAST(GETDATE() AS DATE))
-                    AND LR.StartDate < CAST(GETDATE() AS DATE)";
-                        break;
-                }
-
-                // Date Sorting
-                if (ddlStartDate.SelectedValue == "ascending")
-                {
-                    query += " ORDER BY LR.StartDate ASC";
-                }
-                else if (ddlStartDate.SelectedValue == "descending")
-                {
-                    query += " ORDER BY LR.StartDate DESC";
-                }
-                else
-                {
-                    query += " ORDER BY LR.LeaveRequestId DESC";
-                }
-
-                using (SqlCommand cmd = new SqlCommand(query, con))
-                {
-                    if (int.TryParse(ddlLeaveType.SelectedValue, out leaveTypeId))
-                    {
-                        cmd.Parameters.Add("@LeaveTypeId", SqlDbType.Int).Value = leaveTypeId;
-                    }
-
-                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                    {
-                        DataTable dt = new DataTable();
-
-                        da.Fill(dt);
-
-                        gvLeaveRequests.DataSource = dt;
-                        gvLeaveRequests.DataBind();
-                    }
-                }
-            }
+            HelperService.FillList(ddlType, sr.GetLeaveTypes(), "LeaveTypeId", "LeaveType", "All leave types");
         }
-        // Leave Type Dropdown
-        protected void ddlLeaveType_SelectedIndexChanged(object sender, EventArgs e)
+        private void BindData()
         {
-            BindLeaveRequests();
+            HelperService.BindGrid(gvRequests, GetRecords(), ViewState);
         }
-
-        // Date Filter Dropdown
-        protected void ddlStartDateSortBy_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            BindLeaveRequests();
-        }
-
-        // Date Sorting Dropdown
-        protected void ddlStartDate_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            BindLeaveRequests();
-        }
-
-        // Approve or Reject Leave
-        protected void gvLeaveRequests_RowCommand(object sender, GridViewCommandEventArgs e)
-        {
-            if (e.CommandName == "ApproveLeave" ||
-                e.CommandName == "RejectLeave")
-            {
-                int leaveRequestId = Convert.ToInt32(e.CommandArgument);
-
-                string status = e.CommandName == "ApproveLeave"
-                    ? "Approved"
-                    : "Rejected";
-
-                if (Session["UserId"] == null)
-                {
-                    ShowMessage("Manager session not found.");
-                    return;
-                }
-
-                int managerId = Convert.ToInt32(Session["UserId"]);
-
-                using (SqlConnection con = new SqlConnection(cs))
-                {
-                    string query = @"
-                        UPDATE LeaveRequests
-                        SET Status = @Status,
-                            ApprovedBy = @ApprovedBy
-                            
-                        WHERE LeaveRequestId = @LeaveRequestId
-                        AND Status = 'Pending'";
-
-                    using (SqlCommand cmd = new SqlCommand(query, con))
-                    {
-                        cmd.Parameters.AddWithValue("@Status", status);
-                        cmd.Parameters.AddWithValue("@ApprovedBy", managerId);
-                        cmd.Parameters.AddWithValue("@LeaveRequestId", leaveRequestId);
-
-                        con.Open();
-
-                        int result = cmd.ExecuteNonQuery();
-
-                        if (result > 0)
-                        {
-                            ShowMessage("Leave request " + status.ToLower() + " successfully.");
-                        }
-                        else
-                        {
-                            ShowMessage("This leave request has already been processed.");
-                        }
-                    }
-                }
-
-                BindLeaveRequests();
-            }
-        }
-
-        // Display Message
         private void ShowMessage(string message)
         {
-            ScriptManager.RegisterStartupScript(
-                this,
-                GetType(),
-                "message",
-                "alert('" + message.Replace("'", "\\'") + "');",
-                true
-            );
+            lblMessage.Text = Server.HtmlEncode(message);
+            lblMessage.CssClass = "alert alert-success d-block";
+            lblMessage.Visible = true;
         }
+        private void ShowError(Exception ex)
+        {
+            lblMessage.Text = Server.HtmlEncode(ex.Message);
+            lblMessage.CssClass = "alert alert-danger d-block";
+            lblMessage.Visible = true;
+        }
+        protected void gvRequests_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            try
+            {
+                if (e.CommandName == "Page" || e.CommandName == "Sort") return;
+                int id;
+                if (!int.TryParse(Convert.ToString(e.CommandArgument), out id)) return;
+                if (e.CommandName == "ApproveRecord")
+                    ShowMessage(HelperService.Message(sr.ReviewLeave(userId, id, "Approved")));
+                else if (e.CommandName == "RejectRecord")
+                    ShowMessage(HelperService.Message(sr.ReviewLeave(userId, id, "Rejected")));
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                gvRequests.PageIndex = 0;
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnReset_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                txtSearch.Text = txtStart.Text = txtEnd.Text = "";
+                ddlStatus.SelectedIndex = ddlType.SelectedIndex = 0;
+                gvRequests.PageIndex = 0;
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnExport_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                HelperService.ExportCsv(Response, GetRecords(), "Leave_Requests");
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void Grid_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            try
+            {
+                GridView grid = (GridView)sender;
+                grid.PageIndex = e.NewPageIndex;
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void Grid_Sorting(object sender, GridViewSortEventArgs e)
+        {
+            try
+            {
+                HelperService.SortGrid((GridView)sender, e, ViewState);
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+        private DataTable GetRecords()
+        {
+            HelperService.CheckDateRange(txtStart, txtEnd);
+            return sr.LeaveRequests(userId, "Manager", HelperService.SelectedId(ddlType), ddlStatus.SelectedValue, txtSearch.Text.Trim(), HelperService.DateValue(txtStart), HelperService.DateValue(txtEnd));
+        }
+
+
+        protected void ddlSizegvRequests_Changed(object sender, EventArgs e)
+        {
+            try
+            {
+                gvRequests.PageSize = Convert.ToInt32(ddlSizegvRequests.SelectedValue);
+                gvRequests.PageIndex = 0;
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnPrint_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                HelperService.PrintTable(Response, GetRecords(), "Leave Requests");
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+
     }
 }

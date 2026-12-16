@@ -1,12 +1,16 @@
-﻿using System;
+﻿using HRMS.Interface;
+using HRMS.Services;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Web;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -14,173 +18,431 @@ namespace HRMS.Controller.Admin
 {
     public partial class TransactionHistoryA : System.Web.UI.Page
     {
-        string cs = ConfigurationManager
-        .ConnectionStrings["DBConn"].ConnectionString;
+        private IService sr;
+
+        protected override void OnInit(EventArgs e)
+        {
+            base.OnInit(e);
+
+            string sessionKey = HelperService.SessionKey("Admin");
+
+           
+
+            ViewStateUserKey = Session.SessionID;
+
+            Response.Cache.SetNoStore();
+
+            sr = new ServiceS();
+
+            string email = Convert.ToString(Session["myEmail"]);
+
+            DataTable user = sr.GetUser(email, "Admin");
+
+          
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                LoadFilters();
-                //BindGrid();
-            }
-        }
-
-        // 1. Fill the four dropdowns
-        private void LoadFilters()
-        {
-            ddlMonth.Items.Add(new ListItem("Select Month", ""));
-            for (int i = 1; i <= 12; i++)
-            {
-                ddlMonth.Items.Add(CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(i));
-            }
-
-            ddlYear.Items.Add(new ListItem("Select Year", ""));
-            for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 10; y--)
-            {
-                ddlYear.Items.Add(y.ToString());
-            }
-
-            FillDropDown(ddlDepartment, "SELECT DepartmentId, Name FROM Departments", "DepartmentId", "Select Department");
-            FillDropDown(ddlDesignation, "SELECT DesignationId, Name FROM Designations", "DesignationId", "Select Designation");
-        }
-
-        private void FillDropDown(DropDownList ddl, string sql, string idColumn, string firstText)
-        {
-            DataTable dt = new DataTable();
-            new SqlDataAdapter(sql, cs).Fill(dt);
-
-            ddl.DataSource = dt;
-            ddl.DataTextField = "Name";
-            ddl.DataValueField = idColumn;
-            ddl.DataBind();
-            ddl.Items.Insert(0, new ListItem(firstText, ""));
-        }
-
-        // 2. Get payslips using the selected filters (empty filter = show all)
-        //private DataTable GetPayslips()
-        //{
-            //string sql = @"SELECT p.PayslipId, p.Month, p.Year, p.GeneratedOn,
-            //                  u.UserId, u.FirstName + ' ' + u.LastName AS FullName,
-            //                  u.Email, u.PhoneNumber, u.ProfilePicture,
-            //                  d.Name AS Department, g.Name AS Designation
-            //           FROM Payslips p
-            //           INNER JOIN Users u ON u.UserId = p.UserId
-            //           LEFT JOIN Departments d ON d.DepartmentId = u.DepartmentId
-            //           LEFT JOIN Designations g ON g.DesignationId = u.DesignationId
-            //           WHERE (@month = '' OR p.Month = @month)
-            //             AND (@year = '' OR CAST(p.Year AS NVARCHAR(10)) = @year)
-            //             AND (@dept = '' OR CAST(u.DepartmentId AS NVARCHAR(10)) = @dept)
-            //             AND (@desig = '' OR CAST(u.DesignationId AS NVARCHAR(10)) = @desig)
-            //           ORDER BY p.GeneratedOn DESC";
-
-            //SqlDataAdapter da = new SqlDataAdapter(sql, cs);
-            //da.SelectCommand.Parameters.AddWithValue("@month", ddlMonth.SelectedValue);
-            //da.SelectCommand.Parameters.AddWithValue("@year", ddlYear.SelectedValue);
-            //da.SelectCommand.Parameters.AddWithValue("@dept", ddlDepartment.SelectedValue);
-            //da.SelectCommand.Parameters.AddWithValue("@desig", ddlDesignation.SelectedValue);
-
-            //DataTable dt = new DataTable();
-            //da.Fill(dt);
-            //return dt;
-        //}
-
-        //private void BindGrid()
-        //{
-        //    payslipTable.DataSource = GetPayslips();
-        //    payslipTable.DataBind();
-
-        //    // DataTables needs a <thead>
-        //    if (payslipTable.HeaderRow != null)
-        //    {
-        //        payslipTable.HeaderRow.TableSection = TableRowSection.TableHeader;
-        //    }
-        //}
-
-        protected void btnFilter_Click(object sender, EventArgs e)
-        {
-            //BindGrid();
-        }
-
-        // 3. Download and delete buttons
-        protected void payslipTable_RowCommand(object sender, GridViewCommandEventArgs e)
-        {
-            if (e.CommandName == "DownloadSlip")
-            {
-                Download(Convert.ToInt32(e.CommandArgument));
-            }
-            else if (e.CommandName == "DeleteSlip")
-            {
-                using (SqlConnection con = new SqlConnection(cs))
-                using (SqlCommand cmd = new SqlCommand("DELETE FROM Payslips WHERE PayslipId = @id", con))
+                try
                 {
-                    cmd.Parameters.AddWithValue("@id", Convert.ToInt32(e.CommandArgument));
-                    con.Open();
-                    cmd.ExecuteNonQuery();
+                    Initialize();
+                    BindData();
+                }
+                catch (Exception ex)
+                {
+                    ShowError(ex.Message);
                 }
             }
-            //BindGrid();
         }
 
-        private void Download(int payslipId)
+        private void Initialize()
         {
-            string path;
+            HelperService.FillMonths(ddlMonth, true);
 
-            // The file path is read from the database, not taken from the URL
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("SELECT PayslipPath FROM Payslips WHERE PayslipId = @id", con))
-            {
-                cmd.Parameters.AddWithValue("@id", payslipId);
-                con.Open();
-                path = Convert.ToString(cmd.ExecuteScalar());
-            }
+            ddlMonth.Items[0].Text = "Select Month";
 
-            string file = path == "" ? "" : Server.MapPath("~/" + path.TrimStart('~', '/', '\\'));
+            HelperService.FillYears(ddlYear, true);
 
-            if (!System.IO.File.Exists(file))
-            {
-                lblMessage.Text = "Payslip file not found.";
-                return;
-            }
+            ddlYear.Items[0].Text = "Select Year";
 
-            Response.Clear();
-            Response.ContentType = "application/pdf";
-            Response.AddHeader("Content-Disposition", "attachment; filename=\"" + System.IO.Path.GetFileName(file) + "\"");
-            Response.TransmitFile(file);
-            Response.End();
+            HelperService.FillList(
+                ddlDepartment,
+                sr.GetDepartments(),
+                "DepartmentId",
+                "Name",
+                "Select Department"
+            );
+
+            BindDesignations();
         }
 
-        // 4. Export the filtered list as a CSV file (opens in Excel)
-        protected void btnExport_Click(object sender, EventArgs e)
+        private void BindDesignations()
         {
-            //DataTable dt = GetPayslips();
-            //string[] columns = { "UserId", "FullName", "Email", "PhoneNumber", "Department", "GeneratedOn", "Month", "Year" };
-
-            //StringBuilder csv = new StringBuilder();
-            //csv.AppendLine(string.Join(",", columns));
-
-            //foreach (DataRow row in dt.Rows)
-            //{
-            //    csv.AppendLine(string.Join(",", columns.Select(c => CsvValue(row[c]))));
-            //}
-
-            //Response.Clear();
-            //Response.ContentType = "text/csv";
-            //Response.ContentEncoding = Encoding.UTF8;
-            //Response.AddHeader("Content-Disposition", "attachment; filename=Payslips.csv");
-            //Response.Write(csv.ToString());
-            //Response.End();
+            HelperService.FillList(
+                ddlDesignation,
+                sr.GetDesignations(
+                    HelperService.SelectedId(ddlDepartment)
+                ),
+                "DesignationId",
+                "Name",
+                "Select Designation"
+            );
         }
 
-        private static string CsvValue(object value)
+        private DataTable GetRecords()
         {
-            string text = Convert.ToString(value);
+            return sr.PayslipList(
+                null,
+                HelperService.SelectedId(ddlMonth),
+                HelperService.SelectedId(ddlYear),
+                HelperService.SelectedId(ddlDepartment),
+                HelperService.SelectedId(ddlDesignation),
+                txtSearch.Text.Trim()
+            );
+        }
 
-            // Stops Excel from running a value as a formula
-            if (text.Length > 0 && "=+-@".IndexOf(text[0]) >= 0)
+        private void BindData()
+        {
+            DataTable dt = GetRecords();
+
+            HelperService.BindGrid(
+                gvPayslips,
+                dt,
+                ViewState
+            );
+
+            int totalRecords = dt.Rows.Count;
+
+            int firstRecord = 0;
+
+            int lastRecord = 0;
+
+            if (totalRecords > 0)
             {
-                text = "'" + text;
+                firstRecord =
+                    gvPayslips.PageIndex *
+                    gvPayslips.PageSize + 1;
+
+                lastRecord = Math.Min(
+                    firstRecord + gvPayslips.PageSize - 1,
+                    totalRecords
+                );
             }
-            return "\"" + text.Replace("\"", "\"\"") + "\"";
+
+            lblEntries.Text =
+                "Showing " + firstRecord +
+                " to " + lastRecord +
+                " of " + totalRecords + " entries";
+
+            lblPageNumber.Text =
+                (gvPayslips.PageIndex + 1).ToString();
+
+            btnPrevious.Enabled =
+                gvPayslips.PageIndex > 0;
+
+            btnNext.Enabled =
+                gvPayslips.PageIndex < gvPayslips.PageCount - 1;
+        }
+
+        protected void btnSearch_Click(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                lblMessage.Visible = false;
+
+                gvPayslips.PageIndex = 0;
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        protected void txtSearch_TextChanged(
+            object sender, EventArgs e)
+        {
+            btnSearch_Click(sender, e);
+        }
+
+        protected void ddlDepartment_Changed(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                BindDesignations();
+
+                gvPayslips.PageIndex = 0;
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        protected void btnReset_Click(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                ddlMonth.SelectedIndex = 0;
+
+                ddlYear.SelectedIndex = 0;
+
+                ddlDepartment.SelectedIndex = 0;
+
+                txtSearch.Text = "";
+
+                BindDesignations();
+
+                ViewState["gvPayslipsSort"] = null;
+
+                gvPayslips.PageIndex = 0;
+
+                lblMessage.Visible = false;
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        protected void ddlSizegvPayslips_Changed(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                gvPayslips.PageSize = Convert.ToInt32(
+                    ddlSizegvPayslips.SelectedValue
+                );
+
+                gvPayslips.PageIndex = 0;
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        protected void btnPrevious_Click(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                if (gvPayslips.PageIndex > 0)
+                {
+                    gvPayslips.PageIndex--;
+                }
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        protected void btnNext_Click(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                if (gvPayslips.PageIndex <
+                    gvPayslips.PageCount - 1)
+                {
+                    gvPayslips.PageIndex++;
+                }
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        protected void Grid_Sorting(
+            object sender,
+            GridViewSortEventArgs e)
+        {
+            try
+            {
+                HelperService.SortGrid(
+                    gvPayslips,
+                    e,
+                    ViewState
+                );
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        protected void gvPayslips_RowCommand(
+            object sender,
+            GridViewCommandEventArgs e)
+        {
+            try
+            {
+                if (e.CommandName != "DeleteRecord")
+                {
+                    return;
+                }
+
+                int payslipId = Convert.ToInt32(
+                    e.CommandArgument
+                );
+
+                DataTable dt = sr.DeletePayslip(payslipId);
+
+                ShowMessage(HelperService.Message(dt));
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        private DataTable GetExportRecords()
+        {
+            DataTable dt = GetRecords();
+
+            return dt.DefaultView.ToTable(
+                false,
+                "UserId",
+                "EmployeeName",
+                "Email",
+                "PhoneNumber",
+                "DepartmentName",
+                "DesignationName",
+                "GeneratedOn",
+                "Month",
+                "Year",
+                "NetSalary",
+                "Status"
+            );
+        }
+
+        protected void btnExport_Click(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                HelperService.ExportCsv(
+                    Response,
+                    GetExportRecords(),
+                    "Payslip_Transaction_History"
+                );
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        protected void btnPrint_Click(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                HelperService.PrintTable(
+                    Response,
+                    GetExportRecords(),
+                    "Payslip Transaction History"
+                );
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        protected string GetProfileUrl(object value)
+        {
+            string path = Convert.ToString(value);
+
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return "";
+            }
+
+            path = path.Replace("\\", "/");
+
+            if (path.Contains("..") ||
+                path.Contains(":") ||
+                path.StartsWith("//"))
+            {
+                return "";
+            }
+
+            path = path.TrimStart('~', '/');
+
+            string extension = Path.GetExtension(path).ToLower();
+
+            if (extension != ".jpg" &&
+                extension != ".jpeg" &&
+                extension != ".png" &&
+                extension != ".webp" &&
+                extension != ".gif")
+            {
+                return "";
+            }
+
+            try
+            {
+                string url = "~/" + path;
+
+                if (File.Exists(Server.MapPath(url)))
+                {
+                    return url;
+                }
+
+                url = "~/Controller/" + path;
+
+                if (File.Exists(Server.MapPath(url)))
+                {
+                    return url;
+                }
+            }
+            catch
+            {
+                return "";
+            }
+
+            return "";
+        }
+
+        private void ShowMessage(string message)
+        {
+            lblMessage.Text = Server.HtmlEncode(message);
+
+            lblMessage.CssClass = "alert alert-success d-block";
+
+            lblMessage.Visible = true;
+        }
+
+        private void ShowError(string message)
+        {
+            lblMessage.Text = Server.HtmlEncode(message);
+
+            lblMessage.CssClass = "alert alert-danger d-block";
+
+            lblMessage.Visible = true;
         }
     }
 }

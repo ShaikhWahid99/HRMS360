@@ -1,11 +1,15 @@
-﻿using System;
+﻿using HRMS.Interface;
+using HRMS.Services;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Web;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -14,139 +18,481 @@ namespace HRMS.Controller.Admin
 
     public partial class EmployeeSalaryA : System.Web.UI.Page
     {
-        string cs = ConfigurationManager
-          .ConnectionStrings["DBConn"].ConnectionString;
+        private IService sr;
+
+        protected override void OnInit(EventArgs e)
+        {
+            base.OnInit(e);
+
+            string sessionKey = HelperService.SessionKey("Admin");
+
+            
+
+            ViewStateUserKey = Session.SessionID;
+            Response.Cache.SetNoStore();
+
+            sr = new ServiceS();
+
+            string email = Convert.ToString(Session["myEmail"]);
+
+            DataTable user = sr.GetUser(email, "Admin");
+
+           
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                BindGrid();
+                try
+                {
+                    Initialize();
+                    BindData();
+                }
+                catch (Exception ex)
+                {
+                    ShowError(ex);
+                }
             }
         }
 
-        private void BindGrid()
+        private void Initialize()
         {
-            string sql = @"SELECT s.SalaryId, s.TotalSalary, u.UserId, u.FirstName, u.LastName,
-                              u.Email, u.PhoneNumber, u.DateOfJoining, u.ProfilePicture
-                       FROM EmployeeSalaries s
-                       INNER JOIN Users u ON u.UserId = s.UserId
-                       WHERE 1 = 1";
+            HelperService.FillList(
+                ddlDesignation,
+                sr.GetDesignations(null),
+                "DesignationId",
+                "Name",
+                "All Designations"
+            );
 
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand())
+            HelperService.FillMonths(ddlMonth, false);
+
+            HelperService.FillYears(ddlYear, false);
+        }
+
+        private DataTable GetRecords()
+        {
+            HelperService.CheckDateRange(txtStart, txtEnd);
+
+            DateTime? startDate = HelperService.DateValue(txtStart);
+            DateTime? endDate = HelperService.DateValue(txtEnd);
+
+            DateTime? filterDate = null;
+
+            if (ddlSort.SelectedValue == "LastMonth")
             {
-                cmd.Connection = con;
+                filterDate = DateTime.Today.AddMonths(-1);
+            }
+            else if (ddlSort.SelectedValue == "Last7Days")
+            {
+                filterDate = DateTime.Today.AddDays(-7);
+            }
 
-                // Date range filter on joining date
-                string range = txtDateRange.Text.Trim();
-                if (range.Length > 0)
+            if (filterDate.HasValue)
+            {
+                if (!startDate.HasValue ||
+                    startDate.Value < filterDate.Value)
                 {
-                    string[] parts = range.Split('-');
-                    DateTime from, to;
-                    if (parts.Length == 2 && TryParseDate(parts[0], out from) && TryParseDate(parts[1], out to))
+                    startDate = filterDate;
+                }
+            }
+
+            DataTable dt = sr.SalaryList(
+                txtSearch.Text.Trim(),
+                HelperService.SelectedId(ddlDesignation),
+                startDate,
+                endDate
+            );
+
+            if (ddlSort.SelectedValue == "ASC")
+            {
+                dt.DefaultView.Sort = "EmployeeName ASC";
+            }
+            else if (ddlSort.SelectedValue == "DESC")
+            {
+                dt.DefaultView.Sort = "EmployeeName DESC";
+            }
+            else
+            {
+                dt.DefaultView.Sort =
+                    "DateOfJoining DESC, SalaryId DESC";
+            }
+
+            return dt.DefaultView.ToTable();
+        }
+
+        private void BindData()
+        {
+            HelperService.BindGrid(
+                gvSalaries,
+                GetRecords(),
+                ViewState
+            );
+        }
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                lblMessage.Visible = false;
+                pnlDetails.Visible = false;
+
+                gvSalaries.PageIndex = 0;
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnReset_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                txtStart.Text = "";
+                txtEnd.Text = "";
+                txtSearch.Text = "";
+
+                ddlDesignation.SelectedIndex = 0;
+                ddlSort.SelectedIndex = 0;
+
+                gvSalaries.PageIndex = 0;
+
+                lblMessage.Visible = false;
+                pnlDetails.Visible = false;
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void gvSalaries_RowCommand(
+            object sender,
+            GridViewCommandEventArgs e)
+        {
+            try
+            {
+                if (e.CommandName == "Page")
+                {
+                    return;
+                }
+
+                int salaryId;
+
+                if (!int.TryParse(
+                    Convert.ToString(e.CommandArgument),
+                    out salaryId))
+                {
+                    return;
+                }
+
+                if (e.CommandName == "DeleteRecord")
+                {
+                    DataTable dt = sr.DeleteSalary(salaryId);
+
+                    ShowMessage(HelperService.Message(dt));
+
+                    pnlDetails.Visible = false;
+
+                    BindData();
+                }
+                else if (e.CommandName == "ViewRecord")
+                {
+                    gvItems.DataSource =
+                        sr.SalaryDetails(salaryId);
+
+                    gvItems.DataBind();
+
+                    pnlDetails.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnGenerate_Click(
+            object sender,
+            EventArgs e)
+        {
+            try
+            {
+                List<int> selectedEmployees = new List<int>();
+
+                foreach (GridViewRow row in gvSalaries.Rows)
+                {
+                    CheckBox chk = (CheckBox)
+                        row.FindControl("chkSelect");
+
+                    if (chk != null && chk.Checked)
                     {
-                        sql += " AND u.DateOfJoining >= @from AND u.DateOfJoining < @to";
-                        cmd.Parameters.AddWithValue("@from", from);
-                        cmd.Parameters.AddWithValue("@to", to.AddDays(1));
+                        int userId = Convert.ToInt32(
+                            gvSalaries.DataKeys[row.RowIndex]
+                            .Values["UserId"]
+                        );
+
+                        if (!selectedEmployees.Contains(userId))
+                        {
+                            selectedEmployees.Add(userId);
+                        }
                     }
-                    else
+                }
+
+                if (selectedEmployees.Count == 0)
+                {
+                    ShowError(new Exception(
+                        "Please select at least one employee."
+                    ));
+
+                    return;
+                }
+
+                int month = HelperService.RequiredId(ddlMonth);
+                int year = HelperService.RequiredId(ddlYear);
+
+                string message = "";
+
+                bool hasError = false;
+
+                int payslipId = 0;
+
+                foreach (int userId in selectedEmployees)
+                {
+                    try
                     {
-                        ShowMessage("Enter the date range as dd/mm/yyyy - dd/mm/yyyy.", "danger");
+                        DataTable dt = sr.GeneratePayslip(
+                            userId,
+                            month,
+                            year
+                        );
+
+                        message += "Employee " + userId + ": " +
+                            HelperService.Message(dt) + " ";
+
+                        if (selectedEmployees.Count == 1)
+                        {
+                            DataTable payslips = sr.PayslipList(
+                                userId,
+                                month,
+                                year,
+                                null,
+                                null,
+                                ""
+                            );
+
+                            foreach (DataRow row in payslips.Rows)
+                            {
+                                if (Convert.ToString(row["Status"])
+                                    == "Generated")
+                                {
+                                    payslipId = Convert.ToInt32(
+                                        row["PayslipId"]
+                                    );
+
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        hasError = true;
+
+                        message += "Employee " + userId
+                            + ": " + ex.Message + " ";
                     }
                 }
 
-                // Only fixed text is added to the SQL, never user input
-                string orderBy = " ORDER BY s.SalaryId DESC";
-                switch (ddlSortBy.SelectedValue)
+                if (selectedEmployees.Count == 1 &&
+                    payslipId > 0 && !hasError)
                 {
-                    case "Ascending":
-                        orderBy = " ORDER BY u.FirstName, u.LastName";
-                        break;
-                    case "Descending":
-                        orderBy = " ORDER BY u.FirstName DESC, u.LastName DESC";
-                        break;
-                    case "Last Month":
-                        sql += " AND u.DateOfJoining >= DATEADD(MONTH, -1, CAST(GETDATE() AS DATE))";
-                        break;
-                    case "Last 7 Days":
-                        sql += " AND u.DateOfJoining >= DATEADD(DAY, -7, CAST(GETDATE() AS DATE))";
-                        break;
+                    Response.Redirect(
+                        "AdminPayslipViewA.aspx?id=" + payslipId,
+                        false
+                    );
+
+                    Context.ApplicationInstance.CompleteRequest();
+
+                    return;
                 }
 
-                cmd.CommandText = sql + orderBy;
-
-                //DataTable dt = new DataTable();
-                //using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                //{
-                //    da.Fill(dt);
-                //}
-
-                //gvSalaries.DataSource = dt;
-                //gvSalaries.DataBind();
-
-                if (gvSalaries.HeaderRow != null)
+                if (hasError)
                 {
-                    gvSalaries.HeaderRow.TableSection = TableRowSection.TableHeader;
+                    ShowError(new Exception(message));
+                }
+                else if (selectedEmployees.Count == 1 &&
+                         payslipId == 0)
+                {
+                    ShowError(new Exception(
+                        message +
+                        " A Web Forms payslip could not be opened."
+                    ));
+                }
+                else
+                {
+                    ShowMessage(message);
+                }
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void Grid_PageIndexChanging(
+            object sender,
+            GridViewPageEventArgs e)
+        {
+            try
+            {
+                gvSalaries.PageIndex = e.NewPageIndex;
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void ddlSizegvSalaries_Changed(
+            object sender,
+            EventArgs e)
+        {
+            try
+            {
+                gvSalaries.PageSize = Convert.ToInt32(
+                    ddlSizegvSalaries.SelectedValue
+                );
+
+                gvSalaries.PageIndex = 0;
+
+                BindData();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnExport_Click(
+            object sender,
+            EventArgs e)
+        {
+            try
+            {
+                HelperService.ExportCsv(
+                    Response,
+                    GetRecords(),
+                    "Employee_Salaries"
+                );
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected void btnPrint_Click(
+            object sender,
+            EventArgs e)
+        {
+            try
+            {
+                HelperService.PrintTable(
+                    Response,
+                    GetRecords(),
+                    "Employee Salaries"
+                );
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        protected string GetProfileUrl(object value)
+        {
+            string path = Convert.ToString(value);
+
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return "";
+            }
+
+            path = path.Replace("\\", "/");
+
+            if (path.Contains("..") ||
+                path.Contains(":") ||
+                path.StartsWith("//"))
+            {
+                return "";
+            }
+
+            path = path.TrimStart('~', '/');
+
+            string extension = Path.GetExtension(path).ToLower();
+
+            if (extension != ".jpg" &&
+                extension != ".jpeg" &&
+                extension != ".png" &&
+                extension != ".webp" &&
+                extension != ".gif")
+            {
+                return "";
+            }
+
+            try
+            {
+                string url = "~/" + path;
+
+                if (File.Exists(Server.MapPath(url)))
+                {
+                    return url;
+                }
+
+                url = "~/Controller/" + path;
+
+                if (File.Exists(Server.MapPath(url)))
+                {
+                    return url;
                 }
             }
-        }
-
-        private static bool TryParseDate(string text, out DateTime date)
-        {
-            return DateTime.TryParseExact(text.Trim(), "d/M/yyyy",
-                CultureInfo.InvariantCulture, DateTimeStyles.None, out date);
-        }
-
-        protected void btnFilter_Click(object sender, EventArgs e)
-        {
-            BindGrid();
-        }
-
-        protected void gvSalaries_RowDeleting(object sender, GridViewDeleteEventArgs e)
-        {
-            int salaryId = Convert.ToInt32(gvSalaries.DataKeys[e.RowIndex].Values["SalaryId"]);
-
-            using (SqlConnection con = new SqlConnection(cs))
-            using (SqlCommand cmd = new SqlCommand("DELETE FROM EmployeeSalaries WHERE SalaryId = @id", con))
+            catch
             {
-                cmd.Parameters.AddWithValue("@id", salaryId);
-                con.Open();
-                cmd.ExecuteNonQuery();
+                return "";
             }
 
-            ShowMessage("Salary record deleted.", "success");
-            BindGrid();
+            return "";
         }
 
-        protected void btnGenerate_Click(object sender, EventArgs e)
+        private void ShowMessage(string message)
         {
-            List<int> userIds = new List<int>();
+            lblMessage.Text = Server.HtmlEncode(message);
 
-            foreach (GridViewRow row in gvSalaries.Rows)
-            {
-                CheckBox chk = (CheckBox)row.FindControl("chkSelect");
-                if (chk.Checked)
-                {
-                    userIds.Add(Convert.ToInt32(gvSalaries.DataKeys[row.RowIndex].Values["UserId"]));
-                }
-            }
+            lblMessage.CssClass =
+                "alert alert-success d-block";
 
-            if (userIds.Count == 0)
-            {
-                ShowMessage("Select at least one employee.", "danger");
-                return;
-            }
-
-            // TODO: add your PDF generation here for each id in userIds.
-            // No payslips are generated yet.
-            ShowMessage("Selected employee IDs: " + string.Join(", ", userIds) +
-                        ". Payslip generation is not added yet.", "warning");
+            lblMessage.Visible = true;
         }
 
-        private void ShowMessage(string text, string type)
+        private void ShowError(Exception ex)
         {
-            lblMessage.Text = text;
-            lblMessage.CssClass = "alert alert-" + type + " d-block";
+            lblMessage.Text = Server.HtmlEncode(ex.Message);
+
+            lblMessage.CssClass =
+                "alert alert-danger d-block";
+
+            lblMessage.Visible = true;
         }
     }
 }
